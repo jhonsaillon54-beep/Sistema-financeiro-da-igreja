@@ -2191,6 +2191,124 @@ code {
   }
 }
 
+/* ------------------------------------------------------------------ nuvem -- */
+
+.aviso-nuvem {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(660px, calc(100vw - 24px));
+  padding: 10px 12px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--amarelo-claro);
+  color: var(--tinta);
+  box-shadow: var(--sombra);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.aviso-nuvem-texto {
+  flex: 1;
+}
+
+.aviso-nuvem-acao,
+.aviso-nuvem-fechar {
+  flex: none;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.aviso-nuvem-fechar {
+  padding: 2px 9px;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.aviso-nuvem-acao:hover,
+.aviso-nuvem-fechar:hover {
+  border-color: var(--verde);
+  color: var(--verde);
+}
+
+.nuvem-config {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(10, 30, 22, 0.55);
+}
+
+.nuvem-config form {
+  display: grid;
+  gap: 12px;
+  width: min(520px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 22px;
+  border-radius: var(--raio);
+  background: var(--branco);
+  color: var(--tinta);
+  box-shadow: var(--sombra-forte);
+}
+
+.nuvem-config h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.nuvem-config p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+  line-height: 1.45;
+}
+
+.nuvem-config label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.nuvem-config input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: var(--fundo);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+.nuvem-config-erro {
+  color: var(--vermelho) !important;
+  font-weight: 600;
+}
+
+.nuvem-config-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

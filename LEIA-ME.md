@@ -75,6 +75,28 @@ Ao cadastrar um cliente, o endereço é **opcional**. Se você preencher endere�
 - A pasta `dados\planilha\backups` recebe **uma cópia por dia**.
 - Para backup completo, copie a pasta `dados` inteira (de preferência com o sistema fechado).
 
+## Usar pela internet (Vercel + banco na nuvem)
+
+O link do Vercel (`https://sistema-financeiro-da-igrejaibi-app.vercel.app`) abre o sistema **sem precisar do servidor do seu PC**, mas para os dados ficarem salvos e **compartilhados entre celular e computador** você precisa conectar um banco na nuvem (Supabase, gratuito).
+
+### Como funciona
+
+- **Sem configurar o banco:** o site abre em "modo local" e salva os dados **só neste aparelho/navegador** (útil para testar). Um aviso amarelo aparece na parte de baixo da tela.
+- **Com o banco configurado:** os dados ficam no Supabase e o mesmo login funciona no celular e no notebook pelo link.
+
+### Configurar o banco (uma vez)
+
+1. Crie uma conta gratuita em [https://supabase.com](https://supabase.com) e clique em **New project** (escolha um nome e uma senha de banco).
+2. No menu do projeto, abra **SQL Editor** > **New query**. Cole **todo** o conteúdo do arquivo `supabase/registros.sql` deste projeto e clique em **Run**.
+3. Em **Authentication > Providers > Email**, desligue **"Confirm email"** e salve (assim o primeiro acesso entra na hora).
+4. Em **Project Settings (engrenagem) > API** (ou **Data API**), copie:
+   - **Project URL** (ex.: `https://xxxx.supabase.co`)
+   - **anon public** (a chave pública)
+5. Coloque esses dois valores no arquivo `app/nuvem-config.js` (campos `url` e `anonKey`) e faça o deploy/push — **ou** abra o site com `?config=1` no final do link (ex.: `...vercel.app/?config=1`), cole os valores e clique em **Salvar e recarregar**.
+6. Crie a conta pelo próprio site. Depois disso, entre com o **mesmo e-mail e senha** no celular e no computador para ver os mesmos dados.
+
+> Observação: no modo nuvem o download da "planilha" gera um arquivo **CSV** (abre no Excel normalmente). O servidor local do PC continua funcionando como antes.
+
 ## Solução de problemas
 
 - **Porta 8787 em uso:** abra o terminal na pasta e rode

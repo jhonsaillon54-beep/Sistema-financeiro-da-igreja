@@ -1953,7 +1953,7 @@ async function baixarPlanilha() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `Controle_de_Vendas_${hojeIso()}.xlsx`;
+    link.download = `Controle_de_Vendas_${hojeIso()}.${window.__nuvemArquivoExt || 'xlsx'}`;
     document.body.append(link);
     link.click();
     link.remove();
