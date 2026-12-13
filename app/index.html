@@ -431,10 +431,10 @@
               <div class="campo">
                 <label for="vendaStatus">Situação do pagamento</label>
                 <select id="vendaStatus">
-                  <option value="pendente">Pagamento feito — aguardando confirmação</option>
-                  <option value="pago">Recebimento confirmado</option>
+                  <option value="pendente">Aguardando pagamento</option>
+                  <option value="pago">Pagamento recebido</option>
                 </select>
-                <span class="dica-campo">Quando o cliente pagar, registre como "Pagamento feito". Depois confirme o recebimento na aba Contas a receber / Dashboard.</span>
+                <span class="dica-campo" id="dicaStatusVenda">Pix, cartão de débito e cartão de crédito entram como pagos automaticamente. "A combinar" fica aguardando pagamento.</span>
               </div>
               <div class="campo campo-vencimento" id="campoDias" hidden>
                 <label for="vendaVencimento">Data para pagamento *</label>
@@ -730,7 +730,7 @@
   </dialog>
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
-  <script src="app.js?v=21"></script>
+  <script src="app.js?v=22"></script>
 </body>
 </html>
 

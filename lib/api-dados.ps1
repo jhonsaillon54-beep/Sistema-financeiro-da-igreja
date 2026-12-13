@@ -241,8 +241,12 @@ function Invoke-CriarVenda {
 
     $statusPagamento = ([string]$corpo.statusPagamento).Trim().ToLowerInvariant()
     if ($statusPagamento -ne 'pendente') { $statusPagamento = 'pago' }
-    if ($pagamento -eq 'A combinar' -and $statusPagamento -ne 'pendente') {
-        # "A combinar" normalmente significa que o pagamento ainda sera acertado.
+    if (@('Dinheiro', 'Pix', 'Cartão de débito', 'Cartão de crédito') -contains $pagamento) {
+        # Dinheiro, Pix e cartoes entram como pagos automaticamente.
+        $statusPagamento = 'pago'
+    }
+    if ($pagamento -eq 'A combinar') {
+        # "A combinar" fica aguardando pagamento ate a confirmacao.
         $statusPagamento = 'pendente'
     }
 
@@ -692,7 +696,8 @@ function Invoke-SalvarVenda {
     if ($pagamentos -notcontains $pagamento) { $pagamento = 'Outro' }
     $statusPagamento = ([string]$corpo.statusPagamento).Trim().ToLowerInvariant()
     if ($statusPagamento -ne 'pendente') { $statusPagamento = 'pago' }
-    if ($pagamento -eq 'A combinar' -and $statusPagamento -ne 'pendente') { $statusPagamento = 'pendente' }
+    if (@('Dinheiro', 'Pix', 'Cartão de débito', 'Cartão de crédito') -contains $pagamento) { $statusPagamento = 'pago' }
+    if ($pagamento -eq 'A combinar') { $statusPagamento = 'pendente' }
 
     $vencimento = ''
     if ($statusPagamento -eq 'pendente') {

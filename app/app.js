@@ -208,7 +208,7 @@ function descricaoPrazo(dias) {
 
 function situacaoDaVenda(venda) {
   if (venda.situacao === 'recebido') return { classe: 'recebido', texto: 'Recebido' };
-  if (venda.situacao === 'a_receber') return { classe: 'pendente', texto: 'Aguardando confirmação' };
+  if (venda.situacao === 'a_receber') return { classe: 'pendente', texto: 'Aguardando pagamento' };
   return { classe: 'pago', texto: 'Pago' };
 }
 
@@ -471,9 +471,9 @@ function renderizarContasReceber() {
   const resumo = $('#resumoReceber');
 
   if (!aReceber.quantidade) {
-    if (resumo) resumo.textContent = 'Nenhuma confirmação pendente: tudo recebido.';
+    if (resumo) resumo.textContent = 'Nenhum pagamento pendente: tudo recebido.';
   } else {
-    let texto = `${numero.format(aReceber.quantidade)} conta(s) • ${moeda.format(aReceber.total)} aguardando confirmação`;
+    let texto = `${numero.format(aReceber.quantidade)} conta(s) • ${moeda.format(aReceber.total)} aguardando pagamento`;
     if (aReceber.vencidas) texto += ` • ${numero.format(aReceber.vencidas)} vencida(s)`;
     if (aReceber.vencendoHoje) texto += ` • ${numero.format(aReceber.vencendoHoje)} vencendo hoje`;
     if (resumo) resumo.textContent = texto;
@@ -523,11 +523,11 @@ function renderizarMetricas() {
 
   const cartoes = [
     {
-      rotulo: 'Aguardando confirmação',
+      rotulo: 'Aguardando pagamento',
       valor: moeda.format(painel.aReceber?.total || 0),
       dica: painel.aReceber?.quantidade
         ? `${numero.format(painel.aReceber.quantidade)} conta(s) • ${numero.format(painel.aReceber.vencidas || 0)} vencida(s)`
-        : 'nenhuma confirmação pendente',
+        : 'nenhum pagamento pendente',
       icone: 'relogio',
     },
     {
@@ -1270,7 +1270,7 @@ function editarVenda(id) {
     const inpV = $('#vendaVencimento'); if (inpV) inpV.value = '';
   }
   renderizarItensVenda();
-  atualizarVencimentoVenda();
+  sincronizarStatusComPagamento();
   $('#botaoRegistrarVenda').textContent = 'Salvar alterações da venda';
   $('#botaoCancelarVenda').hidden = false;
   irPara('vendas');
@@ -1294,7 +1294,7 @@ function cancelarEdicaoVenda() {
   $('#botaoRegistrarVenda').textContent = 'Registrar venda';
   $('#botaoCancelarVenda').hidden = true;
   renderizarItensVenda();
-  atualizarVencimentoVenda();
+  sincronizarStatusComPagamento();
 }
 
 async function excluirVenda(id) {
@@ -2247,15 +2247,8 @@ function ligarEventos() {
   $('#vendaDias').addEventListener('input', () => atualizarVencimentoVenda('dias'));
   $('#vendaData').addEventListener('change', () => atualizarVencimentoVenda('dias'));
   $('#vendaVencimento')?.addEventListener('change', () => atualizarVencimentoVenda('data'));
-  $('#vendaPagamento').addEventListener('change', () => {
-    const forma = $('#vendaPagamento').value;
-    if (['Pix', 'Cartão de débito', 'Cartão de crédito', 'A combinar'].includes(forma)) {
-      $('#vendaStatus').value = 'pendente';
-    } else if (forma === 'Dinheiro') {
-      $('#vendaStatus').value = 'pago';
-    }
-    atualizarVencimentoVenda();
-  });
+  $('#vendaPagamento').addEventListener('change', sincronizarStatusComPagamento);
+  sincronizarStatusComPagamento();
 
   $('#botaoCancelarVenda').addEventListener('click', cancelarEdicaoVenda);
   async function resolverClienteVenda(nomeDigitado) {
@@ -2293,8 +2286,10 @@ function ligarEventos() {
       }
     }
 
+    const formaPagamento = $('#vendaPagamento').value;
     let statusPagamento = $('#vendaStatus').value === 'pendente' ? 'pendente' : 'pago';
-    if ($('#vendaPagamento').value === 'A combinar') statusPagamento = 'pendente';
+    if (['Pix', 'Cartão de débito', 'Cartão de crédito'].includes(formaPagamento)) statusPagamento = 'pago';
+    if (formaPagamento === 'A combinar') statusPagamento = 'pendente';
     const vencimentoInput = ($('#vendaVencimento')?.value || '').trim();
     const dias = parseInt($('#vendaDias').value || '10', 10);
     const vencimento = statusPagamento === 'pendente'
@@ -2407,6 +2402,26 @@ function ligarEventos() {
 
   const btnCancelarPedido = $('#botaoCancelarPedido');
   if (btnCancelarPedido) btnCancelarPedido.addEventListener('click', cancelarEdicaoPedido);
+}
+
+function sincronizarStatusComPagamento() {
+  const select = $('#vendaStatus');
+  if (!select) return;
+  const forma = $('#vendaPagamento')?.value || '';
+  const jaPago = ['Dinheiro', 'Pix', 'Cartão de débito', 'Cartão de crédito'].includes(forma);
+  const aguardando = forma === 'A combinar';
+  if (jaPago) select.value = 'pago';
+  else if (aguardando) select.value = 'pendente';
+  select.disabled = jaPago || aguardando;
+  const dica = $('#dicaStatusVenda');
+  if (dica) {
+    dica.textContent = jaPago
+      ? 'Forma de pagamento considerada paga automaticamente.'
+      : aguardando
+        ? 'A combinar: a venda fica aguardando pagamento até a confirmação.'
+        : 'Escolha manualmente entre aguardando pagamento e recebido.';
+  }
+  atualizarVencimentoVenda();
 }
 
 function atualizarVencimentoVenda(origem = '') {
