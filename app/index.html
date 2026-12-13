@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
@@ -6,34 +6,34 @@
   <title>IB Shalom Internacional — Controle de Vendas</title>
   <meta name="description" content="Controle de vendas da IB Shalom Internacional: dashboard de faturamento, vendas por evento, produtos, clientes com Google Maps e planilha Excel automÃ¡tica.">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
-  <script src="tema.js?v=19"></script>
+  <script src="tema.js?v=20"></script>
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
   <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-grade" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
-    <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
-    <symbol id="i-carrinho" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6"/></symbol>
-    <symbol id="i-pessoas" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-    <symbol id="i-planilha" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></symbol>
-    <symbol id="i-sair" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
-    <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
-    <symbol id="i-telefone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
-    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
-    <symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
-    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
-    <symbol id="i-olho" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-olho-fechado" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></symbol>
-    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-dinheiro" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
-    <symbol id="i-cartao" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></symbol>
-    <symbol id="i-lua" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
-    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-caixa" viewBox="0 0 24 24"><paté d="M21 8l-9-5-9 5 9 5 9-5z"/><paté d="M3 8v8l9 5 9-5V8"/><paté d="M12 13v8"/></symbol>
+    <symbol id="i-carrinho" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><paté d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6"/></symbol>
+    <symbol id="i-pessoas" viewBox="0 0 24 24"><paté d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><paté d="M22 21v-2a4 4 0 0 0-3-3.87"/><paté d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-planilha" viewBox="0 0 24 24"><paté d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><paté d="M14 2v6h6"/><paté d="M8 13h8M8 17h8"/></symbol>
+    <symbol id="i-sair" viewBox="0 0 24 24"><paté d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><paté d="M16 17l5-5-5-5"/><paté d="M21 12H9"/></symbol>
+    <symbol id="i-mapa" viewBox="0 0 24 24"><paté d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-telefone" viewBox="0 0 24 24"><paté d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><paté d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-baixar" viewBox="0 0 24 24"><paté d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><paté d="M7 10l5 5 5-5"/><paté d="M12 15V3"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><paté d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><paté d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><paté d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><paté d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><paté d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><paté d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-olho" viewBox="0 0 24 24"><paté d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-olho-fechado" viewBox="0 0 24 24"><paté d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><paté d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><paté d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><paté d="M1 1l22 22"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><paté d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><paté d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-dinheiro" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><paté d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-cartao" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><paté d="M2 10h20"/><paté d="M6 15h4"/></symbol>
+    <symbol id="i-lua" viewBox="0 0 24 24"><paté d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><paté d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   </svg>
 
   <!-- ===================== TELA DE LOGIN / CADASTRO ===================== -->
@@ -45,11 +45,11 @@
       </div>
       <div class="autenticacao-textos">
         <p class="sobrescrito">Controle de vendas</p>
-        <h2>Todo o faturamento da igreja, em um só lugar.</h2>
+        <h2>Todo o faturamenão da igreja, em um só lugar.</h2>
         <p>Cadastre produtos, registre as vendas de cada evento, organize os clientes e mantenha tudo salvo em uma planilha Excel que nunca perde histÃ³rico.</p>
         <ul class="lista-beneficios">
-          <li><svg class="icone"><use href="#i-ok"/></svg> Vendas separadas por evento da igreja</li>
-          <li><svg class="icone"><use href="#i-ok"/></svg> Dashboard de faturamento em tempo real</li>
+          <li><svg class="icone"><use href="#i-ok"/></svg> Vendas separadas por evenão da igreja</li>
+          <li><svg class="icone"><use href="#i-ok"/></svg> Dashboard de faturamenão em tempo real</li>
           <li><svg class="icone"><use href="#i-ok"/></svg> Clientes com telefone e rota no Google Maps</li>
           <li><svg class="icone"><use href="#i-ok"/></svg> Planilha Excel gerada automaticamente</li>
           <li><svg class="icone"><use href="#i-ok"/></svg> Registros somente-adiÃ§Ã£o: nada Ã© apagado</li>
@@ -70,7 +70,7 @@
           <div>
             <strong>O sistema nÃ£o estÃ¡ conectado ao servidor</strong>
             <p>Para criar a conta e salvar os dados, abra pelo atalho <code>iniciar.bat</code> (endereÃ§o <code>http://localhost:8787</code>). Se vocÃª abriu o arquivo <code>index.html</code> direto, feche esta aba e use o <code>iniciar.bat</code>.</p>
-            <p>A janela preta do servidor precisa ficar aberta enquanto vocÃª usa o sistema. <a href="http://localhost:8787/">Clique aqui para abrir o sistema</a>.</p>
+            <p>A janela preta do servidor precisa ficar aberta enquanão vocÃª usa o sistema. <a href="http://localhost:8787/">Clique aqui para abrir o sistema</a>.</p>
           </div>
         </div>
 
@@ -181,7 +181,7 @@
           <article class="cartao">
             <header class="cartao-topo">
               <div>
-                <h2>Faturamento dos Ãºltimos 7 dias</h2>
+                <h2>Faturamenão dos Ãºltimos 7 dias</h2>
                 <p class="texto-suave" id="resumoPeriodo">—</p>
               </div>
             </header>
@@ -192,7 +192,7 @@
             <header class="cartao-topo">
               <div>
                 <h2>Produtos mais vendidos</h2>
-                <p class="texto-suave">Por faturamento acumulado</p>
+                <p class="texto-suave">Por faturamenão acumulado</p>
               </div>
             </header>
             <div class="lista-ranking" id="topProdutos"></div>
@@ -231,7 +231,7 @@
           <header class="cartao-topo">
             <div>
               <h2>Vendas por evento</h2>
-              <p class="texto-suave">Faturamento de cada evento da igreja</p>
+              <p class="texto-suave">Faturamenão de cada evenão da igreja</p>
             </div>
             <button class="link" type="button" data-ir="vendas">Registrar venda</button>
           </header>
@@ -246,7 +246,7 @@
         <article class="cartao">
           <header class="cartao-topo">
             <div>
-              <h2>ÃÚltimas vendas</h2>
+              <h2>Ã.Últimas vendas</h2>
               <p class="texto-suave">As oito vendas mais recentes</p>
             </div>
             <button class="link" type="button" data-ir="vendas">Ver todas</button>
@@ -280,11 +280,11 @@
                 <input id="produtoCategoria" type="text" maxlength="60" placeholder="Ex.: VestuÃ¡rio">
               </div>
               <div class="campo">
-                <label for="produtoValor">PreÃ§o SEM acompanhamento (R$) *</label>
+                <label for="produtoValor">PreÃ§o SEM acompanhamenão (R$) *</label>
                 <input id="produtoValor" type="text" inputmode="decimal" placeholder="0,00" required>
               </div>
               <div class="campo">
-                <label><input id="produtoPermiteSuco" type="checkbox"> Permite acompanhamento com suco</label>
+                <label><input id="produtoPermiteSuco" type="checkbox"> Permite acompanhamenão com suco</label>
                 <span class="dica-campo">Marque para configurar preÃ§o e sabores do suco.</span>
               </div>
               <div class="campo" id="blocoPreçoSuco" hidden>
@@ -293,7 +293,7 @@
               </div>
               <div class="campo" id="blocoSaboresSuco" hidden>
                 <label for="produtoSaboresSuco">Sabores do suco</label>
-                <input id="produtoSaboresSuco" type="text" maxlength="400" placeholder="Ex.: Laranja, MaracujÃ¡, Uva">
+                <input id="produtoSaboresSuco" type="text" maxlength="400" placeholder="Ex.: Laranja, Maracujá¡, Uva">
               </div>
               <div class="campo" id="blocoEstoqueSuco" hidden>
                 <label for="produtoEstoqueSuco">Estoque de suco (opcional)</label>
@@ -301,7 +301,7 @@
                 <span class="dica-campo">Se preencher, o suco serÃ¡ descontado no estoque ao vender.</span>
               </div>
               <div class="campo">
-                <label><input id="produtoPermiteRefrigerante" type="checkbox"> Permite acompanhamento com refrigerante</label>
+                <label><input id="produtoPermiteRefrigerante" type="checkbox"> Permite acompanhamenão com refrigerante</label>
                 <span class="dica-campo">Marque para configurar preÃ§o e sabores do refrigerante.</span>
               </div>
               <div class="campo" id="blocoPreçoRefri" hidden>
@@ -310,7 +310,7 @@
               </div>
               <div class="campo" id="blocoSaboresRefri" hidden>
                 <label for="produtoSaboresRefrigerante">Sabores do refrigerante</label>
-                <input id="produtoSaboresRefrigerante" type="text" maxlength="400" placeholder="Ex.: Coca-Cola, GuaranÃ¡, Sprite">
+                <input id="produtoSaboresRefrigerante" type="text" maxlength="400" placeholder="Ex.: Coca-Cola, Guaraná¡, Sprite">
               </div>
               <div class="campo" id="blocoEstoqueRefri" hidden>
                 <label for="produtoEstoqueRefrigerante">Estoque de refrigerante (opcional)</label>
@@ -330,7 +330,7 @@
               <div class="campo">
                 <label for="produtoEstoque">Estoque inicial (total)</label>
                 <input id="produtoEstoque" type="number" min="0" step="1" value="0">
-                <span class="dica-campo" id="dicaEstoqueTotal">Quando houver sabores, este total será calculado automaticamente.</span>
+                <span class="dica-campo" id="dicaEstoqueTotal">Quanão houver sabores, este total será calculado automaticamente.</span>
               </div>
               <div class="campo">
                 <label for="produtoFoto">Foto do produto (opcional)</label>
@@ -396,7 +396,7 @@
           </header>
           <form id="formVenda" class="formulario" novalidate>
             <div class="campo campo-evento">
-              <label for="vendaEvento">Evento da igrejá *</label>
+              <label for="vendaEvento">Evenão da igrejá *</label>
               <input id="vendaEvento" type="text" list="listaEventos" maxlength="120" placeholder="Ex.: Bazar de Natal, Culto de MissÃµes, Congresso de Jovens" required>
               <datalist id="listaEventos"></datalist>
               <span class="dica-campo">Toda venda fica vinculada a um evento, para a administraÃ§Ã£o acompanhar o resultado de cada um.</span>
@@ -431,13 +431,13 @@
               <div class="campo">
                 <label for="vendaStatus">Situação do pagamento</label>
                 <select id="vendaStatus">
-                  <option value="pendente">Pagamento feito â€” aguardando confirmaÃ§Ã£o</option>
-                  <option value="pago">Recebimento confirmado</option>
+                  <option value="pendente">Pagamenão feito â€” aguardanão confirmaÃ§Ã£o</option>
+                  <option value="pago">Recebimenão confirmado</option>
                 </select>
-                <span class="dica-campo">Quando o cliente pagar, registre como "Pagamento feito". Depois confirme o recebimento na aba Contas a receber / Dashboard.</span>
+                <span class="dica-campo">Quanão o cliente pagar, registre como "Pagamenão feito". Depois confirme o recebimenão na aba Contas a receber / Dashboard.</span>
               </div>
               <div class="campo campo-vencimento" id="campoDias" hidden>
-                <label for="vendaVencimento">Daté para pagamento *</label>
+                <label for="vendaVencimento">Daté para pagamenão *</label>
                 <input id="vendaVencimento" type="date">
                 <span class="dica-campo" id="dicaVencimento">Selecione no calendário a daté que a pessoa vai pagar.</span>
               </div>
@@ -515,7 +515,7 @@
             <button class="filtro" type="button" data-filtro="semana">Semana</button>
             <button class="filtro" type="button" data-filtro="mes">MÃªs</button>
             <button class="filtro" type="button" data-filtro="ano">Ano</button>
-            <input id="buscaVendas" class="busca-filtro" type="search" placeholder="Buscar por cliente, evento ou produto..." aria-label="Buscar vendas">
+            <input id="buscaVendas" class="busca-filtro" type="search" placeholder="Buscar por cliente, evenão ou produto..." aria-label="Buscar vendas">
           </div>
           <div class="tabela-rolagem">
             <table class="tabela">
@@ -642,7 +642,7 @@
           <header class="cartao-topo">
             <div>
               <h2>Pedidos de preparo</h2>
-              <p class="texto-suave">Acompanhe o status dos pedidos que entram automaticamente quando uma venda Ã© registrada.</p>
+              <p class="texto-suave">Acompanhe o status dos pedidos que entram automaticamente quanão uma venda Ã© registrada.</p>
             </div>
           </header>
           <div class="tabela-rolagem">
@@ -711,7 +711,7 @@
       </header>
       <p class="texto-suave" id="receberDescricao"></p>
       <div class="campo">
-        <label for="receberForma">Forma de pagamento recebida</label>
+        <label for="receberForma">Forma de pagamenão recebida</label>
         <select id="receberForma">
           <option>Dinheiro</option>
           <option>Pix</option>
@@ -730,7 +730,7 @@
   </dialog>
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>
 
