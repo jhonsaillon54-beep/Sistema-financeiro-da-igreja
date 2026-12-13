@@ -1,0 +1,8 @@
+﻿# Dados locais (contém usuários/sessões/dados reais)
+dados/
+
+# Arquivos temporários
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
