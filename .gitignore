@@ -6,3 +6,6 @@ dados/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Backups locais
+backups-dados/
