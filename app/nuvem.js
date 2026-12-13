@@ -1776,10 +1776,14 @@
   /* ------------------------------------------------------------ configuração */
 
   function lerConfiguracao() {
-    let config = window.NUVEM_CONFIG || {};
+    const arquivo = window.NUVEM_CONFIG || {};
+    let config = arquivo;
     try {
       const salva = JSON.parse(localStorage.getItem(CHAVE_CONFIG) || 'null');
-      if (salva && salva.url && salva.anonKey) config = salva;
+      const arquivoPronto = /^https?:\/\//i.test(String(arquivo.url || '').trim()) && String(arquivo.anonKey || '').trim().length > 20;
+      // A configuração do arquivo (publicada junto com o site) tem prioridade.
+      // O localStorage só é usado quando o arquivo ainda não foi configurado.
+      if (!arquivoPronto && salva && salva.url && salva.anonKey) config = salva;
     } catch (_) {
       /* usa a configuração do arquivo */
     }

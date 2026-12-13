@@ -16,6 +16,6 @@
    ========================================================================== */
 
 window.NUVEM_CONFIG = {
-  url: '',
-  anonKey: '',
+  url: 'https://zempillcsowrssggsgbw.supabase.co',
+  anonKey: 'sb_publishable_b5LPNUC1z77ClYkIqdAD9g_xpEBxE_r',
 };

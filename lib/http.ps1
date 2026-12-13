@@ -60,7 +60,7 @@ function Send-Estatico {
     if ($tipos.ContainsKey($extensao)) { $tipo = $tipos[$extensao] }
 
     if ($extensao -eq '.html') {
-        $Contexto.Response.Headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'"
+        $Contexto.Response.Headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'"
     }
 
     Send-Bytes -Contexto $Contexto -Bytes ([System.IO.File]::ReadAllBytes($completo)) -Tipo $tipo
