@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 /* ==========================================================================
    VendaPro — aplicacao (JavaScript sem dependencias)
