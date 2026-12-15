@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IB Shalom Internacional — Controle de Vendas</title>
+  <title>IB Shalom Internacional - Controle de Vendas</title>
   <meta name="description" content="Controle de vendas da IB Shalom Internacional: dashboard de faturamento, vendas por evento, produtos, clientes com Google Maps e planilha Excel automática.">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <script src="tema.js?v=21"></script>
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="estilo.css?v=24">
 </head>
 <body>
 
   <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-grade" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
     <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
     <symbol id="i-carrinho" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6"/></symbol>
     <symbol id="i-pessoas" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
@@ -55,7 +56,7 @@
           <li><svg class="icone"><use href="#i-ok"/></svg> Registros somente-adição: nada é apagado</li>
         </ul>
       </div>
-      <p class="autenticacao-rodape">IB Shalom Internacional — dados salvos na sua própria máquina.</p>
+      <p class="autenticacao-rodape">IB Shalom Internacional - dados salvos na sua própria máquina.</p>
     </aside>
 
     <main class="autenticacao-painel">
@@ -130,7 +131,8 @@
 
   <!-- ===================== SISTEMA ===================== -->
   <div class="sistema" id="telaSistema" hidden>
-    <aside class="barra-lateral">
+    <div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
+    <aside class="barra-lateral" id="menuLateral">
       <div class="marca">
         <span class="marca-icone">IB</span>
         <span class="marca-texto"><strong>IB Shalom</strong><small>Internacional</small></span>
@@ -150,7 +152,7 @@
         <span class="avatar" id="usuarioAvatar">IB</span>
         <div class="usuario-dados">
           <strong id="usuarioNome">Usuário</strong>
-          <span id="usuarioEmail">—</span>
+          <span id="usuarioEmail">-</span>
         </div>
         <button class="botao-icone" id="botaoSair" type="button" title="Sair da conta"><svg class="icone"><use href="#i-sair"/></svg></button>
       </div>
@@ -158,9 +160,14 @@
 
     <main class="principal">
       <header class="cabecalho">
-        <div>
-          <h1 id="tituloPagina">Dashboard</h1>
-          <p id="subtituloPagina">Visão geral do seu negócio.</p>
+        <div class="cabecalho-titulo">
+          <button class="botao-menu-mobile" id="botaoMenu" type="button" aria-label="Abrir menu" aria-controls="menuLateral" aria-expanded="false" title="Menu">
+            <svg class="icone"><use href="#i-menu"/></svg>
+          </button>
+          <div>
+            <h1 id="tituloPagina">Dashboard</h1>
+            <p id="subtituloPagina">Visão geral do seu negócio.</p>
+          </div>
         </div>
         <div class="cabecalho-acoes">
           <button class="botao botao-tema" id="botaoTema" type="button" aria-label="Ativar modo escuro" aria-pressed="false" title="Ativar modo escuro">
@@ -182,7 +189,7 @@
             <header class="cartao-topo">
               <div>
                 <h2>Faturamento dos últimos 7 dias</h2>
-                <p class="texto-suave" id="resumoPeriodo">—</p>
+                <p class="texto-suave" id="resumoPeriodo">-</p>
               </div>
             </header>
             <div class="grafico" id="grafico"></div>
@@ -214,7 +221,7 @@
             <header class="cartao-topo">
               <div>
                 <h2>Contas a receber</h2>
-                <p class="texto-suave" id="resumoReceber">—</p>
+                <p class="texto-suave" id="resumoReceber">-</p>
               </div>
               <button class="link" type="button" data-ir="vendas">Registrar venda</button>
             </header>
@@ -353,7 +360,7 @@
           <header class="cartao-topo">
             <div>
               <h2>Produtos cadastrados</h2>
-              <p class="texto-suave" id="contagemProdutos">—</p>
+              <p class="texto-suave" id="contagemProdutos">-</p>
             </div>
           </header>
           <div class="tabela-rolagem">
@@ -506,7 +513,7 @@
           <header class="cartao-topo">
             <div>
               <h2>Vendas registradas</h2>
-              <p class="texto-suave" id="contagemVendas">—</p>
+              <p class="texto-suave" id="contagemVendas">-</p>
             </div>
           </header>
           <div class="filtros" id="filtroVendas" role="group" aria-label="Filtrar vendas por período">
@@ -578,7 +585,7 @@
           <header class="cartao-topo">
             <div>
               <h2>Clientes cadastrados</h2>
-              <p class="texto-suave" id="contagemClientes">—</p>
+              <p class="texto-suave" id="contagemClientes">-</p>
             </div>
           </header>
           <div class="tabela-rolagem">
@@ -732,11 +739,6 @@
   <div class="toasts" id="toasts" aria-live="polite"></div>
   <script src="nuvem-config.js?v=2"></script>
   <script src="nuvem.js?v=2"></script>
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>
-
-
-
-
-
