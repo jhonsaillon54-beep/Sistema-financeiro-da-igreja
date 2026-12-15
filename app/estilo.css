@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VendaPro — estilos
+   VendaPro â€” estilos
    ========================================================================== */
 
 :root {
@@ -60,6 +60,11 @@ body {
   color: var(--tinta);
   background: var(--fundo);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg {
+  max-width: 100%;
 }
 
 h1,
@@ -119,7 +124,7 @@ code {
   color: var(--tinta-media);
 }
 
-/* ---------------------------------------------------------------- botões -- */
+/* ---------------------------------------------------------------- botÃµes -- */
 
 .botao {
   display: inline-flex;
@@ -455,7 +460,11 @@ code {
   align-items: flex-end;
 }
 
-/* ----------------------------------------------------------- autenticação -- */
+.campo-inline > * {
+  min-width: 0;
+}
+
+/* ----------------------------------------------------------- autenticaÃ§Ã£o -- */
 
 .autenticacao {
   display: grid;
@@ -824,7 +833,7 @@ code {
   }
 }
 
-/* ---------------------------------------------------------------- cartões -- */
+/* ---------------------------------------------------------------- cartÃµes -- */
 
 .cartao {
   background: var(--branco);
@@ -851,7 +860,7 @@ code {
   margin-top: 3px;
 }
 
-/* ---------------------------------------------------------------- métricas -- */
+/* ---------------------------------------------------------------- mÃ©tricas -- */
 
 .grade-metricas {
   display: grid;
@@ -941,7 +950,7 @@ code {
   color: #b7ddcc;
 }
 
-/* ---------------------------------------------------------------- gráfico -- */
+/* ---------------------------------------------------------------- grÃ¡fico -- */
 
 .grade-dashboard {
   display: grid;
@@ -1087,12 +1096,14 @@ code {
   overflow-x: auto;
   margin: 0 -6px;
   padding: 0 6px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tabela {
   width: 100%;
   border-collapse: collapse;
   font-size: 13.5px;
+  min-width: 620px;
 }
 
 .tabela th {
@@ -1183,7 +1194,7 @@ code {
   color: var(--verde);
 }
 
-/* ------------------------------------------------------------ formulários -- */
+/* ------------------------------------------------------------ formulÃ¡rios -- */
 
 .formulario {
   display: flex;
@@ -1635,7 +1646,7 @@ code {
   color: #e8f3ee;
 }
 
-/* --------------------------------------------------------------- períodos -- */
+/* --------------------------------------------------------------- perÃ­odos -- */
 
 .grade-periodos {
   display: grid;
@@ -1780,7 +1791,7 @@ code {
   color: var(--tinta-suave);
 }
 
-/* ----------------------------------------------------------- situação/selos -- */
+/* ----------------------------------------------------------- situaÃ§Ã£o/selos -- */
 
 .selo-situacao {
   display: inline-flex;
@@ -1964,7 +1975,7 @@ code {
   color: #8ee6c4;
 }
 
-/* --------------------------------------------------------------- diálogo -- */
+/* --------------------------------------------------------------- diÃ¡logo -- */
 
 .dialogo {
   border: 0;
@@ -2018,6 +2029,10 @@ code {
   }
 
   .grade-periodos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grade-metricas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2131,8 +2146,125 @@ code {
 }
 
 @media (max-width: 640px) {
+  /* NavegaÃ§Ã£o mobile: barra inferior fixa (melhor uso em celular) */
+  .sistema {
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .barra-lateral {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    border-right: 0;
+    border-top: 1px solid var(--linha);
+    background: var(--branco);
+    box-shadow: 0 -8px 24px rgba(18, 32, 25, 0.08);
+    z-index: 50;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .barra-lateral .marca {
+    display: none;
+  }
+
+  .navegacao {
+    flex-direction: row;
+    flex: 1;
+    gap: 2px;
+    width: auto;
+    min-width: 0;
+    justify-content: space-between;
+  }
+
+  .nav-item {
+    flex: 1 1 0;
+    min-width: 56px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 4px;
+    font-size: 10px;
+    line-height: 1.1;
+    text-align: center;
+    border-radius: 10px;
+  }
+
+  .nav-item span {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .nav-item .icone {
+    width: 20px;
+    height: 20px;
+  }
+
+  .usuario {
+    border-top: 0;
+    border-left: 1px solid var(--linha);
+    padding: 0 0 0 8px;
+    margin-left: 4px;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    flex: none;
+  }
+
+  .usuario-dados,
+  .avatar {
+    display: none;
+  }
+
+  #botaoSair {
+    padding: 10px;
+  }
+
+  .principal {
+    padding: 18px 14px calc(96px + env(safe-area-inset-bottom));
+    max-width: 100%;
+  }
+
+  .cabecalho {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .cabecalho h1 {
+    font-size: 24px;
+  }
+
+  .cabecalho-acoes {
+    width: 100%;
+  }
+
+  .cabecalho-acoes .botao {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
   .grade-formulario {
     grid-template-columns: 1fr;
+  }
+
+  .grade-metricas,
+  .grade-periodos {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .bloco-itens-topo {
@@ -2151,6 +2283,11 @@ code {
     flex: 1;
   }
 
+  .acoes-formulario {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
   .acoes-formulario .botao {
     width: 100%;
   }
@@ -2161,6 +2298,7 @@ code {
 
   .grafico {
     gap: 5px;
+    height: 190px;
   }
 
   .dia-valor {
@@ -2172,7 +2310,13 @@ code {
   }
 
   .cartao {
-    padding: 18px;
+    padding: 16px;
+  }
+
+  .cartao-topo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 
   .acoes .botao {
@@ -2188,6 +2332,108 @@ code {
   .detalhes dd {
     text-align: left;
     margin-bottom: 10px;
+  }
+
+  .filtros {
+    gap: 8px;
+  }
+
+  .busca-filtro {
+    margin-left: 0;
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .filtro {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .campo-inline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tabela {
+    font-size: 13px;
+  }
+
+  .tabela th,
+  .tabela td {
+    padding: 10px 8px;
+  }
+
+  .dialogo-conteudo {
+    padding: 18px;
+  }
+
+  .aviso-nuvem {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    width: calc(100vw - 20px);
+    flex-wrap: wrap;
+  }
+
+  .aviso-nuvem-acao {
+    width: 100%;
+  }
+
+  .nuvem-config-acoes .botao {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .cabecalho h1 {
+    font-size: 22px;
+  }
+
+  .cabecalho-acoes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rotulo-tema {
+    display: none;
+  }
+
+  .botao-tema {
+    justify-content: center;
+  }
+
+  .metrica-valor {
+    font-size: 24px;
+  }
+
+  .cartao-autenticacao {
+    padding: 22px 18px;
+  }
+
+  .cartao-autenticacao h1 {
+    font-size: 24px;
+  }
+
+  .nav-item span {
+    font-size: 9px;
+  }
+
+  .item-venda {
+    flex-wrap: wrap;
+  }
+
+  .item-venda-subtotal {
+    margin-left: auto;
+  }
+
+  .linha-colecao {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toast {
+    min-width: 0;
+    width: calc(100vw - 24px);
   }
 }
 
@@ -2317,3 +2563,32 @@ code {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+
+
+@media (max-width: 360px) {
+  .principal {
+    padding: 14px 10px calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .cartao {
+    padding: 14px;
+  }
+
+  .metrica {
+    padding: 16px;
+  }
+
+  .nav-item span {
+    display: none;
+  }
+
+  .nav-item {
+    min-width: 44px;
+    padding: 10px 2px;
+  }
+}
+
+
+
