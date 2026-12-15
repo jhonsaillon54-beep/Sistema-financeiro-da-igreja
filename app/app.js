@@ -1,7 +1,7 @@
 'use strict';
 
 /* ==========================================================================
-   VendaPro — aplicacao (JavaScript sem dependencias)
+   VendaPro Ã¢â‚¬â€ aplicacao (JavaScript sem dependencias)
    ========================================================================== */
 
 const CHAVE_TOKEN = 'vendapro.token';
@@ -96,14 +96,14 @@ async function api(caminho, opcoes = {}) {
   }
   if (resposta.status === 401) {
     encerrarSessaoLocal();
-    throw new Error(dados.erro || 'Sessão expirada. Entre novamente.');
+    throw new Error(dados.erro || 'SessÃƒÂ£o expirada. Entre novamente.');
   }
-  if (!resposta.ok) throw new Error(dados.erro || 'Não foi possível concluir a operação.');
+  if (!resposta.ok) throw new Error(dados.erro || 'NÃƒÂ£o foi possÃƒÂ­vel concluir a operaÃƒÂ§ÃƒÂ£o.');
   return dados;
 }
 
 function mensagemSemServidor() {
-  return 'Sem conexão com o servidor local. Abra o sistema pelo iniciar.bat e mantenha a janela preta aberta enquanto usa.';
+  return 'Sem conexÃƒÂ£o com o servidor local. Abra o sistema pelo iniciar.bat e mantenha a janela preta aberta enquanto usa.';
 }
 
 function mostrarAvisoServidor() {
@@ -123,7 +123,7 @@ function aplicarTema(tema) {
   try {
     localStorage.setItem(CHAVE_TEMA, escolhido);
   } catch (_) {
-    /* armazenamento indisponível: tema vale só nesta página */
+    /* armazenamento indisponÃƒÂ­vel: tema vale sÃƒÂ³ nesta pÃƒÂ¡gina */
   }
 
   const botao = $('#botaoTema');
@@ -145,14 +145,14 @@ function alternarTema() {
 /* ------------------------------------------------------------- formatos -- */
 
 function formatarData(dataIso) {
-  if (!dataIso) return '—';
+  if (!dataIso) return 'Ã¢â‚¬â€';
   const partes = String(dataIso).slice(0, 10).split('-');
   if (partes.length !== 3) return dataIso;
   return `${partes[2]}/${partes[1]}/${partes[0]}`;
 }
 
 function formatarDataHora(dataIso) {
-  if (!dataIso) return '—';
+  if (!dataIso) return 'Ã¢â‚¬â€';
   const data = new Date(dataIso);
   if (Number.isNaN(data.getTime())) return dataIso;
   return data.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
@@ -162,7 +162,7 @@ function formatarTelefone(digitos) {
   const limpo = String(digitos || '').replace(/\D/g, '');
   if (limpo.length === 11) return `(${limpo.slice(0, 2)}) ${limpo.slice(2, 7)}-${limpo.slice(7)}`;
   if (limpo.length === 10) return `(${limpo.slice(0, 2)}) ${limpo.slice(2, 6)}-${limpo.slice(6)}`;
-  return digitos || '—';
+  return digitos || 'Ã¢â‚¬â€';
 }
 
 function formatarTamanho(bytes) {
@@ -202,7 +202,7 @@ function descricaoPrazo(dias) {
   if (!Number.isFinite(valor)) return '';
   if (valor < 0) return `${numero.format(-valor)} dia(s) em atraso`;
   if (valor === 0) return 'vence hoje';
-  if (valor === 1) return 'vence amanhã';
+  if (valor === 1) return 'vence amanhÃƒÂ£';
   return `vence em ${numero.format(valor)} dias`;
 }
 
@@ -222,7 +222,7 @@ function nomeDia(dataIso) {
   return data.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
 }
 
-/* ---------------------------------------------------------------- sessão -- */
+/* ---------------------------------------------------------------- sessÃƒÂ£o -- */
 
 function encerrarSessaoLocal() {
   estado.token = '';
@@ -253,7 +253,7 @@ function mostrarAutenticacao() {
 function mostrarSistema() {
   $('#telaAutenticacao').hidden = true;
   $('#telaSistema').hidden = false;
-  const nome = estado.usuario?.nome || 'Usuário';
+  const nome = estado.usuario?.nome || 'UsuÃƒÂ¡rio';
   $('#usuarioNome').textContent = nome;
   $('#usuarioEmail').textContent = estado.usuario?.email || '';
   $('#usuarioAvatar').textContent = iniciais(nome);
@@ -340,17 +340,38 @@ function atualizarEventos() {
   if (!campo.value) campo.value = localStorage.getItem(CHAVE_EVENTO) || '';
 }
 
-/* --------------------------------------------------------------- navegação -- */
+/* --------------------------------------------------------------- navegaÃƒÂ§ÃƒÂ£o -- */
 
 const titulos = {
-  dashboard: ['Dashboard', 'Visão geral do faturamento da igreja.'],
+  dashboard: ['Dashboard', 'VisÃƒÂ£o geral do faturamento da igreja.'],
   produtos: ['Produtos', 'Cadastre, edite e organize os produtos.'],
-  estoque: ['Estoque', 'Acompanhe a quantidade disponível de cada produto.'],
+  estoque: ['Estoque', 'Acompanhe a quantidade disponÃƒÂ­vel de cada produto.'],
   vendas: ['Vendas', 'Cada venda vinculada ao evento da igreja.'],
-  clientes: ['Clientes', 'Contatos e localizações para atendimento.'],
+  clientes: ['Clientes', 'Contatos e localizaÃƒÂ§ÃƒÂµes para atendimento.'],
   pedidos: ['Pedidos', 'Acompanhe o status dos pedidos de preparo.'],
-  planilha: ['Planilha', 'Excel automático, backups e verificação de integridade.'],
+  planilha: ['Planilha', 'Excel automÃƒÂ¡tico, backups e verificaÃƒÂ§ÃƒÂ£o de integridade.'],
 };
+
+function abrirMenuMobile() {
+  document.body.classList.add('menu-aberto');
+  const botao = $('#botaoMenu');
+  if (botao) botao.setAttribute('aria-expanded', 'true');
+  const overlay = $('#menuOverlay');
+  if (overlay) overlay.hidden = false;
+}
+
+function fecharMenuMobile() {
+  document.body.classList.remove('menu-aberto');
+  const botao = $('#botaoMenu');
+  if (botao) botao.setAttribute('aria-expanded', 'false');
+  const overlay = $('#menuOverlay');
+  if (overlay) overlay.hidden = true;
+}
+
+function alternarMenuMobile() {
+  if (document.body.classList.contains('menu-aberto')) fecharMenuMobile();
+  else abrirMenuMobile();
+}
 
 function irPara(visao) {
   if (!titulos[visao]) visao = 'dashboard';
@@ -366,6 +387,7 @@ function irPara(visao) {
   const [titulo, subtitulo] = titulos[visao];
   $('#tituloPagina').textContent = titulo;
   $('#subtituloPagina').textContent = subtitulo;
+  fecharMenuMobile();
 
   if (visao === 'planilha') {
     carregarInfoPlanilha();
@@ -410,7 +432,7 @@ function renderizarPeriodos() {
   const cartoes = [
     { chave: 'total', rotulo: 'Faturamento total', icone: 'carrinho', destaque: true },
     { chave: 'semana', rotulo: 'Esta semana', icone: 'calendario' },
-    { chave: 'mes', rotulo: 'Este mês', icone: 'calendario' },
+    { chave: 'mes', rotulo: 'Este mÃƒÂªs', icone: 'calendario' },
     { chave: 'ano', rotulo: 'Este ano', icone: 'calendario' },
   ];
 
@@ -424,7 +446,7 @@ function renderizarPeriodos() {
         criar('p', { classe: 'periodo-valor', texto: moeda.format(dados.total || 0) }),
         criar('p', {
           classe: 'periodo-dica',
-          texto: `${numero.format(dados.vendas || 0)} venda(s) paga(s) • ${numero.format(dados.itens || 0)} item(ns)`,
+          texto: `${numero.format(dados.vendas || 0)} venda(s) paga(s) Ã¢â‚¬Â¢ ${numero.format(dados.itens || 0)} item(ns)`,
         })
       )
     );
@@ -437,7 +459,7 @@ function renderizarFormasPagamento() {
   area.textContent = '';
   const itens = estado.painel?.porFormaPagamento || [];
   if (!itens.length) {
-    area.append(criar('p', { classe: 'vazio', texto: 'Nenhuma venda paga ainda. As formas de pagamento aparecem após o recebimento.' }));
+    area.append(criar('p', { classe: 'vazio', texto: 'Nenhuma venda paga ainda. As formas de pagamento aparecem apÃƒÂ³s o recebimento.' }));
     return;
   }
 
@@ -454,7 +476,7 @@ function renderizarFormasPagamento() {
           criar('span', { texto: moeda.format(item.total) })
         ),
         criar('div', { classe: 'forma-barra' }, barra),
-        criar('span', { classe: 'forma-detalhe', texto: `${numero.format(item.vendas)} venda(s) • ${percentual}% do total` })
+        criar('span', { classe: 'forma-detalhe', texto: `${numero.format(item.vendas)} venda(s) Ã¢â‚¬Â¢ ${percentual}% do total` })
       )
     );
   }
@@ -473,15 +495,15 @@ function renderizarContasReceber() {
   if (!aReceber.quantidade) {
     if (resumo) resumo.textContent = 'Nenhum pagamento pendente: tudo recebido.';
   } else {
-    let texto = `${numero.format(aReceber.quantidade)} conta(s) • ${moeda.format(aReceber.total)} aguardando pagamento`;
-    if (aReceber.vencidas) texto += ` • ${numero.format(aReceber.vencidas)} vencida(s)`;
-    if (aReceber.vencendoHoje) texto += ` • ${numero.format(aReceber.vencendoHoje)} vencendo hoje`;
+    let texto = `${numero.format(aReceber.quantidade)} conta(s) Ã¢â‚¬Â¢ ${moeda.format(aReceber.total)} aguardando pagamento`;
+    if (aReceber.vencidas) texto += ` Ã¢â‚¬Â¢ ${numero.format(aReceber.vencidas)} vencida(s)`;
+    if (aReceber.vencendoHoje) texto += ` Ã¢â‚¬Â¢ ${numero.format(aReceber.vencendoHoje)} vencendo hoje`;
     if (resumo) resumo.textContent = texto;
   }
 
   const contas = painel.contasReceber || [];
   if (!contas.length) {
-    tabelaVazia(tbody, 5, 'Nenhuma conta a receber. Todas as vendas estão pagas.');
+    tabelaVazia(tbody, 5, 'Nenhuma conta a receber. Todas as vendas estÃƒÂ£o pagas.');
     return;
   }
 
@@ -494,7 +516,7 @@ function renderizarContasReceber() {
     tbody.append(
       criar('tr', {},
         criar('td', {}, criar('div', { classe: 'celula-principal' },
-          criar('strong', { texto: conta.clienteNome || '—' }),
+          criar('strong', { texto: conta.clienteNome || 'Ã¢â‚¬â€' }),
           criar('span', { texto: conta.evento || 'Sem evento' })
         )),
         criar('td', {}, criar('div', { classe: 'celula-principal' },
@@ -526,20 +548,20 @@ function renderizarMetricas() {
       rotulo: 'Aguardando pagamento',
       valor: moeda.format(painel.aReceber?.total || 0),
       dica: painel.aReceber?.quantidade
-        ? `${numero.format(painel.aReceber.quantidade)} conta(s) • ${numero.format(painel.aReceber.vencidas || 0)} vencida(s)`
+        ? `${numero.format(painel.aReceber.quantidade)} conta(s) Ã¢â‚¬Â¢ ${numero.format(painel.aReceber.vencidas || 0)} vencida(s)`
         : 'nenhum pagamento pendente',
       icone: 'relogio',
     },
     {
       rotulo: 'Vendas realizadas',
       valor: numero.format(painel.vendas || 0),
-      dica: `${numero.format(painel.vendasPagas || 0)} paga(s) • ${numero.format(painel.aReceber?.quantidade || 0)} a receber`,
+      dica: `${numero.format(painel.vendasPagas || 0)} paga(s) Ã¢â‚¬Â¢ ${numero.format(painel.aReceber?.quantidade || 0)} a receber`,
       icone: 'carrinho',
     },
     {
-      rotulo: 'Ticket médio',
+      rotulo: 'Ticket mÃƒÂ©dio',
       valor: moeda.format(painel.ticketMedio || 0),
-      dica: 'valor médio por venda paga',
+      dica: 'valor mÃƒÂ©dio por venda paga',
       icone: 'grade',
     },
     {
@@ -574,7 +596,7 @@ function renderizarGrafico() {
     const percentual = Math.max(dia.total > 0 ? 6 : 0, Math.round((dia.total / maior) * 100));
     const barra = criar('div', {
       classe: 'barra' + (dia.total > 0 ? '' : ' valor-zero'),
-      title: `${formatarData(dia.data)} — ${moeda.format(dia.total)}`,
+      title: `${formatarData(dia.data)} Ã¢â‚¬â€ ${moeda.format(dia.total)}`,
     });
     barra.style.height = percentual + '%';
 
@@ -588,7 +610,7 @@ function renderizarGrafico() {
   }
 
   const totalSemana = porDia.reduce((soma, dia) => soma + dia.total, 0);
-  $('#resumoPeriodo').textContent = `${moeda.format(totalSemana)} no período`;
+  $('#resumoPeriodo').textContent = `${moeda.format(totalSemana)} no perÃƒÂ­odo`;
 }
 
 function renderizarTopProdutos() {
@@ -643,7 +665,7 @@ function renderizarUltimasVendas() {
   tbody.textContent = '';
   const vendas = estado.painel?.ultimasVendas || [];
   if (!vendas.length) {
-    tabelaVazia(tbody, 7, 'Nenhuma venda registrada até agora. Vá em "Vendas" para começar.');
+    tabelaVazia(tbody, 7, 'Nenhuma venda registrada atÃƒÂ© agora. VÃƒÂ¡ em "Vendas" para comeÃƒÂ§ar.');
     return;
   }
   for (const venda of vendas) {
@@ -654,10 +676,10 @@ function renderizarUltimasVendas() {
           criar('strong', { texto: venda.clienteNome }),
           criar('span', { texto: formatarDataHora(venda.criadoEm) })
         )),
-        criar('td', { texto: venda.evento || '—' }),
-        criar('td', { texto: venda.itensResumo || '—' }),
+        criar('td', { texto: venda.evento || 'Ã¢â‚¬â€' }),
+        criar('td', { texto: venda.itensResumo || 'Ã¢â‚¬â€' }),
         criar('td', { classe: 'alinhar-direita', texto: moeda.format(venda.total) }),
-        criar('td', { texto: venda.formaPagamento || venda.pagamento || '—' }),
+        criar('td', { texto: venda.formaPagamento || venda.pagamento || 'Ã¢â‚¬â€' }),
         criar('td', {}, seloSituacao(venda))
       )
     );
@@ -828,7 +850,7 @@ function avisarEstoqueBaixo(produtoIds) {
     }
   }
   if (!avisos.length) return;
-  toast(`Atenção: ${avisos.join(' ')}`, 'aviso');
+  toast(`AtenÃƒÂ§ÃƒÂ£o: ${avisos.join(' ')}`, 'aviso');
 }
 
 function renderizarProdutos() {
@@ -837,7 +859,7 @@ function renderizarProdutos() {
   $('#contagemProdutos').textContent = `${numero.format(estado.produtos.length)} produto(s) cadastrado(s)`;
 
   if (!estado.produtos.length) {
-    tabelaVazia(tbody, 6, 'Nenhum produto cadastrado. Use o formulário acima para começar.');
+    tabelaVazia(tbody, 6, 'Nenhum produto cadastrado. Use o formulÃƒÂ¡rio acima para comeÃƒÂ§ar.');
     return;
   }
 
@@ -848,15 +870,15 @@ function renderizarProdutos() {
       criar('button', { classe: 'acao', type: 'button', onclick: () => editarProduto(produto.id) }, 'Editar'),
       criar('button', { classe: 'acao acao-perigo', type: 'button', onclick: () => excluirProduto(produto.id) }, 'Excluir')
     );
-    const detalhes = [`${produto.categoria || 'Geral'} • ${numero.format(vendidos)} vendido(s)`];
+    const detalhes = [`${produto.categoria || 'Geral'} Ã¢â‚¬Â¢ ${numero.format(vendidos)} vendido(s)`];
     if (produto.permiteSuco || Number(produto.precoComSuco) > 0) {
-      const ps = Number(produto.precoComSuco) > 0 ? moeda.format(produto.precoComSuco) : 'sem preço definido';
-      const es = estoqueControlado(produto.estoqueSuco) ? ` • estoque suco: ${numero.format(Math.max(0, Number(produto.estoqueSuco || 0) - quantidadeVendidaAcompanhamento(produto.id, 'suco')))}` : '';
+      const ps = Number(produto.precoComSuco) > 0 ? moeda.format(produto.precoComSuco) : 'sem preÃƒÂ§o definido';
+      const es = estoqueControlado(produto.estoqueSuco) ? ` Ã¢â‚¬Â¢ estoque suco: ${numero.format(Math.max(0, Number(produto.estoqueSuco || 0) - quantidadeVendidaAcompanhamento(produto.id, 'suco')))}` : '';
       detalhes.push(`Suco: ${ps}${es}`);
     }
     if (produto.permiteRefrigerante || Number(produto.precoComRefrigerante) > 0) {
-      const pr = Number(produto.precoComRefrigerante) > 0 ? moeda.format(produto.precoComRefrigerante) : 'sem preço definido';
-      const er = estoqueControlado(produto.estoqueRefrigerante) ? ` • estoque refri: ${numero.format(Math.max(0, Number(produto.estoqueRefrigerante || 0) - quantidadeVendidaAcompanhamento(produto.id, 'refrigerante')))}` : '';
+      const pr = Number(produto.precoComRefrigerante) > 0 ? moeda.format(produto.precoComRefrigerante) : 'sem preÃƒÂ§o definido';
+      const er = estoqueControlado(produto.estoqueRefrigerante) ? ` Ã¢â‚¬Â¢ estoque refri: ${numero.format(Math.max(0, Number(produto.estoqueRefrigerante || 0) - quantidadeVendidaAcompanhamento(produto.id, 'refrigerante')))}` : '';
       detalhes.push(`Refrigerante: ${pr}${er}`);
     }
     tbody.append(
@@ -872,7 +894,7 @@ function renderizarProdutos() {
         criar('td', { classe: 'alinhar-direita', texto: moeda.format(produto.valor) }),
         criar('td', {
           classe: 'alinhar-direita',
-          title: `Estoque inicial: ${numero.format(produto.estoque || 0)} • Vendidos: ${numero.format(vendidos)}`,
+          title: `Estoque inicial: ${numero.format(produto.estoque || 0)} Ã¢â‚¬Â¢ Vendidos: ${numero.format(vendidos)}`,
           texto: numero.format(Math.max(0, disponivel)),
         }),
         criar('td', { texto: formatarDataHora(produto.atualizadoEm || produto.criadoEm) }),
@@ -942,7 +964,7 @@ function renderizarEstoque() {
   }
 
   const cartoes = [
-    { rotulo: 'Produtos cadastrados', valor: numero.format(estado.produtos.length), dica: 'itens no catálogo', icone: 'caixa' },
+    { rotulo: 'Produtos cadastrados', valor: numero.format(estado.produtos.length), dica: 'itens no catÃƒÂ¡logo', icone: 'caixa' },
     { rotulo: 'Unidades em estoque', valor: numero.format(totalItens), dica: 'soma das quantidades', icone: 'caixa' },
     { rotulo: 'Valor em estoque', valor: moeda.format(totalValor), dica: 'quantidade x valor', icone: 'grade' },
     { rotulo: 'Sabores sem estoque', valor: numero.format(saboresSemEstoque), dica: `${numero.format(saboresBaixo)} com estoque baixo`, icone: 'alerta' },
@@ -972,7 +994,7 @@ function renderizarEstoque() {
     const temSabores = temEstoquePorSabor(produto);
     const linhasNome = [
       criar('strong', { texto: produto.nome }),
-      criar('span', { texto: `${numero.format(vendidos)} vendido(s) • inicial ${numero.format(produto.estoque || 0)}` })
+      criar('span', { texto: `${numero.format(vendidos)} vendido(s) Ã¢â‚¬Â¢ inicial ${numero.format(produto.estoque || 0)}` })
     ];
     if (estoqueControlado(produto.estoqueSuco)) {
       const vs = quantidadeVendidaAcompanhamento(produto.id, 'suco');
@@ -996,7 +1018,7 @@ function renderizarEstoque() {
         criar('th', { texto: 'Sabor' }),
         criar('th', { classe: 'alinhar-direita', texto: 'Quantidade' }),
         criar('th', { classe: 'alinhar-direita', texto: 'Vendidos' }),
-        criar('th', { texto: 'Situação' })
+        criar('th', { texto: 'SituaÃƒÂ§ÃƒÂ£o' })
       )));
       const corpoSab = criar('tbody');
       for (const sabor of Object.keys(mapaEstoqueSabores(produto) || {})) {
@@ -1066,13 +1088,13 @@ async function lerFotoProduto(arquivo) {
   if (!arquivo.type.startsWith('image/')) throw new Error('Escolha um arquivo de imagem.');
   const dataUrl = await new Promise((resolve, reject) => {
     const leitor = new FileReader();
-    leitor.onerror = () => reject(new Error('Não foi possível ler a imagem.'));
+    leitor.onerror = () => reject(new Error('NÃƒÂ£o foi possÃƒÂ­vel ler a imagem.'));
     leitor.onload = () => resolve(String(leitor.result || ''));
     leitor.readAsDataURL(arquivo);
   });
   const img = await new Promise((resolve, reject) => {
     const imagem = new Image();
-    imagem.onerror = () => reject(new Error('Imagem inválida.'));
+    imagem.onerror = () => reject(new Error('Imagem invÃƒÂ¡lida.'));
     imagem.onload = () => resolve(imagem);
     imagem.src = dataUrl;
   });
@@ -1199,7 +1221,7 @@ function editarProduto(id) {
   renderizarCamposEstoqueSabores(estoquePorSabor || {});
   atualizarCamposAcompanhamentoProduto();
   definirFotoProduto(produto.foto || '');
-  $('#botaoSalvarProduto').textContent = 'Salvar alterações';
+  $('#botaoSalvarProduto').textContent = 'Salvar alteraÃƒÂ§ÃƒÂµes';
   $('#botaoCancelarProduto').hidden = false;
   $('#formProduto').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -1271,7 +1293,7 @@ function editarVenda(id) {
   }
   renderizarItensVenda();
   sincronizarStatusComPagamento();
-  $('#botaoRegistrarVenda').textContent = 'Salvar alterações da venda';
+  $('#botaoRegistrarVenda').textContent = 'Salvar alteraÃƒÂ§ÃƒÂµes da venda';
   $('#botaoCancelarVenda').hidden = false;
   irPara('vendas');
   $('#formVenda').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1302,7 +1324,7 @@ async function excluirVenda(id) {
   if (!venda) return;
   const ok = await confirmarAcao({
     titulo: 'Excluir venda',
-    mensagem: `Excluir a venda de ${moeda.format(venda.total || 0)} (${venda.clienteNome || 'cliente'})? Essa ação remove a venda do sistema.`,
+    mensagem: `Excluir a venda de ${moeda.format(venda.total || 0)} (${venda.clienteNome || 'cliente'})? Essa aÃƒÂ§ÃƒÂ£o remove a venda do sistema.`,
     botao: 'Excluir venda',
   });
   if (!ok) return;
@@ -1310,7 +1332,7 @@ async function excluirVenda(id) {
     await api('/vendas/excluir', { method: 'POST', body: JSON.stringify({ id }) });
     if (estado.vendaEditandoId === id) cancelarEdicaoVenda();
     await carregarDados();
-    toast('Venda excluída.');
+    toast('Venda excluÃƒÂ­da.');
   } catch (erro) { toast(erro.message, 'erro'); }
 }
 
@@ -1319,7 +1341,7 @@ async function excluirProduto(id) {
   if (!produto) return;
   const ok = await confirmarAcao({
     titulo: 'Excluir produto',
-    mensagem: `Excluir o produto "${produto.nome}"? Essa ação remove o produto da lista.`,
+    mensagem: `Excluir o produto "${produto.nome}"? Essa aÃƒÂ§ÃƒÂ£o remove o produto da lista.`,
     botao: 'Excluir produto',
   });
   if (!ok) return;
@@ -1327,7 +1349,7 @@ async function excluirProduto(id) {
     await api('/produtos/excluir', { method: 'POST', body: JSON.stringify({ id }) });
     if (estado.produtoEditandoId === id) cancelarEdicaoProduto();
     await carregarDados();
-    toast('Produto excluído.');
+    toast('Produto excluÃƒÂ­do.');
   } catch (erro) {
     toast(erro.message, 'erro');
   }
@@ -1372,7 +1394,7 @@ function renderizarVendas() {
     return alvo.includes(busca);
   });
 
-  const rotulos = { todas: 'total', hoje: 'hoje', semana: 'nesta semana', mes: 'neste mês', ano: 'neste ano' };
+  const rotulos = { todas: 'total', hoje: 'hoje', semana: 'nesta semana', mes: 'neste mÃƒÂªs', ano: 'neste ano' };
   const sufixo = filtro === 'todas' ? '' : ` (${rotulos[filtro]})`;
   const sufixoBusca = busca ? ' (filtradas)' : sufixo;
   $('#contagemVendas').textContent = `${numero.format(vendas.length)} venda(s)${sufixoBusca}`;
@@ -1383,8 +1405,8 @@ function renderizarVendas() {
 
   if (!vendas.length) {
     tabelaVazia(tbody, 8, filtro === 'todas'
-      ? 'Nenhuma venda registrada. Preencha o formulário acima para lançar a primeira.'
-      : 'Nenhuma venda encontrada neste período.');
+      ? 'Nenhuma venda registrada. Preencha o formulÃƒÂ¡rio acima para lanÃƒÂ§ar a primeira.'
+      : 'Nenhuma venda encontrada neste perÃƒÂ­odo.');
     return;
   }
 
@@ -1396,14 +1418,14 @@ function renderizarVendas() {
     const celulaItens = criar('div', { classe: 'celula-principal' });
     const itensVenda = venda.itens || [];
     if (!itensVenda.length) {
-      celulaItens.append(criar('span', { texto: '—' }));
+      celulaItens.append(criar('span', { texto: 'Ã¢â‚¬â€' }));
     } else {
       for (const item of itensVenda) {
         const produtoBase = item.produtoNomeBase || (item.produtoNome || '').split(' (')[0].split(' + ')[0] || item.produtoNome || 'Produto';
-        const sabor = item.sabor ? ` • Sabor: ${item.sabor}` : '';
+        const sabor = item.sabor ? ` Ã¢â‚¬Â¢ Sabor: ${item.sabor}` : '';
         const acomp = item.comRefrigerante ? 'Refrigerante' : (item.comSuco ? 'Suco' : 'Sem acompanhamento');
         const saborAcomp = item.comRefrigerante ? (item.saborRefrigerante ? ` (${item.saborRefrigerante})` : '') : (item.comSuco ? (item.saborSuco ? ` (${item.saborSuco})` : '') : '');
-        const detalhe = `${item.quantidade}x ${produtoBase}${sabor} • ${acomp}${saborAcomp} — ${moeda.format(item.valorUnitario)} (=${moeda.format(Number(item.subtotal || (item.valorUnitario * item.quantidade) || 0))})`;
+        const detalhe = `${item.quantidade}x ${produtoBase}${sabor} Ã¢â‚¬Â¢ ${acomp}${saborAcomp} Ã¢â‚¬â€ ${moeda.format(item.valorUnitario)} (=${moeda.format(Number(item.subtotal || (item.valorUnitario * item.quantidade) || 0))})`;
         celulaItens.append(criar('span', { texto: detalhe }));
       }
     }
@@ -1413,11 +1435,11 @@ function renderizarVendas() {
           criar('strong', { texto: formatarData(venda.data) }),
           criar('span', { texto: formatarDataHora(venda.criadoEm) })
         )),
-        criar('td', { texto: venda.clienteNome || '—' }),
-        criar('td', { texto: venda.evento || '—' }),
+        criar('td', { texto: venda.clienteNome || 'Ã¢â‚¬â€' }),
+        criar('td', { texto: venda.evento || 'Ã¢â‚¬â€' }),
         criar('td', {}, celulaItens),
         criar('td', { classe: 'alinhar-direita', texto: moeda.format(venda.total) }),
-        criar('td', { texto: venda.formaPagamento || venda.pagamento || '—' }),
+        criar('td', { texto: venda.formaPagamento || venda.pagamento || 'Ã¢â‚¬â€' }),
         criar('td', {}, seloSituacao(venda)),
         criar('td', { classe: 'alinhar-direita' }, acoes)
       )
@@ -1433,7 +1455,7 @@ function renderizarClientes() {
   $('#contagemClientes').textContent = `${numero.format(estado.clientes.length)} cliente(s) cadastrado(s)`;
 
   if (!estado.clientes.length) {
-    tabelaVazia(tbody, 4, 'Nenhum cliente cadastrado. Use o formulário acima para começar.');
+    tabelaVazia(tbody, 4, 'Nenhum cliente cadastrado. Use o formulÃƒÂ¡rio acima para comeÃƒÂ§ar.');
     return;
   }
 
@@ -1448,8 +1470,8 @@ function renderizarClientes() {
         href: linkMapa,
         target: '_blank',
         rel: 'noopener noreferrer',
-        title: 'Abrir localização no Google Maps',
-      }, icone('mapa'), cliente.localizacao ? 'Abrir localização' : 'Abrir no Maps'));
+        title: 'Abrir localizaÃƒÂ§ÃƒÂ£o no Google Maps',
+      }, icone('mapa'), cliente.localizacao ? 'Abrir localizaÃƒÂ§ÃƒÂ£o' : 'Abrir no Maps'));
     }
     if (cliente.telefone) {
       acoes.append(criar('a', {
@@ -1463,17 +1485,17 @@ function renderizarClientes() {
     acoes.append(criar('button', { classe: 'acao', type: 'button', onclick: () => editarCliente(cliente.id) }, 'Editar'));
     acoes.append(criar('button', { classe: 'acao acao-perigo', type: 'button', onclick: () => excluirCliente(cliente.id) }, 'Excluir'));
 
-    const detalheEndereco = [cliente.complemento, cliente.cidade].filter(Boolean).join(' — ');
+    const detalheEndereco = [cliente.complemento, cliente.cidade].filter(Boolean).join(' Ã¢â‚¬â€ ');
     tbody.append(
       criar('tr', {},
         criar('td', {}, criar('div', { classe: 'celula-principal' },
           criar('strong', { texto: cliente.nome }),
-          criar('span', { texto: cliente.localizacao ? 'Localização do cliente salva' : (cliente.complemento || cliente.cidade || '') })
+          criar('span', { texto: cliente.localizacao ? 'LocalizaÃƒÂ§ÃƒÂ£o do cliente salva' : (cliente.complemento || cliente.cidade || '') })
         )),
         criar('td', { texto: formatarTelefone(cliente.telefone) }),
         criar('td', {}, criar('div', { classe: 'celula-principal' },
-          criar('span', { texto: enderecoLinha || '—' }),
-          criar('span', { texto: detalheEndereco || '—' })
+          criar('span', { texto: enderecoLinha || 'Ã¢â‚¬â€' }),
+          criar('span', { texto: detalheEndereco || 'Ã¢â‚¬â€' })
         )),
         criar('td', {}, acoes)
       )
@@ -1492,7 +1514,7 @@ function editarCliente(id) {
   $('#clienteCidade').value = c.cidade || '';
   $('#clienteComplemento').value = c.complemento || '';
   $('#clienteLocalizacao').value = c.localizacao || '';
-  $('#botaoSalvarCliente').textContent = 'Salvar alterações';
+  $('#botaoSalvarCliente').textContent = 'Salvar alteraÃƒÂ§ÃƒÂµes';
   $('#botaoCancelarCliente').hidden = false;
   $('#formCliente').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -1509,7 +1531,7 @@ async function excluirCliente(id) {
   if (!c) return;
   const ok = await confirmarAcao({
     titulo: 'Excluir cliente',
-    mensagem: `Excluir o cliente "${c.nome}"? Essa ação remove o cliente da lista.`,
+    mensagem: `Excluir o cliente "${c.nome}"? Essa aÃƒÂ§ÃƒÂ£o remove o cliente da lista.`,
     botao: 'Excluir cliente',
   });
   if (!ok) return;
@@ -1517,7 +1539,7 @@ async function excluirCliente(id) {
     await api('/clientes/excluir', { method: 'POST', body: JSON.stringify({ id }) });
     if (estado.clienteEditandoId === id) cancelarEdicaoCliente();
     await carregarDados();
-    toast('Cliente excluído.');
+    toast('Cliente excluÃƒÂ­do.');
   } catch (erro) { toast(erro.message, 'erro'); }
 }
 
@@ -1525,7 +1547,7 @@ function situacaoDoPedido(status) {
   const s = (status || '').trim().toLowerCase();
   if (s === 'pronto') return { classe: 'pronto', texto: 'Pronto' };
   if (s === 'em_preparo') return { classe: 'preparo', texto: 'Em preparo' };
-  return { classe: 'pendente', texto: 'Ainda não começou' };
+  return { classe: 'pendente', texto: 'Ainda nÃƒÂ£o comeÃƒÂ§ou' };
 }
 
 function renderizarPedidos() {
@@ -1535,20 +1557,20 @@ function renderizarPedidos() {
 
   const pedidos = estado.pedidos || [];
   if (!pedidos.length) {
-    tbody.append(criar('tr', {}, criar('td', { classe: 'vazio', colspan: 6 }, 'Nenhum pedido registrado. Use o formulário acima para começar.')));
+    tbody.append(criar('tr', {}, criar('td', { classe: 'vazio', colspan: 6 }, 'Nenhum pedido registrado. Use o formulÃƒÂ¡rio acima para comeÃƒÂ§ar.')));
     return;
   }
 
   for (const pedido of pedidos) {
-    const cliente = estado.clientes.find((c) => c.id === pedido.clienteId) || { nome: pedido.clienteNome || '—' };
+    const cliente = estado.clientes.find((c) => c.id === pedido.clienteId) || { nome: pedido.clienteNome || 'Ã¢â‚¬â€' };
     const situacao = situacaoDoPedido(pedido.status);
     const totalItens = Number(pedido.quantidade || 0) || (pedido.itens || []).reduce((s, i) => s + Number(i.quantidade || 0), 0);
     const total = Number(pedido.total || 0) || (pedido.itens || []).reduce((s, i) => s + Number(i.valorUnitario || 0) * Number(i.quantidade || 0), 0);
-    const nomeProduto = pedido.produtoNome || (pedido.itens && pedido.itens[0] && pedido.itens[0].produtoNome) || '—';
+    const nomeProduto = pedido.produtoNome || (pedido.itens && pedido.itens[0] && pedido.itens[0].produtoNome) || 'Ã¢â‚¬â€';
 
     tbody.append(
       criar('tr', {},
-        criar('td', {}, criar('strong', { texto: cliente.nome || '—' })),
+        criar('td', {}, criar('strong', { texto: cliente.nome || 'Ã¢â‚¬â€' })),
         criar('td', {}, 
           criar('div', { classe: 'celula-principal' },
             criar('strong', { texto: nomeProduto }),
@@ -1631,7 +1653,7 @@ async function excluirPedido(id) {
     await api('/pedidos/excluir', { method: 'POST', body: JSON.stringify({ id }) });
     if (estado.pedidoEditandoId === id) cancelarEdicaoPedido();
     await carregarDados();
-    toast('Pedido excluído.');
+    toast('Pedido excluÃƒÂ­do.');
   } catch (erro) { toast(erro.message, 'erro'); }
 }
 
@@ -1646,7 +1668,7 @@ function atualizarSeletores() {
     if (listaClientes) {
       listaClientes.textContent = '';
       for (const cliente of estado.clientes) {
-        const tel = cliente.telefone ? ` — ${formatarTelefone(cliente.telefone)}` : '';
+        const tel = cliente.telefone ? ` Ã¢â‚¬â€ ${formatarTelefone(cliente.telefone)}` : '';
         listaClientes.append(criar('option', { value: cliente.nome }, `${cliente.nome}${tel}`));
       }
     }
@@ -1662,7 +1684,7 @@ function atualizarSeletores() {
     produtoSelect.append(criar('option', { value: '' }, 'Selecione um produto...'));
     for (const produto of estado.produtos) {
       const disponivel = Math.max(0, estoqueDisponivel(produto));
-      const rotulo = `${produto.nome} — ${moeda.format(produto.valor)} (${numero.format(disponivel)} em estoque)`;
+      const rotulo = `${produto.nome} Ã¢â‚¬â€ ${moeda.format(produto.valor)} (${numero.format(disponivel)} em estoque)`;
       const opcao = criar('option', { value: produto.id }, rotulo);
       if (disponivel <= 0) opcao.disabled = true;
       produtoSelect.append(opcao);
@@ -1687,7 +1709,7 @@ function atualizarSeletores() {
     pedidoProduto.textContent = '';
     pedidoProduto.append(criar('option', { value: '' }, 'Selecione um produto...'));
     for (const produto of estado.produtos) {
-      pedidoProduto.append(criar('option', { value: produto.id }, `${produto.nome} — ${moeda.format(produto.valor)}`));
+      pedidoProduto.append(criar('option', { value: produto.id }, `${produto.nome} Ã¢â‚¬â€ ${moeda.format(produto.valor)}`));
     }
     if (estado.produtos.some((p) => p.id === atual)) pedidoProduto.value = atual;
   }
@@ -1816,10 +1838,10 @@ function adicionarItemVenda() {
   const quantidade = parseInt($('#vendaQuantidade').value, 10);
 
   if (!produtoId) return toast('Selecione um produto para adicionar.', 'erro');
-  if (!Number.isInteger(quantidade) || quantidade < 1) return toast('Informe uma quantidade válida.', 'erro');
+  if (!Number.isInteger(quantidade) || quantidade < 1) return toast('Informe uma quantidade vÃƒÂ¡lida.', 'erro');
 
   const produto = estado.produtos.find((item) => item.id === produtoId);
-  if (!produto) return toast('Produto não encontrado. Atualize a página.', 'erro');
+  if (!produto) return toast('Produto nÃƒÂ£o encontrado. Atualize a pÃƒÂ¡gina.', 'erro');
 
   const sabores = Array.isArray(produto.sabores) ? produto.sabores : [];
   const saboresSuco = Array.isArray(produto.saboresSuco) ? produto.saboresSuco : [];
@@ -1838,30 +1860,30 @@ function adicionarItemVenda() {
   if (temEstoquePorSabor(produto)) {
     const dispSabor = estoqueSaborDisponivelParaVenda(produto, sabor);
     if (dispSabor !== null && dispSabor <= 0) {
-      return toast(`"${produto.nome}" (${sabor}) está sem estoque disponível para esta venda.`, 'erro');
+      return toast(`"${produto.nome}" (${sabor}) estÃƒÂ¡ sem estoque disponÃƒÂ­vel para esta venda.`, 'erro');
     }
     if (dispSabor !== null && quantidade > dispSabor) {
-      return toast(`Estoque insuficiente para "${produto.nome}" (${sabor}). Disponível: ${numero.format(dispSabor)} unidade(s).`, 'erro');
+      return toast(`Estoque insuficiente para "${produto.nome}" (${sabor}). DisponÃƒÂ­vel: ${numero.format(dispSabor)} unidade(s).`, 'erro');
     }
   } else {
     const disponivel = estoqueDisponivelParaVenda(produto);
     if (disponivel <= 0) {
-      return toast(`"${produto.nome}" está sem estoque disponível para esta venda.`, 'erro');
+      return toast(`"${produto.nome}" estÃƒÂ¡ sem estoque disponÃƒÂ­vel para esta venda.`, 'erro');
     }
     if (quantidade > disponivel) {
-      return toast(`Estoque insuficiente para "${produto.nome}". Disponível: ${numero.format(disponivel)} unidade(s).`, 'erro');
+      return toast(`Estoque insuficiente para "${produto.nome}". DisponÃƒÂ­vel: ${numero.format(disponivel)} unidade(s).`, 'erro');
     }
   }
   if (comSuco) {
     const dispSuco = estoqueAcompDisponivelParaVenda(produto, 'suco');
     if (dispSuco !== Infinity && quantidade > dispSuco) {
-      return toast(`Estoque de suco insuficiente para "${produto.nome}". Disponível: ${numero.format(Math.max(0, dispSuco))} unidade(s).`, 'erro');
+      return toast(`Estoque de suco insuficiente para "${produto.nome}". DisponÃƒÂ­vel: ${numero.format(Math.max(0, dispSuco))} unidade(s).`, 'erro');
     }
   }
   if (comRefrigerante) {
     const dispRefri = estoqueAcompDisponivelParaVenda(produto, 'refrigerante');
     if (dispRefri !== Infinity && quantidade > dispRefri) {
-      return toast(`Estoque de refrigerante insuficiente para "${produto.nome}". Disponível: ${numero.format(Math.max(0, dispRefri))} unidade(s).`, 'erro');
+      return toast(`Estoque de refrigerante insuficiente para "${produto.nome}". DisponÃƒÂ­vel: ${numero.format(Math.max(0, dispRefri))} unidade(s).`, 'erro');
     }
   }
 
@@ -1884,7 +1906,7 @@ function adicionarItemVenda() {
 
 /* ---------------------------------------------------------------- planilha -- */
 
-const rotulosColecao = { usuarios: 'Usuários', produtos: 'Produtos', clientes: 'Clientes', vendas: 'Vendas' };
+const rotulosColecao = { usuarios: 'UsuÃƒÂ¡rios', produtos: 'Produtos', clientes: 'Clientes', vendas: 'Vendas' };
 
 async function carregarInfoPlanilha() {
   const lista = $('#detalhesPlanilha');
@@ -1895,9 +1917,9 @@ async function carregarInfoPlanilha() {
     const linhas = [
       ['Arquivo', info.caminho],
       ['Tamanho', formatarTamanho(info.tamanho)],
-      ['Última geração', info.atualizadoEm ? formatarDataHora(info.atualizadoEm) : '—'],
-      ['Backups diários', `${numero.format(info.backups || 0)} arquivo(s)`],
-      ['Cópias em', info.pastaBackups],
+      ['ÃƒÅ¡ltima geraÃƒÂ§ÃƒÂ£o', info.atualizadoEm ? formatarDataHora(info.atualizadoEm) : 'Ã¢â‚¬â€'],
+      ['Backups diÃƒÂ¡rios', `${numero.format(info.backups || 0)} arquivo(s)`],
+      ['CÃƒÂ³pias em', info.pastaBackups],
     ];
     for (const [rotulo, valor] of linhas) {
       lista.append(criar('dt', { texto: rotulo }), criar('dd', { texto: valor }));
@@ -1918,7 +1940,7 @@ async function verificarIntegridade() {
 
     area.append(criar('div', { classe: 'integridade-topo ' + (integridade.ok ? 'ok' : 'falha') },
       icone(integridade.ok ? 'escudo' : 'alerta'),
-      integridade.ok ? 'Todos os registros conferem com a trilha de auditoria.' : 'Foram encontradas divergências nos dados.'
+      integridade.ok ? 'Todos os registros conferem com a trilha de auditoria.' : 'Foram encontradas divergÃƒÂªncias nos dados.'
     ));
 
     for (const colecao of integridade.colecoes || []) {
@@ -1927,7 +1949,7 @@ async function verificarIntegridade() {
         criar('span', { texto: `${numero.format(colecao.registros)} registro(s)` }),
         criar('span', { classe: 'selo ' + (colecao.status === 'integro' ? 'ok' : 'falha') },
           icone(colecao.status === 'integro' ? 'ok' : 'alerta'),
-          colecao.status === 'integro' ? 'íntegro' : 'alterado'
+          colecao.status === 'integro' ? 'ÃƒÂ­ntegro' : 'alterado'
         )
       ));
     }
@@ -1948,7 +1970,7 @@ async function baixarPlanilha() {
   ocupado(botao, 'Gerando...');
   try {
     const resposta = await fetch('/api/planilha', { headers: { Authorization: 'Bearer ' + estado.token } });
-    if (!resposta.ok) throw new Error('Não foi possível gerar a planilha.');
+    if (!resposta.ok) throw new Error('NÃƒÂ£o foi possÃƒÂ­vel gerar a planilha.');
     const blob = await resposta.blob();
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -1986,7 +2008,7 @@ async function atualizarPlanilha() {
   }
 }
 
-/* ---------------------------------------------------------------- conversão -- */
+/* ---------------------------------------------------------------- conversÃƒÂ£o -- */
 
 function converterNumero(texto) {
   let limpo = String(texto || '').replace(/[^\d,.-]/g, '');
@@ -1999,6 +2021,17 @@ function converterNumero(texto) {
 
 function ligarEventos() {
   aplicarTema(temaAtual());
+
+  const botaoMenu = #botaoMenu;
+  if (botaoMenu) botaoMenu.addEventListener('click', alternarMenuMobile);
+  const menuOverlay = #menuOverlay;
+  if (menuOverlay) menuOverlay.addEventListener('click', fecharMenuMobile);
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 640) fecharMenuMobile();
+  });
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape') fecharMenuMobile();
+  });
 
   $$('.nav-item').forEach((botao) => {
     botao.addEventListener('click', () => irPara(botao.dataset.visao));
@@ -2073,9 +2106,9 @@ function ligarEventos() {
     const confirmar = $('#cadastroConfirmar').value;
 
     if (nome.length < 2) return mostrarErro('#erroCadastro', 'Informe seu nome completo.');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return mostrarErro('#erroCadastro', 'Informe um e-mail válido.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return mostrarErro('#erroCadastro', 'Informe um e-mail vÃƒÂ¡lido.');
     if (senha.length < 6) return mostrarErro('#erroCadastro', 'A senha deve ter pelo menos 6 caracteres.');
-    if (senha !== confirmar) return mostrarErro('#erroCadastro', 'As senhas não conferem.');
+    if (senha !== confirmar) return mostrarErro('#erroCadastro', 'As senhas nÃƒÂ£o conferem.');
 
     const botao = $('#botaoCadastro');
     ocupado(botao, 'Criando conta...');
@@ -2095,10 +2128,10 @@ function ligarEventos() {
     try {
       await api('/logout', { method: 'POST' });
     } catch (_) {
-      /* sessão já encerrada */
+      /* sessÃƒÂ£o jÃƒÂ¡ encerrada */
     }
     encerrarSessaoLocal();
-    toast('Você saiu da conta.');
+    toast('VocÃƒÂª saiu da conta.');
   });
 
   $('#botaoAtualizar').addEventListener('click', async () => {
@@ -2136,7 +2169,7 @@ function ligarEventos() {
   atualizarCamposAcompanhamentoProduto();
   $('#produtoSabores')?.addEventListener('input', () => {
     const atuais = coletarEstoquePorSabor() || {};
-    // também tenta preservar valores digitados no DOM atual
+    // tambÃƒÂ©m tenta preservar valores digitados no DOM atual
     const lista = $('#listaEstoqueSabores');
     if (lista) {
       lista.querySelectorAll('input[data-sabor-estoque]').forEach((inp) => { atuais[inp.dataset.saborEstoque] = Math.max(0, parseInt(inp.value || '0', 10) || 0); });
@@ -2263,7 +2296,7 @@ function ligarEventos() {
       $('#vendaCliente').value = dados.cliente.nome;
       return dados.cliente;
     }
-    throw new Error('Não foi possível cadastrar o cliente automaticamente.');
+    throw new Error('NÃƒÂ£o foi possÃƒÂ­vel cadastrar o cliente automaticamente.');
   }
 
   $('#formVenda').addEventListener('submit', async (evento) => {
@@ -2275,20 +2308,20 @@ function ligarEventos() {
       return toast('Informe o nome do evento da venda.', 'erro');
     }
     if (!clienteNomeDigitado) return toast('Informe ou selecione o cliente da venda.', 'erro');
-    if (!estado.itensVenda.length) return toast('Adicione pelo menos um produto à venda.', 'erro');
+    if (!estado.itensVenda.length) return toast('Adicione pelo menos um produto ÃƒÂ  venda.', 'erro');
 
     for (const item of estado.itensVenda) {
       const produto = estado.produtos.find((registro) => registro.id === item.produtoId);
-      if (!produto) return toast('Produto não encontrado. Atualize a página.', 'erro');
+      if (!produto) return toast('Produto nÃƒÂ£o encontrado. Atualize a pÃƒÂ¡gina.', 'erro');
       const maximo = Math.max(0, estoqueMaximoVenda(produto));
       if (item.quantidade > maximo) {
-        return toast(`Estoque insuficiente para "${produto.nome}". Disponível: ${numero.format(maximo)} unidade(s).`, 'erro');
+        return toast(`Estoque insuficiente para "${produto.nome}". DisponÃƒÂ­vel: ${numero.format(maximo)} unidade(s).`, 'erro');
       }
     }
 
     const formaPagamento = $('#vendaPagamento').value;
     let statusPagamento = $('#vendaStatus').value === 'pendente' ? 'pendente' : 'pago';
-    if (['Pix', 'Cartão de débito', 'Cartão de crédito'].includes(formaPagamento)) statusPagamento = 'pago';
+    if (['Pix', 'CartÃƒÂ£o de dÃƒÂ©bito', 'CartÃƒÂ£o de crÃƒÂ©dito'].includes(formaPagamento)) statusPagamento = 'pago';
     if (formaPagamento === 'A combinar') statusPagamento = 'pendente';
     const vencimentoInput = ($('#vendaVencimento')?.value || '').trim();
     const dias = parseInt($('#vendaDias').value || '10', 10);
@@ -2376,7 +2409,7 @@ function ligarEventos() {
 
       if (!clienteId) return mostrarErro('#erroPedido', 'Selecione o cliente.');
       if (!produtoId) return mostrarErro('#erroPedido', 'Selecione o produto.');
-      if (!Number.isInteger(quantidade) || quantidade < 1) return mostrarErro('#erroPedido', 'Informe uma quantidade válida.');
+      if (!Number.isInteger(quantidade) || quantidade < 1) return mostrarErro('#erroPedido', 'Informe uma quantidade vÃƒÂ¡lida.');
 
       const botao = $('#botaoSalvarPedido');
       ocupado(botao, 'Salvando...');
@@ -2408,7 +2441,7 @@ function sincronizarStatusComPagamento() {
   const select = $('#vendaStatus');
   if (!select) return;
   const forma = $('#vendaPagamento')?.value || '';
-  const jaPago = ['Dinheiro', 'Pix', 'Cartão de débito', 'Cartão de crédito'].includes(forma);
+  const jaPago = ['Dinheiro', 'Pix', 'CartÃƒÂ£o de dÃƒÂ©bito', 'CartÃƒÂ£o de crÃƒÂ©dito'].includes(forma);
   const aguardando = forma === 'A combinar';
   if (jaPago) select.value = 'pago';
   else if (aguardando) select.value = 'pendente';
@@ -2418,7 +2451,7 @@ function sincronizarStatusComPagamento() {
     dica.textContent = jaPago
       ? 'Forma de pagamento considerada paga automaticamente.'
       : aguardando
-        ? 'A combinar: a venda fica aguardando pagamento até a confirmação.'
+        ? 'A combinar: a venda fica aguardando pagamento atÃƒÂ© a confirmaÃƒÂ§ÃƒÂ£o.'
         : 'Escolha manualmente entre aguardando pagamento e recebido.';
   }
   atualizarVencimentoVenda();
@@ -2434,7 +2467,7 @@ function atualizarVencimentoVenda(origem = '') {
   if (campoNum) campoNum.hidden = !pendente;
   const dataVenda = $('#vendaData')?.value || hojeIso();
   if (!pendente) {
-    if (dica) dica.textContent = 'Selecione no calendário a data que a pessoa vai pagar.';
+    if (dica) dica.textContent = 'Selecione no calendÃƒÂ¡rio a data que a pessoa vai pagar.';
     return;
   }
   const inpData = $('#vendaVencimento');
@@ -2461,7 +2494,7 @@ function atualizarVencimentoVenda(origem = '') {
 
 function abrirReceber(conta) {
   estado.contaReceberAtual = conta;
-  $('#receberDescricao').textContent = `${conta.clienteNome || 'Cliente'} — ${moeda.format(conta.total)}${conta.evento ? ` • ${conta.evento}` : ''}. Vencimento: ${formatarData(conta.vencimento)}.`;
+  $('#receberDescricao').textContent = `${conta.clienteNome || 'Cliente'} Ã¢â‚¬â€ ${moeda.format(conta.total)}${conta.evento ? ` Ã¢â‚¬Â¢ ${conta.evento}` : ''}. Vencimento: ${formatarData(conta.vencimento)}.`;
   $('#receberForma').value = 'Pix';
   $('#erroReceber').hidden = true;
   $('#erroReceber').textContent = '';
@@ -2503,7 +2536,7 @@ function confirmarAcao({ titulo = 'Confirmar', mensagem = '', botao = 'Excluir' 
   });
 }
 
-/* ----------------------------------------------------------------- início -- */
+/* ----------------------------------------------------------------- inÃƒÂ­cio -- */
 
 async function iniciar() {
   ligarEventos();
@@ -2535,7 +2568,7 @@ async function iniciar() {
     const setup = await resposta.json();
     if (setup.primeiroAcesso) {
       alternarFormulario('cadastro');
-      toast('Bem-vindo! Crie a primeira conta para começar a usar o sistema.');
+      toast('Bem-vindo! Crie a primeira conta para comeÃƒÂ§ar a usar o sistema.');
     }
   } catch (_) {
     mostrarAvisoServidor();
@@ -2543,6 +2576,8 @@ async function iniciar() {
 }
 
 iniciar();
+
+
 
 
 
