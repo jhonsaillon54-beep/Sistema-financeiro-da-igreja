@@ -931,6 +931,45 @@ async function excluirEventoCompleto(nome) {
   }
 }
 
+function imprimirDetalhesEvento() {
+  const cartao = $('#cartaoDetalheEvento');
+  if (!cartao || cartao.hidden || !estado.eventoFechamento) {
+    toast('Abra os detalhes de um evento antes de imprimir.', 'aviso');
+    return;
+  }
+  const titulo = $('#tituloDetalheEvento')?.textContent || 'Detalhes do evento';
+  const resumo = $('#resumoDetalheEvento')?.textContent || '';
+  const finalidade = $('#finalidadeEvento')?.value || '';
+  const conteudo = $('#conteudoDetalheEvento')?.innerHTML || '';
+  const janela = window.open('', '_blank');
+  if (!janela) {
+    toast('Permita pop-ups para imprimir os dados do evento.', 'aviso');
+    return;
+  }
+  janela.document.open();
+  janela.document.write(`<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>${titulo.replace(/[<>&"]/g, '')}</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#18231e;margin:32px;font-size:12px}
+h1{font-size:22px;margin:0 0 8px}h2{font-size:16px;margin:24px 0 10px}
+p{line-height:1.5;color:#53615a}.cabecalho{border-bottom:2px solid #1b8d68;padding-bottom:14px;margin-bottom:18px}
+.finalidade{padding:10px;background:#f2f6f3;border-radius:6px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;page-break-inside:auto}
+thead{display:table-header-group}tr{page-break-inside:avoid;page-break-after:auto}
+th,td{border:1px solid #dce3df;padding:8px;text-align:left;vertical-align:top}
+th{background:#eef3f0;font-weight:700}td.alinhar-direita{text-align:right}
+span{color:#53615a}.selo-situacao{border:1px solid #ddd;padding:3px 6px;border-radius:4px}
+@page{size:auto;margin:14mm}
+@media print{body{margin:0}}
+</style></head><body>
+<div class="cabecalho"><h1>IB Shalom — Relatório de evento</h1><strong>${titulo}</strong><p>${resumo}</p></div>
+<div class="finalidade"><strong>Finalidade:</strong> ${finalidade || 'Não informada'}</div>
+${conteudo}
+<script>window.onload=()=>{window.focus();window.print();};<\/script>
+</body></html>`);
+  janela.document.close();
+}
+
 function selecionarEvento(nome) {
   estado.eventoFechamento = nome;
   renderizarDetalheEvento();
