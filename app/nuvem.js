@@ -1612,6 +1612,20 @@
     return { ok: true, evento: registro };
   }
 
+  async function excluirEventoInfo(api, usuarioId, corpo) {
+    const nome = textoObrigatorio(corpo && corpo.nome, 'o nome do evento', 2, 120);
+    const chave = nome.trim().toLowerCase();
+    const dados = await lerColecoes(api, ['eventos', 'vendas', 'recebimentos'], usuarioId);
+    const vendasEvento = dados.vendas.filter((venda) => String(venda.evento || '').trim().toLowerCase() === chave);
+    const idsVendas = new Set(vendasEvento.map((venda) => String(venda.id)));
+    const recebimentosEvento = dados.recebimentos.filter((item) => idsVendas.has(String(item.vendaId)));
+    for (const item of recebimentosEvento) await api.excluir('recebimentos', item.id, usuarioId);
+    for (const venda of vendasEvento) await api.excluir('vendas', venda.id, usuarioId);
+    const eventos = dados.eventos.filter((evento) => String(evento.nome || '').trim().toLowerCase() === chave);
+    for (const evento of eventos) await api.excluir('eventos', evento.id, usuarioId);
+    return { ok: true, vendasExcluidas: vendasEvento.length, recebimentosExcluidos: recebimentosEvento.length };
+  }
+
   async function montarPainel(api, usuarioId) {
     const dados = await lerColecoes(api, ['vendas', 'recebimentos', 'clientes', 'produtos'], usuarioId);
     const vendas = comSituacao(dados.vendas, dados.recebimentos);
@@ -1765,6 +1779,10 @@
 
       case 'POST /eventos/salvar':
         return await salvarEventoInfo(banco, usuarioId, corpo);
+
+      case 'POST /eventos/excluir':
+        if (!usuario || usuario.papel !== 'administrador') throw new ErroValidacao('Somente administradores podem excluir eventos.');
+        return await excluirEventoInfo(banco, usuarioId, corpo);
 
       case 'GET /dashboard':
         return { ok: true, dashboard: await montarPainel(banco, usuarioId) };
