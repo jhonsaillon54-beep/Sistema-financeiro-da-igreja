@@ -59,9 +59,17 @@ begin
     'consulta'
   )
   on conflict (id) do nothing;
+
+  -- Se ainda não existe administrador principal, a primeira conta criada
+  -- recebe esse papel automaticamente.
+  if not exists (select 1 from public.perfis_usuarios where principal=true) then
+    update public.perfis_usuarios
+    set status='aprovado', papel='administrador', principal=true, atualizado_em=now()
+    where id=new.id;
+  end if;
   return new;
 end;
-$$;
+$;
 
 drop trigger if exists ao_criar_usuario_perfil on auth.users;
 create trigger ao_criar_usuario_perfil
