@@ -1948,7 +1948,7 @@ async function atualizarStatusPedido(pedidoId) {
   try {
     const dados = await api('/pedidos/atualizar', {
       method: 'POST',
-      body: JSON.stringify({ pedido: { ...pedido, status: proximoStatus } }),
+      body: JSON.stringify({ id: pedido.id, status: proximoStatus }),
     });
     const atualizado = dados.pedido || { ...pedido, status: proximoStatus };
     const indice = estado.pedidos.findIndex((item) => item.id === pedidoId);
