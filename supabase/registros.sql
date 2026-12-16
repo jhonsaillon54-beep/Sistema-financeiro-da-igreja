@@ -194,6 +194,38 @@ grant execute on function public.meu_perfil() to authenticated;
 grant execute on function public.listar_usuarios() to authenticated;
 grant execute on function public.gerenciar_usuario(uuid,text,text) to authenticated;
 
+create or replace function public.usuario_aprovado()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (
+    select 1 from public.perfis_usuarios p
+    where p.id=auth.uid() and p.status='aprovado'
+  );
+$;
+
+create or replace function public.usuario_pode_escrever()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (
+    select 1 from public.perfis_usuarios p
+    where p.id=auth.uid() and p.status='aprovado'
+      and p.papel in ('administrador','operador')
+  );
+$;
+
+revoke all on function public.usuario_aprovado() from public, anon;
+revoke all on function public.usuario_pode_escrever() from public, anon;
+grant execute on function public.usuario_aprovado() to authenticated;
+grant execute on function public.usuario_pode_escrever() to authenticated;
+
 -- Dados compartilhados: qualquer conta aprovada pode consultar os mesmos registros.
 -- Somente administradores e operadores podem gravar; contas de consulta são somente leitura.
 drop policy if exists "registros_somente_do_dono" on public.registros;
@@ -204,35 +236,20 @@ drop policy if exists "registros_usuarios_aprovados_exclusao" on public.registro
 
 create policy "registros_usuarios_aprovados_leitura"
 on public.registros for select to authenticated
-using (exists (
-  select 1 from public.perfis_usuarios p
-  where p.id=auth.uid() and p.status='aprovado'
-));
+using (public.usuario_aprovado());
 
 create policy "registros_usuarios_aprovados_escrita"
 on public.registros for insert to authenticated
-with check (exists (
-  select 1 from public.perfis_usuarios p
-  where p.id=auth.uid() and p.status='aprovado' and p.papel in ('administrador','operador')
-));
+with check (public.usuario_pode_escrever());
 
 create policy "registros_usuarios_aprovados_atualizacao"
 on public.registros for update to authenticated
-using (exists (
-  select 1 from public.perfis_usuarios p
-  where p.id=auth.uid() and p.status='aprovado' and p.papel in ('administrador','operador')
-))
-with check (exists (
-  select 1 from public.perfis_usuarios p
-  where p.id=auth.uid() and p.status='aprovado' and p.papel in ('administrador','operador')
-));
+using (public.usuario_pode_escrever())
+with check (public.usuario_pode_escrever());
 
 create policy "registros_usuarios_aprovados_exclusao"
 on public.registros for delete to authenticated
-using (exists (
-  select 1 from public.perfis_usuarios p
-  where p.id=auth.uid() and p.status='aprovado' and p.papel in ('administrador','operador')
-));
+using (public.usuario_pode_escrever());
 
 grant select, insert, update, delete on public.registros to authenticated;
 
