@@ -1942,16 +1942,23 @@ async function atualizarStatusPedido(pedidoId) {
   const indiceAtual = novosStatus.indexOf((pedido.status || 'pendente').trim().toLowerCase());
   const proximoIndice = (indiceAtual + 1) % novosStatus.length;
   const proximoStatus = novosStatus[proximoIndice];
+  const botao = [...$('#tabelaPedidos').querySelectorAll('button')].find((item) => item.closest('tr')?.querySelector('strong')?.textContent === (pedido.clienteNome || ''));
+  if (botao) ocupado(botao, 'Salvando...');
 
   try {
-    await api('/pedidos/atualizar', {
+    const dados = await api('/pedidos/atualizar', {
       method: 'POST',
-      body: JSON.stringify({ id: pedido.id, status: proximoStatus }),
+      body: JSON.stringify({ pedido: { ...pedido, status: proximoStatus } }),
     });
-    toast('Status atualizado para: ' + proximoStatus);
-    await carregarDados();
+    const atualizado = dados.pedido || { ...pedido, status: proximoStatus };
+    const indice = estado.pedidos.findIndex((item) => item.id === pedidoId);
+    if (indice >= 0) estado.pedidos[indice] = atualizado;
+    renderizarPedidos();
+    toast('Status atualizado para: ' + proximoStatus.replace('_', ' '));
   } catch (erro) {
     toast(erro.message, 'erro');
+  } finally {
+    if (botao) liberar(botao);
   }
 }
 
