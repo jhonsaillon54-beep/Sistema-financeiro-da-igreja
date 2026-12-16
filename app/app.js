@@ -890,7 +890,12 @@ function renderizarFechamento() {
         criar('td', { classe: 'alinhar-direita' }, criar('strong', { texto: moeda.format(grupo.faturamento) })),
         criar('td', { classe: 'alinhar-direita', texto: grupo.aReceber ? `${moeda.format(grupo.aReceber)} (${numero.format(grupo.devedores.length)})` : '—' }),
         criar('td', { classe: 'alinhar-direita' },
-          criar('button', { classe: 'botao botao-mini', type: 'button', onclick: () => selecionarEvento(grupo.nome) }, 'Ver detalhes')
+          criar('div', { classe: 'linha-acoes' },
+            criar('button', { classe: 'botao botao-mini', type: 'button', onclick: () => selecionarEvento(grupo.nome) }, 'Ver detalhes'),
+            estado.usuario?.papel === 'administrador'
+              ? criar('button', { classe: 'acao acao-perigo', type: 'button', onclick: () => excluirEventoCompleto(grupo.nome) }, 'Excluir')
+              : null
+          )
         )
       )
     );
@@ -904,6 +909,26 @@ function renderizarFechamento() {
   }
 
   renderizarDetalheEvento();
+}
+
+async function excluirEventoCompleto(nome) {
+  const grupo = agruparFechamento(estado.vendas || []).find((item) => item.nome === nome);
+  if (!grupo) return toast('Evento não encontrado.', 'erro');
+  const ok = await confirmarAcao({
+    titulo: 'Excluir evento inteiro',
+    mensagem: `Tem certeza que deseja excluir o evento "${nome}"? Serão excluídas permanentemente as ${grupo.vendas.length} venda(s) vinculada(s) e os respectivos registros de recebimento. Essa ação não pode ser desfeita.`,
+    botao: 'Excluir evento e vendas',
+  });
+  if (!ok) return;
+  try {
+    await api('/eventos/excluir', { method: 'POST', body: JSON.stringify({ nome }) });
+    estado.eventoFechamento = '';
+    estado.eventosInfo = (estado.eventosInfo || []).filter((item) => String(item.nome || '').trim().toLowerCase() !== nome.trim().toLowerCase());
+    await carregarDados();
+    toast('Evento e registros vinculados excluídos.');
+  } catch (erro) {
+    toast(erro.message, 'erro');
+  }
 }
 
 function selecionarEvento(nome) {
