@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IB Shalom Internacional - Controle de Vendas</title>
-  <meta name="description" content="Controle de vendas da IB Shalom Internacional: dashboard de faturamento, vendas por evento, produtos, clientes com Google Maps e planilha Excel automática.">
+  <meta name="description" content="Controle de vendas da IB Shalom Internacional: dashboard de faturamento, vendas por evento, produtos, clientes com Google Maps e planilha Excel autom�tica.">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <script src="tema.js?v=21"></script>
   <link rel="stylesheet" href="estilo.css?v=24">
@@ -46,17 +46,17 @@
       </div>
       <div class="autenticacao-textos">
         <p class="sobrescrito">Controle de vendas</p>
-        <h2>Todo o faturamento da igreja, em um só lugar.</h2>
-        <p>Cadastre produtos, registre as vendas de cada evento, organize os clientes e mantenha tudo salvo em uma planilha Excel que nunca perde histórico.</p>
+        <h2>Todo o faturamento da igreja, em um s� lugar.</h2>
+        <p>Cadastre produtos, registre as vendas de cada evento, organize os clientes e mantenha tudo salvo em uma planilha Excel que nunca perde hist�rico.</p>
         <ul class="lista-beneficios">
           <li><svg class="icone"><use href="#i-ok"/></svg> Vendas separadas por evento da igreja</li>
           <li><svg class="icone"><use href="#i-ok"/></svg> Dashboard de faturamento em tempo real</li>
           <li><svg class="icone"><use href="#i-ok"/></svg> Clientes com telefone e rota no Google Maps</li>
           <li><svg class="icone"><use href="#i-ok"/></svg> Planilha Excel gerada automaticamente</li>
-          <li><svg class="icone"><use href="#i-ok"/></svg> Registros somente-adição: nada é apagado</li>
+          <li><svg class="icone"><use href="#i-ok"/></svg> Registros somente-adi��o: nada � apagado</li>
         </ul>
       </div>
-      <p class="autenticacao-rodape">IB Shalom Internacional - dados salvos na sua própria máquina.</p>
+      <p class="autenticacao-rodape">IB Shalom Internacional - dados salvos na sua pr�pria m�quina.</p>
     </aside>
 
     <main class="autenticacao-painel">
@@ -69,9 +69,9 @@
         <div class="aviso-servidor" id="avisoServidor" hidden role="alert">
           <svg class="icone"><use href="#i-alerta"/></svg>
           <div>
-            <strong>O sistema não está conectado ao servidor</strong>
-            <p>Para criar a conta e salvar os dados, abra pelo atalho <code>iniciar.bat</code> (endereço <code>http://localhost:8787</code>). Se você abriu o arquivo <code>index.html</code> direto, feche esta aba e use o <code>iniciar.bat</code>.</p>
-            <p>A janela preta do servidor precisa ficar aberta enquanto você usa o sistema. <a href="http://localhost:8787/">Clique aqui para abrir o sistema</a>.</p>
+            <strong>O sistema n�o est� conectado ao servidor</strong>
+            <p>Para criar a conta e salvar os dados, abra pelo atalho <code>iniciar.bat</code> (endere�o <code>http://localhost:8787</code>). Se voc� abriu o arquivo <code>index.html</code> direto, feche esta aba e use o <code>iniciar.bat</code>.</p>
+            <p>A janela preta do servidor precisa ficar aberta enquanto voc� usa o sistema. <a href="http://localhost:8787/">Clique aqui para abrir o sistema</a>.</p>
           </div>
         </div>
 
@@ -92,12 +92,12 @@
           </div>
           <p class="mensagem-erro" id="erroLogin" hidden></p>
           <button class="botao botao-principal botao-largo" type="submit" id="botaoLogin">Entrar</button>
-          <p class="rodape-form">Ainda não tem conta? <button type="button" class="link" id="irParaCadastro">Criar conta</button></p>
+          <p class="rodape-form">Ainda n�o tem conta? <button type="button" class="link" id="irParaCadastro">Criar conta</button></p>
         </form>
 
         <form id="formCadastro" novalidate hidden>
           <h1>Criar conta</h1>
-          <p class="texto-suave">Leva menos de um minuto. É só preencher os dados abaixo.</p>
+          <p class="texto-suave">Leva menos de um minuto. � s� preencher os dados abaixo.</p>
 
           <div class="campo">
             <label for="cadastroNome">Nome completo</label>
@@ -110,7 +110,7 @@
           <div class="campo">
             <label for="cadastroSenha">Senha</label>
             <div class="campo-com-olho">
-              <input id="cadastroSenha" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" required>
+              <input id="cadastroSenha" type="password" autocomplete="new-password" placeholder="M�nimo de 6 caracteres" required>
               <button class="olho" type="button" data-alvo="cadastroSenha" aria-label="Mostrar senha" title="Mostrar senha"><svg class="icone"><use href="#i-olho"/></svg></button>
             </div>
           </div>
@@ -123,7 +123,7 @@
           </div>
           <p class="mensagem-erro" id="erroCadastro" hidden></p>
           <button class="botao botao-principal botao-largo" type="submit" id="botaoCadastro">Criar minha conta</button>
-          <p class="rodape-form">Já tem uma conta? <button type="button" class="link" id="irParaLogin">Entrar</button></p>
+          <p class="rodape-form">J� tem uma conta? <button type="button" class="link" id="irParaLogin">Entrar</button></p>
         </form>
       </div>
     </main>
@@ -151,7 +151,7 @@
       <div class="usuario">
         <span class="avatar" id="usuarioAvatar">IB</span>
         <div class="usuario-dados">
-          <strong id="usuarioNome">Usuário</strong>
+          <strong id="usuarioNome">Usu�rio</strong>
           <span id="usuarioEmail">-</span>
         </div>
         <button class="botao-icone" id="botaoSair" type="button" title="Sair da conta"><svg class="icone"><use href="#i-sair"/></svg></button>
@@ -166,7 +166,7 @@
           </button>
           <div>
             <h1 id="tituloPagina">Dashboard</h1>
-            <p id="subtituloPagina">Visão geral do seu negócio.</p>
+            <p id="subtituloPagina">Vis�o geral do seu neg�cio.</p>
           </div>
         </div>
         <div class="cabecalho-acoes">
@@ -188,7 +188,7 @@
           <article class="cartao">
             <header class="cartao-topo">
               <div>
-                <h2>Faturamento dos últimos 7 dias</h2>
+                <h2>Faturamento dos �ltimos 7 dias</h2>
                 <p class="texto-suave" id="resumoPeriodo">-</p>
               </div>
             </header>
@@ -211,7 +211,7 @@
             <header class="cartao-topo">
               <div>
                 <h2>Formas de pagamento</h2>
-                <p class="texto-suave">Como os clientes estão pagando</p>
+                <p class="texto-suave">Como os clientes est�o pagando</p>
               </div>
             </header>
             <div class="lista-formas" id="formasPagamento"></div>
@@ -227,7 +227,7 @@
             </header>
             <div class="tabela-rolagem">
               <table class="tabela">
-                <thead><tr><th>Cliente</th><th>Vencimento</th><th class="alinhar-direita">Total</th><th>Situação</th><th class="alinhar-direita">Ação</th></tr></thead>
+                <thead><tr><th>Cliente</th><th>Vencimento</th><th class="alinhar-direita">Total</th><th>Situa��o</th><th class="alinhar-direita">A��o</th></tr></thead>
                 <tbody id="tabelaContasReceber"></tbody>
               </table>
             </div>
@@ -253,14 +253,14 @@
         <article class="cartao">
           <header class="cartao-topo">
             <div>
-              <h2>Últimas vendas</h2>
+              <h2>�ltimas vendas</h2>
               <p class="texto-suave">As oito vendas mais recentes</p>
             </div>
             <button class="link" type="button" data-ir="vendas">Ver todas</button>
           </header>
           <div class="tabela-rolagem">
             <table class="tabela">
-              <thead><tr><th>Data</th><th>Cliente</th><th>Evento</th><th>Itens</th><th class="alinhar-direita">Total</th><th>Pagamento</th><th>Situação</th></tr></thead>
+              <thead><tr><th>Data</th><th>Cliente</th><th>Evento</th><th>Itens</th><th class="alinhar-direita">Total</th><th>Pagamento</th><th>Situa��o</th></tr></thead>
               <tbody id="tabelaUltimasVendas"></tbody>
             </table>
           </div>
@@ -280,64 +280,64 @@
             <div class="grade-formulario">
               <div class="campo">
                 <label for="produtoNome">Nome do produto *</label>
-                <input id="produtoNome" type="text" maxlength="120" placeholder="Ex.: Camiseta básica" required>
+                <input id="produtoNome" type="text" maxlength="120" placeholder="Ex.: Camiseta b�sica" required>
               </div>
               <div class="campo">
                 <label for="produtoCategoria">Categoria</label>
-                <input id="produtoCategoria" type="text" maxlength="60" placeholder="Ex.: Vestuário">
+                <input id="produtoCategoria" type="text" maxlength="60" placeholder="Ex.: Vestu�rio">
               </div>
               <div class="campo">
-                <label for="produtoValor">Preço SEM acompanhamento (R$) *</label>
+                <label for="produtoValor">Pre�o SEM acompanhamento (R$) *</label>
                 <input id="produtoValor" type="text" inputmode="decimal" placeholder="0,00" required>
               </div>
               <div class="campo">
                 <label><input id="produtoPermiteSuco" type="checkbox"> Permite acompanhamento com suco</label>
-                <span class="dica-campo">Marque para configurar preço e sabores do suco.</span>
+                <span class="dica-campo">Marque para configurar pre�o e sabores do suco.</span>
               </div>
               <div class="campo" id="blocoPrecoSuco" hidden>
-                <label for="produtoPrecoComSuco">Preço COM suco (R$)</label>
+                <label for="produtoPrecoComSuco">Pre�o COM suco (R$)</label>
                 <input id="produtoPrecoComSuco" type="text" inputmode="decimal" placeholder="Ex.: 12,00">
               </div>
               <div class="campo" id="blocoSaboresSuco" hidden>
                 <label for="produtoSaboresSuco">Sabores do suco</label>
-                <input id="produtoSaboresSuco" type="text" maxlength="400" placeholder="Ex.: Laranja, Maracujá, Uva">
+                <input id="produtoSaboresSuco" type="text" maxlength="400" placeholder="Ex.: Laranja, Maracuj�, Uva">
               </div>
               <div class="campo" id="blocoEstoqueSuco" hidden>
                 <label for="produtoEstoqueSuco">Estoque de suco (opcional)</label>
-                <input id="produtoEstoqueSuco" type="number" min="0" step="1" placeholder="Deixe vazio para não controlar">
-                <span class="dica-campo">Se preencher, o suco será descontado no estoque ao vender.</span>
+                <input id="produtoEstoqueSuco" type="number" min="0" step="1" placeholder="Deixe vazio para n�o controlar">
+                <span class="dica-campo">Se preencher, o suco ser� descontado no estoque ao vender.</span>
               </div>
               <div class="campo">
                 <label><input id="produtoPermiteRefrigerante" type="checkbox"> Permite acompanhamento com refrigerante</label>
-                <span class="dica-campo">Marque para configurar preço e sabores do refrigerante.</span>
+                <span class="dica-campo">Marque para configurar pre�o e sabores do refrigerante.</span>
               </div>
               <div class="campo" id="blocoPrecoRefri" hidden>
-                <label for="produtoPrecoComRefrigerante">Preço COM refrigerante (R$)</label>
+                <label for="produtoPrecoComRefrigerante">Pre�o COM refrigerante (R$)</label>
                 <input id="produtoPrecoComRefrigerante" type="text" inputmode="decimal" placeholder="Ex.: 14,00">
               </div>
               <div class="campo" id="blocoSaboresRefri" hidden>
                 <label for="produtoSaboresRefrigerante">Sabores do refrigerante</label>
-                <input id="produtoSaboresRefrigerante" type="text" maxlength="400" placeholder="Ex.: Coca-Cola, Guaraná, Sprite">
+                <input id="produtoSaboresRefrigerante" type="text" maxlength="400" placeholder="Ex.: Coca-Cola, Guaran�, Sprite">
               </div>
               <div class="campo" id="blocoEstoqueRefri" hidden>
                 <label for="produtoEstoqueRefrigerante">Estoque de refrigerante (opcional)</label>
-                <input id="produtoEstoqueRefrigerante" type="number" min="0" step="1" placeholder="Deixe vazio para não controlar">
-                <span class="dica-campo">Se preencher, o refrigerante será descontado no estoque ao vender.</span>
+                <input id="produtoEstoqueRefrigerante" type="number" min="0" step="1" placeholder="Deixe vazio para n�o controlar">
+                <span class="dica-campo">Se preencher, o refrigerante ser� descontado no estoque ao vender.</span>
               </div>
               <div class="campo">
                 <label for="produtoSabores">Sabores do pastel/produto</label>
                 <input id="produtoSabores" type="text" maxlength="400" placeholder="Ex.: Frango, Carne, Queijo, Pizza">
-                <span class="dica-campo">Separe por vírgula. Se houver sabores, o estoque será controlado por sabor.</span>
+                <span class="dica-campo">Separe por v�rgula. Se houver sabores, o estoque ser� controlado por sabor.</span>
               </div>
               <div class="campo campo-largo" id="blocoEstoqueSabores" hidden>
                 <label>Estoque por sabor (quantidade inicial de cada sabor)</label>
                 <div id="listaEstoqueSabores" class="grade-sabores-estoque"></div>
-                <span class="dica-campo">O estoque total do produto será a soma automática dos sabores.</span>
+                <span class="dica-campo">O estoque total do produto ser� a soma autom�tica dos sabores.</span>
               </div>
               <div class="campo">
                 <label for="produtoEstoque">Estoque inicial (total)</label>
                 <input id="produtoEstoque" type="number" min="0" step="1" value="0">
-                <span class="dica-campo" id="dicaEstoqueTotal">Quando houver sabores, este total será calculado automaticamente.</span>
+                <span class="dica-campo" id="dicaEstoqueTotal">Quando houver sabores, este total ser� calculado automaticamente.</span>
               </div>
               <div class="campo">
                 <label for="produtoFoto">Foto do produto (opcional)</label>
@@ -346,11 +346,11 @@
               </div>
             </div>
             <div id="produtoFotoPreview" class="foto-preview" hidden>
-              <img id="produtoFotoImg" alt="Prévia do produto">
+              <img id="produtoFotoImg" alt="Pr�via do produto">
               <button class="botao botao-secundario" type="button" id="produtoFotoRemover">Remover foto</button>
             </div>
             <div class="acoes-formulario">
-              <button class="botao botao-secundario" type="button" id="botaoCancelarProduto" hidden>Cancelar edição</button>
+              <button class="botao botao-secundario" type="button" id="botaoCancelarProduto" hidden>Cancelar edi��o</button>
               <button class="botao botao-principal" type="submit" id="botaoSalvarProduto">Cadastrar produto</button>
             </div>
           </form>
@@ -365,7 +365,7 @@
           </header>
           <div class="tabela-rolagem">
             <table class="tabela">
-              <thead><tr><th>Produto</th><th>Categoria</th><th class="alinhar-direita">Valor</th><th class="alinhar-direita">Estoque</th><th>Cadastrado em</th><th class="alinhar-direita">Ações</th></tr></thead>
+              <thead><tr><th>Produto</th><th>Categoria</th><th class="alinhar-direita">Valor</th><th class="alinhar-direita">Estoque</th><th>Cadastrado em</th><th class="alinhar-direita">A��es</th></tr></thead>
               <tbody id="tabelaProdutos"></tbody>
             </table>
           </div>
@@ -385,7 +385,7 @@
           </header>
           <div class="tabela-rolagem">
             <table class="tabela">
-              <thead><tr><th>Produto</th><th>Categoria</th><th class="alinhar-direita">Estoque</th><th class="alinhar-direita">Valor</th><th class="alinhar-direita">Total em estoque</th><th>Situação</th></tr></thead>
+              <thead><tr><th>Produto</th><th>Categoria</th><th class="alinhar-direita">Estoque</th><th class="alinhar-direita">Valor</th><th class="alinhar-direita">Total em estoque</th><th>Situa��o</th></tr></thead>
               <tbody id="tabelaEstoque"></tbody>
             </table>
           </div>
@@ -404,9 +404,9 @@
           <form id="formVenda" class="formulario" novalidate>
             <div class="campo campo-evento">
               <label for="vendaEvento">Evento da igreja *</label>
-              <input id="vendaEvento" type="text" list="listaEventos" maxlength="120" placeholder="Ex.: Bazar de Natal, Culto de Missões, Congresso de Jovens" required>
+              <input id="vendaEvento" type="text" list="listaEventos" maxlength="120" placeholder="Ex.: Bazar de Natal, Culto de Miss�es, Congresso de Jovens" required>
               <datalist id="listaEventos"></datalist>
-              <span class="dica-campo">Toda venda fica vinculada a um evento, para a administração acompanhar o resultado de cada um.</span>
+              <span class="dica-campo">Toda venda fica vinculada a um evento, para a administra��o acompanhar o resultado de cada um.</span>
             </div>
 
             <div class="grade-formulario">
@@ -414,7 +414,7 @@
                 <label for="vendaCliente">Cliente *</label>
                 <input id="vendaCliente" type="text" list="listaClientesVenda" placeholder="Selecione ou digite o nome do cliente..." autocomplete="off" required>
                 <datalist id="listaClientesVenda"></datalist>
-                <span class="dica-campo">Você pode digitar um nome novo aqui mesmo (não precisa ir em Clientes).</span>
+                <span class="dica-campo">Voc� pode digitar um nome novo aqui mesmo (n�o precisa ir em Clientes).</span>
               </div>
               <div class="campo">
                 <label for="vendaData">Data da venda</label>
@@ -425,8 +425,8 @@
                 <select id="vendaPagamento">
                   <option>Dinheiro</option>
                   <option>Pix</option>
-                  <option>Cartão de débito</option>
-                  <option>Cartão de crédito</option>
+                  <option>Cart�o de d�bito</option>
+                  <option>Cart�o de cr�dito</option>
                   <option>Boleto</option>
                   <option>A combinar</option>
                   <option>Outro</option>
@@ -436,17 +436,17 @@
 
             <div class="grade-formulario grade-pagamento">
               <div class="campo">
-                <label for="vendaStatus">Situação do pagamento</label>
+                <label for="vendaStatus">Situa��o do pagamento</label>
                 <select id="vendaStatus">
                   <option value="pendente">Aguardando pagamento</option>
                   <option value="pago">Pagamento recebido</option>
                 </select>
-                <span class="dica-campo" id="dicaStatusVenda">Pix, cartão de débito e cartão de crédito entram como pagos automaticamente. "A combinar" fica aguardando pagamento.</span>
+                <span class="dica-campo" id="dicaStatusVenda">Pix, cart�o de d�bito e cart�o de cr�dito entram como pagos automaticamente. "A combinar" fica aguardando pagamento.</span>
               </div>
               <div class="campo campo-vencimento" id="campoDias" hidden>
                 <label for="vendaVencimento">Data para pagamento *</label>
                 <input id="vendaVencimento" type="date">
-                <span class="dica-campo" id="dicaVencimento">Selecione no calendário a data que a pessoa vai pagar.</span>
+                <span class="dica-campo" id="dicaVencimento">Selecione no calend�rio a data que a pessoa vai pagar.</span>
               </div>
               <div class="campo campo-vencimento" id="campoDiasNumero" hidden>
                 <label for="vendaDias">Ou em quantos dias</label>
@@ -498,12 +498,12 @@
             </div>
 
             <div class="campo">
-              <label for="vendaObservacao">Observação (opcional)</label>
+              <label for="vendaObservacao">Observa��o (opcional)</label>
               <input id="vendaObservacao" type="text" maxlength="300" placeholder="Ex.: entrega agendada para sexta">
             </div>
 
             <div class="acoes-formulario">
-              <button class="botao botao-secundario" type="button" id="botaoCancelarVenda" hidden>Cancelar edição</button>
+              <button class="botao botao-secundario" type="button" id="botaoCancelarVenda" hidden>Cancelar edi��o</button>
               <button class="botao botao-principal" type="submit" id="botaoRegistrarVenda">Registrar venda</button>
             </div>
           </form>
@@ -516,17 +516,17 @@
               <p class="texto-suave" id="contagemVendas">-</p>
             </div>
           </header>
-          <div class="filtros" id="filtroVendas" role="group" aria-label="Filtrar vendas por período">
+          <div class="filtros" id="filtroVendas" role="group" aria-label="Filtrar vendas por per�odo">
             <button class="filtro ativo" type="button" data-filtro="todas">Todas</button>
             <button class="filtro" type="button" data-filtro="hoje">Hoje</button>
             <button class="filtro" type="button" data-filtro="semana">Semana</button>
-            <button class="filtro" type="button" data-filtro="mes">Mês</button>
+            <button class="filtro" type="button" data-filtro="mes">M�s</button>
             <button class="filtro" type="button" data-filtro="ano">Ano</button>
             <input id="buscaVendas" class="busca-filtro" type="search" placeholder="Buscar por cliente, evento ou produto..." aria-label="Buscar vendas">
           </div>
           <div class="tabela-rolagem">
             <table class="tabela">
-              <thead><tr><th>Data</th><th>Cliente</th><th>Evento</th><th>Itens</th><th class="alinhar-direita">Total</th><th>Pagamento</th><th>Situação</th><th class="alinhar-direita">Ações</th></tr></thead>
+              <thead><tr><th>Data</th><th>Cliente</th><th>Evento</th><th>Itens</th><th class="alinhar-direita">Total</th><th>Pagamento</th><th>Situa��o</th><th class="alinhar-direita">A��es</th></tr></thead>
               <tbody id="tabelaVendas"></tbody>
             </table>
           </div>
@@ -539,7 +539,7 @@
           <header class="cartao-topo">
             <div>
               <h2>Cadastrar cliente</h2>
-              <p class="texto-suave">Guarde o endereço e a localização que o cliente mandou no WhatsApp para abrir direto no Google Maps na hora da entrega.</p>
+              <p class="texto-suave">Guarde o endere�o e a localiza��o que o cliente mandou no WhatsApp para abrir direto no Google Maps na hora da entrega.</p>
             </div>
           </header>
           <form id="formCliente" class="formulario" novalidate>
@@ -553,29 +553,29 @@
                 <input id="clienteTelefone" type="tel" inputmode="tel" maxlength="16" placeholder="(11) 99999-9999">
               </div>
               <div class="campo">
-                <label for="clienteEndereco">Endereço (opcional)</label>
+                <label for="clienteEndereco">Endere�o (opcional)</label>
                 <input id="clienteEndereco" type="text" maxlength="180" placeholder="Ex.: Rua das Flores">
               </div>
               <div class="campo">
-                <label for="clienteNumero">Número</label>
+                <label for="clienteNumero">N�mero</label>
                 <input id="clienteNumero" type="text" maxlength="20" placeholder="Ex.: 123">
               </div>
               <div class="campo">
                 <label for="clienteCidade">Cidade (opcional)</label>
-                <input id="clienteCidade" type="text" maxlength="100" placeholder="Ex.: São Paulo - SP">
+                <input id="clienteCidade" type="text" maxlength="100" placeholder="Ex.: S�o Paulo - SP">
               </div>
               <div class="campo">
                 <label for="clienteComplemento">Complemento</label>
                 <input id="clienteComplemento" type="text" maxlength="120" placeholder="Ex.: Apto 42">
               </div>
               <div class="campo campo-localizacao">
-                <label for="clienteLocalizacao">Localização do cliente (link do Google Maps)</label>
+                <label for="clienteLocalizacao">Localiza��o do cliente (link do Google Maps)</label>
                 <input id="clienteLocalizacao" type="text" maxlength="500" placeholder="Cole aqui o link que o cliente mandou no WhatsApp">
-                <span class="dica-campo">Se o cliente mandar a localização pelo WhatsApp, cole o link aqui. O entregador abre direto no Google Maps. Se deixar vazio, o sistema usa o endereço.</span>
+                <span class="dica-campo">Se o cliente mandar a localiza��o pelo WhatsApp, cole o link aqui. O entregador abre direto no Google Maps. Se deixar vazio, o sistema usa o endere�o.</span>
               </div>
             </div>
             <div class="acoes-formulario">
-              <button class="botao botao-secundario" type="button" id="botaoCancelarCliente" hidden>Cancelar edição</button>
+              <button class="botao botao-secundario" type="button" id="botaoCancelarCliente" hidden>Cancelar edi��o</button>
               <button class="botao botao-principal" type="submit" id="botaoSalvarCliente">Cadastrar cliente</button>
             </div>
           </form>
@@ -590,7 +590,7 @@
           </header>
           <div class="tabela-rolagem">
             <table class="tabela">
-              <thead><tr><th>Cliente</th><th>Telefone</th><th>Endereço</th><th>Localização</th></tr></thead>
+              <thead><tr><th>Cliente</th><th>Telefone</th><th>Endere�o</th><th>Localiza��o</th></tr></thead>
               <tbody id="tabelaClientes"></tbody>
             </table>
           </div>
@@ -627,20 +627,20 @@
               <div class="campo">
                 <label for="pedidoStatus">Status</label>
                 <select id="pedidoStatus">
-                  <option value="pendente">Ainda não começou</option>
+                  <option value="pendente">Ainda n�o come�ou</option>
                   <option value="em_preparo">Em preparo</option>
                   <option value="pronto">Pronto</option>
                 </select>
               </div>
               <div class="campo campo-largo">
-                <label for="pedidoObservacao">Observação (opcional)</label>
-                <input id="pedidoObservacao" type="text" placeholder="Ex.: sem cebola, entregar às 18h" maxlength="180" />
+                <label for="pedidoObservacao">Observa��o (opcional)</label>
+                <input id="pedidoObservacao" type="text" placeholder="Ex.: sem cebola, entregar �s 18h" maxlength="180" />
               </div>
             </div>
             <p class="mensagem-erro" id="erroPedido" hidden></p>
             <div class="acoes-formulario">
               <button class="botao botao-secundario" type="button" id="botaoCancelarPedido">Cancelar</button>
-              <button class="botao botao-principal" type="submit" id="botaoSalvarPedido">Salvar alterações</button>
+              <button class="botao botao-principal" type="submit" id="botaoSalvarPedido">Salvar altera��es</button>
             </div>
           </form>
         </article>
@@ -649,12 +649,12 @@
           <header class="cartao-topo">
             <div>
               <h2>Pedidos de preparo</h2>
-              <p class="texto-suave">Acompanhe o status dos pedidos que entram automaticamente quando uma venda é registrada.</p>
+              <p class="texto-suave">Acompanhe o status dos pedidos que entram automaticamente quando uma venda � registrada.</p>
             </div>
           </header>
           <div class="tabela-rolagem">
             <table class="tabela">
-              <thead><tr><th>Cliente</th><th>Produto</th><th class="alinhar-direita">Quant.</th><th class="alinhar-direita">Total</th><th>Situação</th><th class="alinhar-direita">Ação</th></tr></thead>
+              <thead><tr><th>Cliente</th><th>Produto</th><th class="alinhar-direita">Quant.</th><th class="alinhar-direita">Total</th><th>Situa��o</th><th class="alinhar-direita">A��o</th></tr></thead>
               <tbody id="tabelaPedidos"></tbody>
             </table>
           </div>
@@ -668,7 +668,7 @@
             <header class="cartao-topo">
               <div>
                 <h2>Planilha Excel</h2>
-                <p class="texto-suave">Todos os registros são gravados automaticamente neste arquivo.</p>
+                <p class="texto-suave">Todos os registros s�o gravados automaticamente neste arquivo.</p>
               </div>
             </header>
             <dl class="detalhes" id="detalhesPlanilha"></dl>
@@ -676,14 +676,14 @@
               <button class="botao botao-principal" type="button" id="botaoBaixarPlanilha"><svg class="icone"><use href="#i-baixar"/></svg> Baixar planilha</button>
               <button class="botao botao-secundario" type="button" id="botaoAtualizarPlanilha">Atualizar planilha</button>
             </div>
-            <p class="nota">Arquivo principal: <code>dados\planilha\Controle_de_Vendas.xlsx</code>. A pasta <code>backups</code> guarda uma cópia por dia.</p>
+            <p class="nota">Arquivo principal: <code>dados\planilha\Controle_de_Vendas.xlsx</code>. A pasta <code>backups</code> guarda uma c�pia por dia.</p>
           </article>
 
           <article class="cartao">
             <header class="cartao-topo">
               <div>
                 <h2>Integridade dos dados</h2>
-                <p class="texto-suave">Cada registro tem uma impressão digital SHA-256 na trilha de auditoria.</p>
+                <p class="texto-suave">Cada registro tem uma impress�o digital SHA-256 na trilha de auditoria.</p>
               </div>
             </header>
             <div id="resultadoIntegridade" class="resultado-integridade"></div>
@@ -722,8 +722,8 @@
         <select id="receberForma">
           <option>Dinheiro</option>
           <option>Pix</option>
-          <option>Cartão de débito</option>
-          <option>Cartão de crédito</option>
+          <option>Cart�o de d�bito</option>
+          <option>Cart�o de cr�dito</option>
           <option>Boleto</option>
           <option>Outro</option>
         </select>
@@ -738,7 +738,7 @@
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
   <script src="nuvem-config.js?v=2"></script>
-  <script src="nuvem.js?v=2"></script>
-  <script src="app.js?v=24"></script>
+  <script src="nuvem.js?v=3"></script>
+  <script src="app.js?v=25"></script>
 </body>
 </html>
