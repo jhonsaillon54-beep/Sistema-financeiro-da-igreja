@@ -129,6 +129,14 @@
     </main>
   </div>
 
+  <div id="telaAguardando" class="autenticacao-painel" hidden style="min-height:100vh;">
+    <article class="cartao-autenticacao">
+      <h1 id="tituloAguardando">Acesso aguardando aprovação</h1>
+      <p class="texto-suave" id="textoAguardando">Sua conta foi criada. Um administrador da IB Shalom precisa liberar seu acesso.</p>
+      <button class="botao botao-principal botao-largo" type="button" id="botaoSairAguardando">Sair da conta</button>
+    </article>
+  </div>
+
   <!-- ===================== SISTEMA ===================== -->
   <div class="sistema" id="telaSistema" hidden>
     <div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
@@ -147,6 +155,7 @@
         <button class="nav-item" data-visao="pedidos" type="button" title="Pedidos"><svg class="icone"><use href="#i-dinheiro"/></svg><span>Pedidos</span></button>
         <button class="nav-item" data-visao="fechamento" type="button" title="Fechamento de eventos"><svg class="icone"><use href="#i-calendario"/></svg><span>Fechamento de eventos</span></button>
         <button class="nav-item" data-visao="planilha" type="button" title="Planilha"><svg class="icone"><use href="#i-planilha"/></svg><span>Planilha</span></button>
+        <button class="nav-item" data-visao="usuarios" id="navUsuarios" type="button" title="Usuários" hidden><svg class="icone"><use href="#i-pessoas"/></svg><span>Usuários</span></button>
       </nav>
 
       <div class="usuario">
@@ -706,6 +715,26 @@
             </div>
           </form>
           <div id="conteudoDetalheEvento"></div>
+        </article>
+      </section>
+
+      <!-- Administração de usuários -->
+      <section class="visao" data-visao="usuarios" hidden>
+        <article class="cartao">
+          <header class="cartao-topo">
+            <div>
+              <h2>Usuários e permissões</h2>
+              <p class="texto-suave">Aprove ou bloqueie contas e escolha quem pode administrar, operar ou somente consultar o sistema.</p>
+            </div>
+            <button class="botao botao-secundario" id="botaoAtualizarUsuarios" type="button">Atualizar lista</button>
+          </header>
+          <div class="tabela-rolagem">
+            <table class="tabela">
+              <thead><tr><th>Usuário</th><th>E-mail</th><th>Situação</th><th>Permissão</th><th>Ação</th></tr></thead>
+              <tbody id="tabelaUsuarios"><tr><td class="vazio" colspan="5">Carregando usuários...</td></tr></tbody>
+            </table>
+          </div>
+          <p class="nota">Administradores podem aprovar outros administradores. A conta administradora principal não pode ser bloqueada nem rebaixada.</p>
         </article>
       </section>
 
