@@ -1,82 +1,210 @@
--- ============================================================================
---  VendaPro / IB Shalom — banco de dados na nuvem (Supabase)
---
---  COMO USAR
---  1. Entre em https://supabase.com e abra o seu projeto.
---  2. Menu lateral: "SQL Editor" > "New query".
---  3. Cole TODO o conteúdo deste arquivo e clique em "Run".
---  4. Pode rodar mais de uma vez: o script não apaga dados existentes.
---
---  O sistema guarda cada registro (produto, cliente, venda, recebimento,
---  pedido) como um objeto JSON. Cada conta enxerga somente os próprios dados
---  (Row Level Security abaixo).
--- ============================================================================
+-- Controle de acesso compartilhado da IB Shalom Internacional
+-- Execute este script no SQL Editor do Supabase. É seguro reexecutar.
 
-create table if not exists public.registros (
-  id           text primary key,
-  user_id      uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  colecao      text not null,
-  dados        jsonb not null,
-  criado_em    timestamptz not null default now(),
+create table if not exists public.perfis_usuarios (
+  id uuid primary key references auth.users(id) on delete cascade,
+  nome text not null default '',
+  email text not null default '',
+  status text not null default 'pendente' check (status in ('pendente','aprovado','bloqueado')),
+  papel text not null default 'consulta' check (papel in ('administrador','operador','consulta')),
+  principal boolean not null default false,
+  criado_em timestamptz not null default now(),
   atualizado_em timestamptz not null default now()
 );
 
-create index if not exists registros_dono_colecao_idx
-  on public.registros (user_id, colecao);
+alter table public.perfis_usuarios enable row level security;
+revoke all on public.perfis_usuarios from anon, authenticated;
+grant select on public.perfis_usuarios to authenticated;
 
-alter table public.registros enable row level security;
+create or replace function public.criar_perfil_novo_usuario()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.perfis_usuarios (id, nome, email, status, papel)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data->>'nome', split_part(coalesce(new.email,''),'@',1)),
+    coalesce(new.email,''),
+    'pendente',
+    'consulta'
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
 
+drop trigger if exists ao_criar_usuario_perfil on auth.users;
+create trigger ao_criar_usuario_perfil
+after insert on auth.users
+for each row execute function public.criar_perfil_novo_usuario();
+
+insert into public.perfis_usuarios (id, nome, email, status, papel, criado_em)
+select u.id,
+       coalesce(u.raw_user_meta_data->>'nome', split_part(coalesce(u.email,''),'@',1)),
+       coalesce(u.email,''),
+       'pendente',
+       'consulta',
+       coalesce(u.created_at, now())
+from auth.users u
+on conflict (id) do nothing;
+
+-- A primeira conta já existente vira administradora principal.
+-- As demais contas permanecem pendentes até aprovação.
+with primeiro_usuario as (
+  select id from public.perfis_usuarios order by criado_em asc, id asc limit 1
+)
+update public.perfis_usuarios p
+set status='aprovado', papel='administrador', principal=true, atualizado_em=now()
+from primeiro_usuario u
+where p.id=u.id and not exists (
+  select 1 from public.perfis_usuarios x where x.principal=true
+);
+
+create or replace function public.meu_perfil()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare resultado jsonb;
+begin
+  if auth.uid() is null then
+    raise exception 'Sessão não autenticada.';
+  end if;
+  select jsonb_build_object(
+    'id', p.id,
+    'nome', p.nome,
+    'email', p.email,
+    'status', p.status,
+    'papel', p.papel,
+    'principal', p.principal
+  ) into resultado
+  from public.perfis_usuarios p
+  where p.id=auth.uid();
+  if resultado is null then
+    raise exception 'Perfil não encontrado. Execute o script de configuração no Supabase.';
+  end if;
+  return resultado;
+end;
+$$;
+
+create or replace function public.listar_usuarios()
+returns table (
+  id uuid,
+  nome text,
+  email text,
+  status text,
+  papel text,
+  principal boolean,
+  criado_em timestamptz
+)
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not exists (
+    select 1 from public.perfis_usuarios p
+    where p.id=auth.uid() and p.status='aprovado' and p.papel='administrador'
+  ) then
+    raise exception 'Apenas administradores podem consultar os usuários.';
+  end if;
+  return query
+  select p.id,p.nome,p.email,p.status,p.papel,p.principal,p.criado_em
+  from public.perfis_usuarios p
+  order by case p.status when 'pendente' then 0 when 'aprovado' then 1 else 2 end,
+           p.criado_em asc;
+end;
+$$;
+
+create or replace function public.gerenciar_usuario(p_usuario_id uuid, p_status text, p_papel text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare alvo public.perfis_usuarios%rowtype;
+begin
+  if not exists (
+    select 1 from public.perfis_usuarios p
+    where p.id=auth.uid() and p.status='aprovado' and p.papel='administrador'
+  ) then
+    raise exception 'Apenas administradores podem alterar permissões.';
+  end if;
+  if p_status not in ('pendente','aprovado','bloqueado') then
+    raise exception 'Status de usuário inválido.';
+  end if;
+  if p_papel not in ('administrador','operador','consulta') then
+    raise exception 'Permissão inválida.';
+  end if;
+  select * into alvo from public.perfis_usuarios where id=p_usuario_id for update;
+  if not found then raise exception 'Usuário não encontrado.'; end if;
+  if alvo.principal and (p_status <> 'aprovado' or p_papel <> 'administrador') then
+    raise exception 'A conta administradora principal não pode ser bloqueada ou rebaixada.';
+  end if;
+  update public.perfis_usuarios
+  set status=p_status, papel=p_papel, atualizado_em=now()
+  where id=p_usuario_id;
+  return jsonb_build_object('ok',true,'id',p_usuario_id,'status',p_status,'papel',p_papel);
+end;
+$$;
+
+revoke all on function public.meu_perfil() from public, anon;
+revoke all on function public.listar_usuarios() from public, anon;
+revoke all on function public.gerenciar_usuario(uuid,text,text) from public, anon;
+grant execute on function public.meu_perfil() to authenticated;
+grant execute on function public.listar_usuarios() to authenticated;
+grant execute on function public.gerenciar_usuario(uuid,text,text) to authenticated;
+
+-- Dados compartilhados: qualquer conta aprovada pode consultar os mesmos registros.
+-- Somente administradores e operadores podem gravar; contas de consulta são somente leitura.
 drop policy if exists "registros_somente_do_dono" on public.registros;
-create policy "registros_somente_do_dono"
-  on public.registros
-  for all
-  to authenticated
-  using (user_id = auth.uid())
-  with check (user_id = auth.uid());
+drop policy if exists "registros_usuarios_aprovados_leitura" on public.registros;
+drop policy if exists "registros_usuarios_aprovados_escrita" on public.registros;
+drop policy if exists "registros_usuarios_aprovados_atualizacao" on public.registros;
+drop policy if exists "registros_usuarios_aprovados_exclusao" on public.registros;
+
+create policy "registros_usuarios_aprovados_leitura"
+on public.registros for select to authenticated
+using (exists (
+  select 1 from public.perfis_usuarios p
+  where p.id=auth.uid() and p.status='aprovado'
+));
+
+create policy "registros_usuarios_aprovados_escrita"
+on public.registros for insert to authenticated
+with check (exists (
+  select 1 from public.perfis_usuarios p
+  where p.id=auth.uid() and p.status='aprovado' and p.papel in ('administrador','operador')
+));
+
+create policy "registros_usuarios_aprovados_atualizacao"
+on public.registros for update to authenticated
+using (exists (
+  select 1 from public.perfis_usuarios p
+  where p.id=auth.uid() and p.status='aprovado' and p.papel in ('administrador','operador')
+))
+with check (exists (
+  select 1 from public.perfis_usuarios p
+  where p.id=auth.uid() and p.status='aprovado' and p.papel in ('administrador','operador')
+));
+
+create policy "registros_usuarios_aprovados_exclusao"
+on public.registros for delete to authenticated
+using (exists (
+  select 1 from public.perfis_usuarios p
+  where p.id=auth.uid() and p.status='aprovado' and p.papel in ('administrador','operador')
+));
 
 grant select, insert, update, delete on public.registros to authenticated;
 
--- ----------------------------------------------------------------------------
---  Controle de "primeiro acesso" (mostra a tela de criar conta quando ainda
---  não existe nenhuma conta neste banco). Leitura liberada; escrita só para
---  quem já entrou.
--- ----------------------------------------------------------------------------
-
-create table if not exists public.vendapro_config (
-  id            text primary key,
-  tem_conta     boolean not null default false,
-  atualizado_em timestamptz not null default now()
-);
-
-insert into public.vendapro_config (id, tem_conta)
-values ('instalacao', false)
-on conflict (id) do nothing;
-
-alter table public.vendapro_config enable row level security;
-
-drop policy if exists "vendapro_config_leitura" on public.vendapro_config;
-create policy "vendapro_config_leitura"
-  on public.vendapro_config
-  for select
-  to anon, authenticated
-  using (true);
-
+-- Configuração de instalação não concede privilégios administrativos.
 drop policy if exists "vendapro_config_escrita" on public.vendapro_config;
 create policy "vendapro_config_escrita"
-  on public.vendapro_config
-  for update
-  to authenticated
-  using (true)
-  with check (true);
-
-grant select on public.vendapro_config to anon, authenticated;
-grant update on public.vendapro_config to authenticated;
-
--- ----------------------------------------------------------------------------
---  Pronto. Nenhum ajuste extra é necessário.
---
---  IMPORTANTE (para entrar logo após criar a conta):
---  Supabase > Authentication > Providers > Email >
---  desligue "Confirm email" e salve.
---  Sem isso, o Supabase envia um e-mail de confirmação antes do primeiro login.
--- ----------------------------------------------------------------------------
+on public.vendapro_config for update to authenticated
+using (id='instalacao')
+with check (id='instalacao' and tem_conta=true);
+grant select, update on public.vendapro_config to authenticated;
