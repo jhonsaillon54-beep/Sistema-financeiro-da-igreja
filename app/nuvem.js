@@ -899,7 +899,7 @@
   }
 
   function usuarioPublico(usuario) {
-    return { id: String(usuario.id), nome: String(usuario.nome || ''), email: String(usuario.email || ''), perfil: String(usuario.perfil || 'administrador') };
+    return { id: String(usuario.id), nome: String(usuario.nome || ''), email: String(usuario.email || ''), perfil: String(usuario.perfil || 'administrador'), papel: String(usuario.papel || 'administrador'), status: String(usuario.status || 'aprovado'), principal: Boolean(usuario.principal) };
   }
 
   function criarApiLocal() {
@@ -933,6 +933,9 @@
           nome: nomeLimpo,
           email: emailLimpo,
           perfil: 'administrador',
+          papel: 'administrador',
+          status: 'aprovado',
+          principal: true,
           criadoEm: agora(),
           sal,
           hash: await hashSenha(senha, sal),
@@ -1045,7 +1048,7 @@
     const email = String(user.email || '');
     let nome = String(meta.nome || meta.name || '');
     if (!nome) nome = email ? email.split('@')[0] : 'Usuário';
-    return { id: String(user.id || ''), nome, email, perfil: 'administrador' };
+    return { id: String(user.id || ''), nome, email, perfil: 'consulta', papel: 'consulta', status: 'pendente', principal: false };
   }
 
   function criarApiNuvem(config) {
@@ -1136,9 +1139,14 @@
     }
 
     function usuarioDaSessao() {
-      if (!sessao) return null;
-      if (!sessao.user) return null;
+      if (!sessao || !sessao.user) return null;
       return dadosUsuario(sessao.user);
+    }
+
+    async function carregarPerfil(usuarioBase) {
+      if (!usuarioBase || !usuarioBase.id) return null;
+      const perfil = await rest('POST', '/rpc/meu_perfil', {});
+      return Object.assign({}, usuarioBase, perfil || {});
     }
 
     async function marcarInstalacao() {
@@ -1175,7 +1183,7 @@
 
         if (dados.access_token) {
           guardarSessao(montarSessao(dados));
-          const usuario = usuarioDaSessao();
+          const usuario = await carregarPerfil(usuarioDaSessao());
           await marcarInstalacao();
           return { ok: true, token: sessao.access_token, usuario };
         }
@@ -1192,8 +1200,9 @@
         const emailLimpo = String(email || '').trim().toLowerCase();
         const dados = await authPost('/token?grant_type=password', { email: emailLimpo, password: String(senha || '') });
         guardarSessao(montarSessao(dados));
-        const usuario = usuarioDaSessao();
-        if (!usuario) throw new ErroNuvem('Não foi possível identificar a conta. Tente novamente.');
+        const usuarioBase = usuarioDaSessao();
+        if (!usuarioBase) throw new ErroNuvem('Não foi possível identificar a conta. Tente novamente.');
+        const usuario = await carregarPerfil(usuarioBase);
         return { ok: true, token: sessao.access_token, usuario };
       },
 
@@ -1232,7 +1241,7 @@
                 }
               }
               const usuario = usuarioDaSessao();
-              if (usuario && usuario.id) return usuario;
+              if (usuario && usuario.id) return await carregarPerfil(usuario);
             }
           } catch (_) {
             /* tenta fallback abaixo */
@@ -1249,13 +1258,22 @@
             if (resposta.ok && dados) {
               sessao = { access_token: String(tokenRecebido), refresh_token: null, expira_em: Math.floor(Date.now() / 1000) + 3600, user: dados };
               guardarSessao(sessao);
-              return dadosUsuario(dados);
+              return await carregarPerfil(dadosUsuario(dados));
             }
           } catch (_) {
             /* sem sessǜo vǭlida */
           }
         }
         return null;
+      },
+
+      async listarUsuarios() {
+        return await rest('POST', '/rpc/listar_usuarios', {});
+      },
+
+      async gerenciarUsuario(id, status, papel) {
+        const resultado = await rest('POST', '/rpc/gerenciar_usuario', { p_usuario_id: id, p_status: status, p_papel: papel });
+        return Object.assign({ ok: true }, resultado || {});
       },
 
       async listar(colecao) {
@@ -1643,6 +1661,14 @@
     const usuario = await banco.usuario(token);
     if (!publica && !usuario) throw new ErroSessao('Sessão expirada. Entre novamente.');
     const usuarioId = usuario ? String(usuario.id) : '';
+    if (usuario && usuario.status !== 'aprovado' && rota !== 'GET /eu') {
+      throw new ErroValidacao(usuario.status === 'bloqueado'
+        ? 'Seu acesso foi bloqueado. Procure um administrador da igreja.'
+        : 'Sua conta foi criada e está aguardando aprovação de um administrador.');
+    }
+    if (usuario && usuario.status === 'aprovado' && usuario.papel === 'consulta' && metodo !== 'GET' && rota !== 'POST /logout') {
+      throw new ErroValidacao('Sua conta tem permissão somente para consultar as informações.');
+    }
 
     switch (rota) {
       case 'GET /setup':
@@ -1660,6 +1686,14 @@
 
       case 'GET /eu':
         return { ok: true, usuario };
+
+      case 'GET /usuarios':
+        if (!usuario || usuario.papel !== 'administrador') throw new ErroValidacao('Apenas administradores podem gerenciar usuários.');
+        return { ok: true, itens: await banco.listarUsuarios() };
+
+      case 'POST /usuarios/gerenciar':
+        if (!usuario || usuario.papel !== 'administrador') throw new ErroValidacao('Apenas administradores podem gerenciar usuários.');
+        return await banco.gerenciarUsuario(corpo && corpo.id, corpo && corpo.status, corpo && corpo.papel);
 
       case 'GET /produtos':
         return { ok: true, itens: await listarProdutos(banco, usuarioId) };
@@ -1758,6 +1792,8 @@
       if (metodo === 'GET' && caminho === '/planilha') {
         const usuario = await banco.usuario(token);
         if (!usuario) return respostaJson(401, { erro: 'Sessão expirada. Entre novamente.' });
+        if (usuario.status !== 'aprovado') return respostaJson(403, { erro: 'Sua conta ainda não foi aprovada.' });
+        if (usuario.papel === 'consulta') return respostaJson(403, { erro: 'Sua conta não tem permissão para exportar dados.' });
         const dados = await lerColecoes(banco, ['vendas', 'recebimentos'], String(usuario.id));
         const vendas = comSituacao(dados.vendas, dados.recebimentos);
         const csv = gerarPlanilhaCsv(vendas);
