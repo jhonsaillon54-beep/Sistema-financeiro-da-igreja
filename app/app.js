@@ -1946,17 +1946,42 @@ function renderizarUsuarios() {
       opcao.selected = usuario.papel === valor;
       papel.append(opcao);
     }
-    const acao = usuario.principal
-      ? criar('span', { classe: 'texto-suave' }, 'Administrador principal')
-      : criar('button', { classe: 'acao', type: 'button', 'data-salvar-usuario': usuario.id }, 'Salvar');
+    const acoes = criar('div', { classe: 'linha-acoes' });
+    if (usuario.principal) {
+      acoes.append(criar('span', { classe: 'texto-suave' }, 'Administrador principal'));
+    } else {
+      acoes.append(criar('button', { classe: 'acao', type: 'button', 'data-salvar-usuario': usuario.id }, 'Salvar'));
+      if (estado.usuario?.principal) {
+        acoes.append(criar('button', {
+          classe: 'acao acao-perigo', type: 'button',
+          onclick: () => excluirUsuario(usuario.id),
+        }, 'Excluir'));
+      }
+    }
     corpo.append(criar('tr', {},
       criar('td', {}, criar('strong', { texto: usuario.nome || 'Usuário' }), usuario.principal ? criar('span', { classe: 'nota' }, 'Conta principal') : null),
       criar('td', { texto: usuario.email || '—' }),
       criar('td', {}, status),
       criar('td', {}, papel),
-      criar('td', {}, acao)
+      criar('td', {}, acoes)
     ));
   }
+}
+
+async function excluirUsuario(id) {
+  const usuario = (estado.usuarios || []).find((item) => String(item.id) === String(id));
+  if (!usuario || usuario.principal) return;
+  const ok = await confirmarAcao({
+    titulo: 'Excluir usuário',
+    mensagem: `Excluir permanentemente a conta de "${usuario.nome || usuario.email}"? O usuário perderá o acesso e os dados vinculados à conta também serão apagados. Esta ação não pode ser desfeita.`,
+    botao: 'Excluir conta',
+  });
+  if (!ok) return;
+  try {
+    await api('/usuarios/excluir', { method: 'POST', body: JSON.stringify({ id }) });
+    toast('Conta excluída.');
+    await carregarUsuarios();
+  } catch (erro) { toast(erro.message, 'erro'); }
 }
 
 async function salvarPermissaoUsuario(id, botao) {
