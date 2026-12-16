@@ -26,7 +26,7 @@
   const PAGAMENTOS = ['Dinheiro', 'Pix', 'Cartão de débito', 'Cartão de crédito', 'Boleto', 'A combinar', 'Outro'];
   const FORMAS_AUTOMATICAS = ['Dinheiro', 'Pix', 'Cartão de débito', 'Cartão de crédito'];
   const STATUS_PEDIDO = ['pendente', 'em_preparo', 'pronto'];
-  const COLECOES = ['produtos', 'clientes', 'vendas', 'recebimentos', 'pedidos'];
+  const COLECOES = ['produtos', 'clientes', 'vendas', 'recebimentos', 'pedidos', 'eventos'];
 
   const fetchOriginal = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
   if (!fetchOriginal) return;
@@ -1564,6 +1564,31 @@
     return { ok: true };
   }
 
+  async function listarEventosInfo(api, usuarioId) {
+    const itens = await api.listar('eventos', usuarioId);
+    return { ok: true, itens: ordenarDescricao(itens, 'atualizadoEm') };
+  }
+
+  async function salvarEventoInfo(api, usuarioId, corpo) {
+    const nome = textoObrigatorio(corpo && corpo.nome, 'o nome do evento', 2, 120);
+    const finalidade = texto(corpo && corpo.finalidade, 180);
+    const existentes = await api.listar('eventos', usuarioId);
+    const existente = existentes.find(
+      (registro) => String(registro.nome || '').trim().toLowerCase() === nome.toLowerCase()
+    );
+    const registro = {
+      id: existente ? String(existente.id) : novoId('evt'),
+      nome,
+      finalidade,
+      criadoEm: existente ? String(existente.criadoEm || agora()) : agora(),
+      criadoPor: existente ? String(existente.criadoPor || usuarioId) : usuarioId,
+      atualizadoEm: agora(),
+      atualizadoPor: usuarioId,
+    };
+    await api.salvar('eventos', registro, usuarioId);
+    return { ok: true, evento: registro };
+  }
+
   async function montarPainel(api, usuarioId) {
     const dados = await lerColecoes(api, ['vendas', 'recebimentos', 'clientes', 'produtos'], usuarioId);
     const vendas = comSituacao(dados.vendas, dados.recebimentos);
@@ -1691,6 +1716,12 @@
 
       case 'POST /pedidos/excluir':
         return await excluirPedido(banco, usuarioId, corpo);
+
+      case 'GET /eventos':
+        return await listarEventosInfo(banco, usuarioId);
+
+      case 'POST /eventos/salvar':
+        return await salvarEventoInfo(banco, usuarioId, corpo);
 
       case 'GET /dashboard':
         return { ok: true, dashboard: await montarPainel(banco, usuarioId) };
