@@ -317,3 +317,35 @@ $$;
 create unique index if not exists perfis_usuarios_unico_principal_idx
 on public.perfis_usuarios (principal)
 where principal=true;
+
+
+-- Exclusão permanente de contas: somente o administrador principal pode executar.
+-- A exclusão em auth.users remove também o perfil e os registros vinculados (ON DELETE CASCADE).
+create or replace function public.excluir_usuario(p_usuario_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  v_alvo public.perfis_usuarios%rowtype;
+begin
+  if not exists (
+    select 1 from public.perfis_usuarios p
+    where p.id=auth.uid() and p.status='aprovado'
+      and p.papel='administrador' and p.principal=true
+  ) then
+    raise exception 'Somente o administrador principal pode excluir contas.';
+  end if;
+  if p_usuario_id is null or p_usuario_id=auth.uid() then
+    raise exception 'Não é permitido excluir a própria conta administradora principal.';
+  end if;
+  select * into v_alvo from public.perfis_usuarios where id=p_usuario_id for update;
+  if not found then raise exception 'Usuário não encontrado.'; end if;
+  if v_alvo.principal then raise exception 'A conta administradora principal não pode ser excluída.'; end if;
+  delete from auth.users where id=p_usuario_id;
+  return jsonb_build_object('ok', true, 'id', p_usuario_id);
+end;
+$$;
+revoke all on function public.excluir_usuario(uuid) from public, anon;
+grant execute on function public.excluir_usuario(uuid) to authenticated;
