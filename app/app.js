@@ -103,14 +103,30 @@ async function api(caminho, opcoes = {}) {
 }
 
 function mensagemSemServidor() {
-  return 'Sem conexÃƒÂ£o com o servidor local. Abra o sistema pelo iniciar.bat e mantenha a janela preta aberta enquanto usa.';
+  if (window.VendaProNuvem && window.VendaProNuvem.modo) {
+    return 'Sem conexao com o banco na nuvem. Verifique sua internet e tente novamente.';
+  }
+  return 'Sem conexao com o servidor local. Abra o sistema pelo iniciar.bat e mantenha a janela preta aberta enquanto usa.';
 }
 
 function mostrarAvisoServidor() {
-  const aviso = $('#avisoServidor');
-  if (aviso) aviso.hidden = false;
+  const aviso = #avisoServidor;
+  if (!aviso) return;
+  if (window.VendaProNuvem && window.VendaProNuvem.modo === 'nuvem') {
+    const titulo = aviso.querySelector('strong');
+    const paragrafos = aviso.querySelectorAll('p');
+    if (titulo) titulo.textContent = 'Sem conexao com o banco na nuvem';
+    if (paragrafos[0]) paragrafos[0].textContent = 'Nao foi possivel conectar ao banco de dados. Verifique sua internet e tente novamente.';
+    if (paragrafos[1]) paragrafos[1].innerHTML = 'Se o problema continuar, abra o link oficial: <a href="https://sistema-financeiro-da-igrejaibi-app.vercel.app/">sistema-financeiro-da-igrejaibi-app.vercel.app</a>.';
+  } else if (window.VendaProNuvem && window.VendaProNuvem.modo === 'local') {
+    const titulo = aviso.querySelector('strong');
+    const paragrafos = aviso.querySelectorAll('p');
+    if (titulo) titulo.textContent = 'Nao foi possivel iniciar o modo local';
+    if (paragrafos[0]) paragrafos[0].textContent = 'O sistema nao conseguiu carregar os dados neste navegador. Tente recarregar a pagina.';
+    if (paragrafos[1]) paragrafos[1].textContent = '';
+  }
+  aviso.hidden = false;
 }
-
 /* ------------------------------------------------------------------- tema -- */
 
 function temaAtual() {
