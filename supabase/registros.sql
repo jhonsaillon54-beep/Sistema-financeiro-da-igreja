@@ -69,7 +69,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists ao_criar_usuario_perfil on auth.users;
 create trigger ao_criar_usuario_perfil
@@ -203,12 +203,12 @@ language sql
 stable
 security definer
 set search_path = public
-as $
+as $$
   select exists (
     select 1 from public.perfis_usuarios p
     where p.id=auth.uid() and p.status='aprovado'
   );
-$;
+$$;
 
 create or replace function public.usuario_pode_escrever()
 returns boolean
@@ -216,13 +216,13 @@ language sql
 stable
 security definer
 set search_path = public
-as $
+as $$
   select exists (
     select 1 from public.perfis_usuarios p
     where p.id=auth.uid() and p.status='aprovado'
       and p.papel in ('administrador','operador')
   );
-$;
+$$;
 
 revoke all on function public.usuario_aprovado() from public, anon;
 revoke all on function public.usuario_pode_escrever() from public, anon;
