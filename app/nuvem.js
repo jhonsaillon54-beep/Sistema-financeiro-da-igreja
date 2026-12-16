@@ -1275,6 +1275,11 @@
         const resultado = await rest('POST', '/rpc/gerenciar_usuario', { p_usuario_id: id, p_status: status, p_papel: papel });
         return Object.assign({ ok: true }, resultado || {});
       },
+      
+      async excluirUsuario(id) {
+        const resultado = await rest('POST', '/rpc/excluir_usuario', { p_usuario_id: id });
+        return Object.assign({ ok: true }, resultado || {});
+      },
 
       async listar(colecao) {
         const linhas = await rest(
@@ -1694,6 +1699,10 @@
       case 'POST /usuarios/gerenciar':
         if (!usuario || usuario.papel !== 'administrador') throw new ErroValidacao('Apenas administradores podem gerenciar usuários.');
         return await banco.gerenciarUsuario(corpo && corpo.id, corpo && corpo.status, corpo && corpo.papel);
+
+      case 'POST /usuarios/excluir':
+        if (!usuario || usuario.papel !== 'administrador' || !usuario.principal) throw new ErroValidacao('Somente o administrador principal pode excluir contas.');
+        return await banco.excluirUsuario(corpo && corpo.id);
 
       case 'GET /produtos':
         return { ok: true, itens: await listarProdutos(banco, usuarioId) };
