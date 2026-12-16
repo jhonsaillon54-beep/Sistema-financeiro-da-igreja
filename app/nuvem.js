@@ -1213,7 +1213,7 @@
         return { ok: true };
       },
 
-      async usuario() {
+      async usuario(tokenRecebido) {
         if (sessao) {
           try {
             const token = await acesso();
@@ -1234,6 +1234,27 @@
               const usuario = usuarioDaSessao();
               if (usuario && usuario.id) return usuario;
             }
+          } catch (_) {
+            /* tenta fallback abaixo */
+          }
+        }
+
+        // Fallback: o app guardou o access_token e a sessǜo local do nuvem.js foi perdida.
+        if (tokenRecebido && !String(tokenRecebido).startsWith('local-')) {
+          try {
+            const resposta = await enviar('/auth/v1/user', {
+              headers: { apikey: anon, Authorization: 'Bearer ' + tokenRecebido },
+            });
+            const dados = await lerJson(resposta);
+            if (resposta.ok && dados) {
+              sessao = { access_token: String(tokenRecebido), refresh_token: null, expira_em: Math.floor(Date.now() / 1000) + 3600, user: dados };
+              guardarSessao(sessao);
+              return dadosUsuario(dados);
+            }
+          } catch (_) {
+            /* sem sessǜo vǭlida */
+          }
+        }
           } catch (_) {
             /* tenta o token enviado pelo app */
           }
