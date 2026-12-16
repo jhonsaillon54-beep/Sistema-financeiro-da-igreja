@@ -11,6 +11,7 @@ const CHAVE_TEMA = 'vendapro.tema';
 const estado = {
   token: localStorage.getItem(CHAVE_TOKEN) || '',
   usuario: null,
+  usuarios: [],
   produtos: [],
   clientes: [],
   vendas: [],
@@ -253,6 +254,7 @@ function encerrarSessaoLocal() {
 }
 
 function mostrarAutenticacao() {
+  $('#telaAguardando').hidden = true;
   $('#telaSistema').hidden = true;
   $('#telaAutenticacao').hidden = false;
   alternarFormulario('login');
@@ -271,7 +273,9 @@ function mostrarAutenticacao() {
 }
 
 function mostrarSistema() {
+  $('#telaAguardando').hidden = true;
   $('#telaAutenticacao').hidden = true;
+  $('#navUsuarios').hidden = estado.usuario?.papel !== 'administrador';
   $('#telaSistema').hidden = false;
   const nome = estado.usuario?.nome || 'Usuário';
   $('#usuarioNome').textContent = nome;
@@ -315,6 +319,17 @@ async function entrarNoSistema(dados) {
   estado.token = dados.token;
   estado.usuario = dados.usuario;
   localStorage.setItem(CHAVE_TOKEN, dados.token);
+  if (dados.usuario?.status !== 'aprovado') {
+    $('#telaAutenticacao').hidden = true;
+    $('#telaSistema').hidden = true;
+    $('#telaAguardando').hidden = false;
+    const bloqueado = dados.usuario?.status === 'bloqueado';
+    $('#tituloAguardando').textContent = bloqueado ? 'Acesso bloqueado' : 'Acesso aguardando aprovação';
+    $('#textoAguardando').textContent = bloqueado
+      ? 'Seu acesso ao sistema foi bloqueado. Procure um administrador da IB Shalom.'
+      : 'Sua conta foi criada. Um administrador da IB Shalom precisa liberar seu acesso.';
+    return;
+  }
   mostrarSistema();
   try {
     await carregarDados();
@@ -377,6 +392,7 @@ const titulos = {
   pedidos: ['Pedidos', 'Acompanhe o status dos pedidos de preparo.'],
   fechamento: ['Fechamento de eventos', 'Faturamento por evento, mês, dia e semana, quem vendeu e quem ainda deve.'],
   planilha: ['Planilha', 'Excel automático, backups e verificação de integridade.'],
+  usuarios: ['Usuários', 'Gerencie as contas e as permissões de acesso à IB Shalom.'],
 };
 
 function abrirMenuMobile() {
@@ -402,6 +418,7 @@ function alternarMenuMobile() {
 
 function irPara(visao) {
   if (!titulos[visao]) visao = 'dashboard';
+  if (visao === 'usuarios' && estado.usuario?.papel !== 'administrador') visao = 'dashboard';
   estado.visaoAtual = visao;
 
   $$('.nav-item').forEach((botao) => {
@@ -421,6 +438,7 @@ function irPara(visao) {
     verificarIntegridade();
   }
   if (visao === 'vendas') atualizarSeletores();
+  if (visao === 'usuarios') carregarUsuarios();
 }
 
 /* ---------------------------------------------------------------- render -- */
@@ -1891,6 +1909,72 @@ function situacaoDoPedido(status) {
   return { classe: 'pendente', texto: 'Ainda não começou' };
 }
 
+async function carregarUsuarios() {
+  if (estado.usuario?.papel !== 'administrador') return;
+  const corpo = $('#tabelaUsuarios');
+  if (corpo) corpo.innerHTML = '<tr><td class="vazio" colspan="5">Carregando usuários...</td></tr>';
+  try {
+    const resposta = await api('/usuarios');
+    estado.usuarios = resposta.itens || [];
+    renderizarUsuarios();
+  } catch (erro) {
+    if (corpo) corpo.innerHTML = '<tr><td class="vazio" colspan="5"></td></tr>';
+    toast(erro.message, 'erro');
+  }
+}
+
+function renderizarUsuarios() {
+  const corpo = $('#tabelaUsuarios');
+  if (!corpo) return;
+  corpo.textContent = '';
+  if (!estado.usuarios.length) {
+    corpo.append(criar('tr', {}, criar('td', { classe: 'vazio', colspan: 5 }, 'Nenhum usuário cadastrado.')));
+    return;
+  }
+  const rotulosStatus = { pendente: 'Aguardando aprovação', aprovado: 'Aprovado', bloqueado: 'Bloqueado' };
+  const rotulosPapel = { administrador: 'Administrador', operador: 'Operador', consulta: 'Somente consulta' };
+  for (const usuario of estado.usuarios) {
+    const status = criar('select', { 'data-status-usuario': usuario.id, disabled: usuario.principal });
+    for (const valor of ['pendente', 'aprovado', 'bloqueado']) {
+      const opcao = criar('option', { value: valor }, rotulosStatus[valor]);
+      opcao.selected = usuario.status === valor;
+      status.append(opcao);
+    }
+    const papel = criar('select', { 'data-papel-usuario': usuario.id, disabled: usuario.principal });
+    for (const valor of ['administrador', 'operador', 'consulta']) {
+      const opcao = criar('option', { value: valor }, rotulosPapel[valor]);
+      opcao.selected = usuario.papel === valor;
+      papel.append(opcao);
+    }
+    const acao = usuario.principal
+      ? criar('span', { classe: 'texto-suave' }, 'Administrador principal')
+      : criar('button', { classe: 'acao', type: 'button', 'data-salvar-usuario': usuario.id }, 'Salvar');
+    corpo.append(criar('tr', {},
+      criar('td', {}, criar('strong', { texto: usuario.nome || 'Usuário' }), usuario.principal ? criar('span', { classe: 'nota' }, 'Conta principal') : null),
+      criar('td', { texto: usuario.email || '—' }),
+      criar('td', {}, status),
+      criar('td', {}, papel),
+      criar('td', {}, acao)
+    ));
+  }
+}
+
+async function salvarPermissaoUsuario(id, botao) {
+  const status = $('[data-status-usuario="' + id + '"]')?.value;
+  const papel = $('[data-papel-usuario="' + id + '"]')?.value;
+  if (!status || !papel) return;
+  ocupado(botao, 'Salvando...');
+  try {
+    await api('/usuarios/gerenciar', { method: 'POST', body: JSON.stringify({ id, status, papel }) });
+    toast('Permissões atualizadas.');
+    await carregarUsuarios();
+  } catch (erro) {
+    toast(erro.message, 'erro');
+  } finally {
+    liberar(botao);
+  }
+}
+
 function renderizarPedidos() {
   const tbody = $('#tabelaPedidos');
   if (!tbody) return;
@@ -2392,6 +2476,16 @@ function ligarEventos() {
   $('#irParaLogin').addEventListener('click', () => alternarFormulario('login'));
 
   $('#botaoTema').addEventListener('click', alternarTema);
+
+  $('#botaoAtualizarUsuarios')?.addEventListener('click', carregarUsuarios);
+  $('#tabelaUsuarios')?.addEventListener('click', (evento) => {
+    const botao = evento.target.closest('[data-salvar-usuario]');
+    if (botao) salvarPermissaoUsuario(botao.dataset.salvarUsuario, botao);
+  });
+  $('#botaoSairAguardando')?.addEventListener('click', async () => {
+    try { await api('/logout', { method: 'POST' }); } catch (_) {}
+    encerrarSessaoLocal();
+  });
 
   $$('.filtro[data-filtro]').forEach((botao) => {
     botao.addEventListener('click', () => {
@@ -2911,6 +3005,11 @@ async function iniciar() {
     try {
       const dados = await api('/eu');
       estado.usuario = dados.usuario;
+      if (dados.usuario?.status !== 'aprovado') {
+        const token = estado.token;
+        await entrarNoSistema({ token, usuario: dados.usuario });
+        return;
+      }
       mostrarSistema();
       await carregarDados();
       return;
