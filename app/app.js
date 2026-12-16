@@ -1924,7 +1924,7 @@ function renderizarPedidos() {
         criar('td', {}, criar('span', { classe: 'selo-situacao ' + situacao.classe, texto: situacao.texto })),
         criar('td', { classe: 'acoes-tabela' },
           criar('div', { classe: 'linha-acoes' },
-            criar('button', { classe: 'acao', type: 'button', onclick: () => atualizarStatusPedido(pedido.id) }, 'Status'),
+            criar('button', { classe: 'acao', type: 'button', 'data-pedido-id': pedido.id, onclick: () => atualizarStatusPedido(pedido.id) }, 'Status'),
             criar('button', { classe: 'acao', type: 'button', onclick: () => editarPedido(pedido.id) }, 'Editar'),
             criar('button', { classe: 'acao acao-perigo', type: 'button', onclick: () => excluirPedido(pedido.id) }, 'Excluir')
           )
@@ -1942,7 +1942,7 @@ async function atualizarStatusPedido(pedidoId) {
   const indiceAtual = novosStatus.indexOf((pedido.status || 'pendente').trim().toLowerCase());
   const proximoIndice = (indiceAtual + 1) % novosStatus.length;
   const proximoStatus = novosStatus[proximoIndice];
-  const botao = [...$('#tabelaPedidos').querySelectorAll('button')].find((item) => item.closest('tr')?.querySelector('strong')?.textContent === (pedido.clienteNome || ''));
+  const botao = [...$('#tabelaPedidos').querySelectorAll('[data-pedido-id]')].find((item) => item.dataset.pedidoId === String(pedidoId));
   if (botao) ocupado(botao, 'Salvando...');
 
   try {
