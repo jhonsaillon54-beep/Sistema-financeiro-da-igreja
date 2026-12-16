@@ -177,6 +177,9 @@ begin
   end if;
   select * into alvo from public.perfis_usuarios where id=p_usuario_id for update;
   if not found then raise exception 'Usuário não encontrado.'; end if;
+  if alvo.id=auth.uid() and not alvo.principal then
+    raise exception 'Para evitar perder o acesso, não altere sua própria permissão. Peça a outro administrador.';
+  end if;
   if alvo.principal and (p_status <> 'aprovado' or p_papel <> 'administrador') then
     raise exception 'A conta administradora principal não pode ser bloqueada ou rebaixada.';
   end if;
