@@ -1255,10 +1255,6 @@
             /* sem sessǜo vǭlida */
           }
         }
-          } catch (_) {
-            /* tenta o token enviado pelo app */
-          }
-        }
         return null;
       },
 
