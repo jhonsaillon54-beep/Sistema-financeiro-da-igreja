@@ -177,6 +177,15 @@ begin
   end if;
   select * into alvo from public.perfis_usuarios where id=p_usuario_id for update;
   if not found then raise exception 'Usuário não encontrado.'; end if;
+  -- Apenas o administrador principal pode conceder, retirar ou alterar outro administrador.
+  if (alvo.papel = 'administrador' or p_papel = 'administrador')
+     and not exists (
+       select 1 from public.perfis_usuarios p
+       where p.id=auth.uid() and p.status='aprovado'
+         and p.papel='administrador' and p.principal=true
+     ) then
+    raise exception 'Somente o administrador principal pode gerenciar permissões de administrador.';
+  end if;
   if alvo.id=auth.uid() and not alvo.principal then
     raise exception 'Para evitar perder o acesso, não altere sua própria permissão. Peça a outro administrador.';
   end if;
@@ -263,3 +272,48 @@ on public.vendapro_config for update to authenticated
 using (id='instalacao')
 with check (id='instalacao' and tem_conta=true);
 grant select, update on public.vendapro_config to authenticated;
+
+
+-- Define explicitamente a conta proprietária do sistema como administradora principal.
+-- Isso corrige instalações em que outra conta foi cadastrada primeiro.
+do $$
+declare
+  v_admin_id uuid;
+begin
+  select u.id
+    into v_admin_id
+  from auth.users u
+  where lower(u.email) = lower('jhonsaillon54@gmail.com')
+  limit 1;
+
+  if v_admin_id is null then
+    raise exception 'A conta jhonsaillon54@gmail.com não foi encontrada em Authentication > Users. Confirme o e-mail e execute novamente.';
+  end if;
+
+  -- Remove primeiro a marcação anterior para evitar conflito com o índice único.
+  update public.perfis_usuarios
+  set principal=false, atualizado_em=now()
+  where principal=true and id <> v_admin_id;
+
+  -- Garante que exista um perfil e libera a conta proprietária.
+  insert into public.perfis_usuarios (id, nome, email, status, papel, principal)
+  select u.id,
+         coalesce(u.raw_user_meta_data->>'nome', split_part(coalesce(u.email,''),'@',1)),
+         coalesce(u.email,''),
+         'aprovado',
+         'administrador',
+         true
+  from auth.users u
+  where u.id = v_admin_id
+  on conflict (id) do update
+    set status='aprovado',
+        papel='administrador',
+        principal=true,
+        atualizado_em=now();
+end;
+$$;
+
+-- Impede que duas contas sejam marcadas como administradoras principais.
+create unique index if not exists perfis_usuarios_unico_principal_idx
+on public.perfis_usuarios (principal)
+where principal=true;
