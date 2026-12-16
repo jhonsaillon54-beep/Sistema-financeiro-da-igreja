@@ -1,3 +1,30 @@
+-- Tabelas principais do sistema (mantidas para preservar os dados existentes).
+create table if not exists public.registros (
+  id text primary key,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  colecao text not null,
+  dados jsonb not null,
+  criado_em timestamptz not null default now(),
+  atualizado_em timestamptz not null default now()
+);
+create index if not exists registros_dono_colecao_idx on public.registros(user_id, colecao);
+alter table public.registros enable row level security;
+grant select, insert, update, delete on public.registros to authenticated;
+
+create table if not exists public.vendapro_config (
+  id text primary key,
+  tem_conta boolean not null default false,
+  atualizado_em timestamptz not null default now()
+);
+insert into public.vendapro_config(id, tem_conta)
+values ('instalacao', false)
+on conflict (id) do nothing;
+alter table public.vendapro_config enable row level security;
+drop policy if exists "vendapro_config_leitura" on public.vendapro_config;
+create policy "vendapro_config_leitura" on public.vendapro_config
+for select to anon, authenticated using (true);
+grant select on public.vendapro_config to anon, authenticated;
+
 -- Controle de acesso compartilhado da IB Shalom Internacional
 -- Execute este script no SQL Editor do Supabase. É seguro reexecutar.
 
