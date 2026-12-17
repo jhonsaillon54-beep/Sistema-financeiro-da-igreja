@@ -1376,10 +1376,13 @@
     const montado = montarItensVenda(corpo, dados.produtos);
     testarEstoque(montado.itens, dados.produtos, dados.vendas, '');
     const venda = dadosVenda(corpo, null, usuarioId, cliente, montado.itens, montado.total);
-    await api.salvar('vendas', venda, usuarioId);
     const pedido = pedidoDaVenda(venda, usuarioId, null);
-    await api.salvar('pedidos', pedido, usuarioId);
-    return { ok: true, venda };
+    // As duas gravações independentes acontecem juntas para reduzir a espera.
+    await Promise.all([
+      api.salvar('vendas', venda, usuarioId),
+      api.salvar('pedidos', pedido, usuarioId),
+    ]);
+    return { ok: true, venda, pedido };
   }
 
   async function salvarVenda(api, usuarioId, corpo) {
@@ -1399,12 +1402,14 @@
     const montado = montarItensVenda(corpo, dados.produtos);
     testarEstoque(montado.itens, dados.produtos, dados.vendas, id);
     const venda = dadosVenda(corpo, existente, usuarioId, cliente, montado.itens, montado.total);
-    await api.salvar('vendas', venda, usuarioId);
-
     const pedidoExistente = dados.pedidos.find((registro) => String(registro.vendaId) === id);
     const pedido = pedidoDaVenda(venda, usuarioId, pedidoExistente || null);
-    await api.salvar('pedidos', pedido, usuarioId);
-    return { ok: true, venda };
+    // Salva venda e pedido em paralelo, mantendo as validações de estoque.
+    await Promise.all([
+      api.salvar('vendas', venda, usuarioId),
+      api.salvar('pedidos', pedido, usuarioId),
+    ]);
+    return { ok: true, venda, pedido };
   }
 
   async function excluirVenda(api, usuarioId, corpo) {
