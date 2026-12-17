@@ -3285,3 +3285,21 @@ code {
   border-style: solid !important;
   box-shadow: 0 0 0 3px rgba(24, 168, 120, .15);
 }
+
+/* Miniaturas dos produtos no ranking do dashboard */
+.lista-ranking .ranking-item { gap: 10px; }
+.lista-ranking .ranking-foto {
+  width: 48px; height: 48px; flex: 0 0 48px;
+  border-radius: 11px; object-fit: cover;
+  border: 1px solid var(--linha); background: var(--verde-claro);
+}
+.lista-ranking .ranking-foto.foto-vazia {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700;
+}
+.lista-ranking .ranking-dados { flex: 1 1 auto; }
+@media (max-width: 420px) {
+  .lista-ranking .ranking-foto { width: 42px; height: 42px; flex-basis: 42px; }
+  .lista-ranking .ranking-item { gap: 8px; }
+  .lista-ranking .ranking-total { font-size: 12px; }
+}
