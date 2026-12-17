@@ -716,9 +716,7 @@ function renderizarTopProdutos() {
     return;
   }
   itens.forEach((item, indice) => {
-    const produto = estado.produtos.find((p) =>
-      String(p.nome || '').trim().toLocaleLowerCase('pt-BR') === String(item.nome || '').trim().toLocaleLowerCase('pt-BR')
-    );
+    const produto = estado.produtos.find((p) => String(p.id) === String(item.id));
     const foto = miniaturaProduto(produto || { nome: item.nome });
     foto.classList.add('ranking-foto');
     area.append(
