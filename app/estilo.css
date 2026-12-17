@@ -2689,3 +2689,33 @@ code {
 
 
 
+
+
+/* Ajustes de experiência mobile e permissões de consulta */
+@media (max-width: 640px) {
+  html, body { width: 100%; min-width: 320px; overflow-x: hidden; }
+  body { -webkit-text-size-adjust: 100%; touch-action: pan-y; }
+  .sistema { width: 100%; min-width: 0; overflow-x: clip; }
+  .principal { width: 100%; min-width: 0; padding: 16px 12px calc(28px + env(safe-area-inset-bottom)); }
+  .cabecalho { gap: 10px; margin-bottom: 18px; }
+  .cabecalho-titulo { min-width: 0; }
+  .cabecalho h1 { font-size: clamp(21px, 6vw, 27px); line-height: 1.18; overflow-wrap: anywhere; }
+  .cabecalho-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cartao { border-radius: 16px; padding: 16px 14px; }
+  .grade-metricas, .grade-periodos { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .tabela-rolagem { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tabela { min-width: 680px; }
+  .barra-lateral { padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .navegacao { overflow-y: auto; overscroll-behavior: contain; }
+  #navUsuarios { order: -1; background: var(--verde-claro); color: var(--verde-escuro); font-weight: 700; border: 1px solid var(--linha); }
+  .nav-item { min-height: 46px; font-size: 15px; }
+  .botao, .acao, .botao-icone, input, select, textarea { min-height: 42px; }
+  input, select, textarea { font-size: 16px !important; }
+  .linha-acoes { flex-wrap: wrap; gap: 8px; }
+  .toast { max-width: calc(100vw - 24px); left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  .principal { padding-left: 10px; padding-right: 10px; }
+  .cartao { padding: 14px 11px; }
+  .cabecalho-acoes .botao { flex: 1 1 auto; }
+}
