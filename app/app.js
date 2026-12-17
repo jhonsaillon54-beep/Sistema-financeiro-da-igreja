@@ -306,10 +306,17 @@ function avisarPermissaoConsulta(evento) {
 }
 
 
+function podeGerenciarUsuarios() {
+  const papel = String(estado.usuario?.papel || '').trim().toLocaleLowerCase('pt-BR');
+  return ['administrador', 'admin', 'administrador principal'].includes(papel) ||
+    estado.usuario?.principal === true || String(estado.usuario?.principal || '').toLowerCase() === 'true';
+}
+
 function mostrarSistema() {
   $('#telaAguardando').hidden = true;
   $('#telaAutenticacao').hidden = true;
-  $('#navUsuarios').hidden = !(estado.usuario?.papel === 'administrador' || estado.usuario?.principal === true);
+  const navUsuarios = $('#navUsuarios');
+  if (navUsuarios) navUsuarios.hidden = !podeGerenciarUsuarios();
   $('#telaSistema').classList.toggle('somente-consulta', estado.usuario?.papel === 'consulta');
   aplicarPermissoesInterface();
   $('#telaSistema').hidden = false;
@@ -453,7 +460,7 @@ function alternarMenuMobile() {
 
 function irPara(visao) {
   if (!titulos[visao]) visao = 'dashboard';
-  if (visao === 'usuarios' && !(estado.usuario?.papel === 'administrador' || estado.usuario?.principal === true)) visao = 'dashboard';
+  if (visao === 'usuarios' && !podeGerenciarUsuarios()) visao = 'dashboard';
   estado.visaoAtual = visao;
 
   $$('.nav-item').forEach((botao) => {
