@@ -1468,8 +1468,32 @@
   }
 
   async function listarPedidos(api, usuarioId) {
-    const pedidos = await api.listar('pedidos', usuarioId);
-    return pedidos.slice().sort((a, b) => {
+    const [pedidosOriginais, vendas] = await Promise.all([
+      api.listar('pedidos', usuarioId),
+      api.listar('vendas', usuarioId),
+    ]);
+    const pedidos = pedidosOriginais.slice();
+    // Recupera/sincroniza o pedido vinculado a cada venda marcada para entrega.
+    // Assim, vendas antigas ou gravações incompletas também aparecem na aba Entregas.
+    for (const venda of vendas) {
+      if (venda.tipoEntrega !== 'entrega') continue;
+      const indice = pedidos.findIndex((pedido) => String(pedido.vendaId || '') === String(venda.id));
+      const existente = indice >= 0 ? pedidos[indice] : null;
+      const sincronizado = pedidoDaVenda(venda, usuarioId, existente);
+      if (existente) {
+        sincronizado.entregaStatus = existente.entregaStatus || 'pendente';
+        sincronizado.localizacaoEntrega = texto(venda.localizacaoEntrega || existente.localizacaoEntrega, 500);
+        sincronizado.tipoEntrega = 'entrega';
+        if (JSON.stringify(existente) !== JSON.stringify(sincronizado)) {
+          await api.salvar('pedidos', sincronizado, usuarioId);
+          pedidos[indice] = sincronizado;
+        }
+      } else {
+        await api.salvar('pedidos', sincronizado, usuarioId);
+        pedidos.push(sincronizado);
+      }
+    }
+    return pedidos.sort((a, b) => {
       const chaveA = String(a.atualizadoEm || a.criadoEm || '');
       const chaveB = String(b.atualizadoEm || b.criadoEm || '');
       return chaveB.localeCompare(chaveA);
