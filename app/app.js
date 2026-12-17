@@ -1898,7 +1898,23 @@ function renderizarVendas() {
     return;
   }
 
+  const gruposPorEvento = new Map();
   for (const venda of vendas) {
+    const nomeEvento = String(venda.evento || '').trim() || 'Sem evento';
+    const chaveEvento = nomeEvento.toLocaleLowerCase('pt-BR');
+    if (!gruposPorEvento.has(chaveEvento)) gruposPorEvento.set(chaveEvento, { nome: nomeEvento, vendas: [] });
+    gruposPorEvento.get(chaveEvento).vendas.push(venda);
+  }
+
+  for (const grupo of gruposPorEvento.values()) {
+    tbody.append(criar('tr', { classe: 'linha-separadora-evento' },
+      criar('td', { colspan: 8 },
+        criar('strong', { texto: grupo.nome }),
+        criar('span', { texto: `${numero.format(grupo.vendas.length)} venda(s)` })
+      )
+    ));
+
+    for (const venda of grupo.vendas) {
     const acoes = criar('div', { classe: 'linha-acoes' },
       criar('button', { classe: 'acao', type: 'button', onclick: () => editarVenda(venda.id) }, 'Editar'),
       criar('button', { classe: 'acao acao-perigo', type: 'button', onclick: () => excluirVenda(venda.id) }, 'Excluir')
@@ -1932,6 +1948,7 @@ function renderizarVendas() {
         criar('td', { classe: 'alinhar-direita' }, acoes)
       )
     );
+    }
   }
 }
 
