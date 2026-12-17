@@ -3324,3 +3324,172 @@ code {
   color: var(--texto-suave);
   font-size: 12px;
 }
+
+
+/* Refinamento visual da experiência em celulares */
+@media (max-width: 640px) {
+  .principal {
+    padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+  }
+  .cabecalho {
+    gap: 12px;
+    margin: 0 0 18px;
+  }
+  .cabecalho-titulo {
+    align-items: center;
+    gap: 12px;
+  }
+  .botao-menu-mobile {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    border: 1px solid var(--linha);
+    background: var(--branco);
+    color: var(--verde-escuro);
+    box-shadow: 0 5px 16px rgba(20, 55, 39, .08);
+    transition: transform .18s ease, background .18s ease;
+  }
+  .botao-menu-mobile:active,
+  .cabecalho-acoes .botao:active,
+  .nav-item:active {
+    transform: scale(.97);
+  }
+  .cabecalho h1 {
+    font-size: clamp(22px, 6vw, 27px);
+    letter-spacing: -.035em;
+  }
+  .cabecalho p {
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .cabecalho-acoes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 9px;
+  }
+  .cabecalho-acoes .botao {
+    min-width: 0;
+    min-height: 46px;
+    padding: 9px 10px;
+    border-radius: 13px;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+  .cabecalho-acoes .botao-tema {
+    gap: 8px;
+    border: 1px solid var(--linha);
+    background: var(--branco);
+    color: var(--tinta);
+    box-shadow: 0 4px 13px rgba(20, 55, 39, .06);
+  }
+  .cabecalho-acoes .botao-tema .icone {
+    width: 19px;
+    height: 19px;
+    padding: 5px;
+    box-sizing: content-box;
+    border-radius: 50%;
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    stroke-width: 2.2;
+  }
+  .cabecalho-acoes #botaoAtualizar {
+    border: 1px solid var(--linha);
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+  }
+  .barra-lateral {
+    top: max(8px, env(safe-area-inset-top));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: 8px;
+    width: min(86vw, 330px);
+    padding: 20px 15px 14px;
+    border-radius: 22px;
+  }
+  .barra-lateral .marca {
+    padding: 4px 5px 14px;
+    border-bottom: 1px solid var(--linha);
+  }
+  .marca-icone {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 850;
+  }
+  .navegacao {
+    gap: 7px;
+    padding: 2px 0;
+  }
+  .nav-item {
+    min-height: 47px;
+    padding: 11px 13px;
+    gap: 13px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 650;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .nav-item .icone {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    stroke-width: 1.9;
+  }
+  .nav-item.ativo {
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    border-color: var(--linha);
+    box-shadow: inset 3px 0 0 var(--verde);
+  }
+  .usuario {
+    padding: 14px 3px 2px;
+    gap: 10px;
+  }
+  .usuario-dados {
+    min-width: 0;
+  }
+  .usuario-dados strong,
+  .usuario-dados span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cartao {
+    border-radius: 18px;
+    padding: 16px 14px;
+    box-shadow: 0 5px 18px rgba(20, 55, 39, .045);
+  }
+  .cartao-topo h2 {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .campo input,
+  .campo select,
+  .campo textarea {
+    min-height: 45px;
+    border-radius: 11px;
+    font-size: 16px;
+  }
+  .botao,
+  .botao-icone {
+    min-height: 42px;
+    border-radius: 11px;
+    touch-action: manipulation;
+  }
+  .tabela-rolagem {
+    border-radius: 12px;
+  }
+}
+:root[data-tema="escuro"] @media (max-width: 640px) {
+  .cabecalho-acoes .botao-tema .icone { background: #263d33; color: #f6d477; }
+}
+@media (max-width: 380px) {
+  .cabecalho-acoes { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .cabecalho-acoes .botao { padding: 8px 6px; font-size: 11px; }
+  .cabecalho-acoes .botao-tema { gap: 5px; }
+}
