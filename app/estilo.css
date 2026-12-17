@@ -3303,3 +3303,24 @@ code {
   .lista-ranking .ranking-item { gap: 8px; }
   .lista-ranking .ranking-total { font-size: 12px; }
 }
+
+
+/* Separadores das vendas agrupadas por evento */
+#tabelaVendas .linha-separadora-evento td {
+  padding: 12px 14px;
+  background: var(--verde-claro);
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
+}
+#tabelaVendas .linha-separadora-evento td > div,
+#tabelaVendas .linha-separadora-evento td {
+  color: var(--texto);
+}
+#tabelaVendas .linha-separadora-evento strong {
+  font-weight: 750;
+}
+#tabelaVendas .linha-separadora-evento span {
+  margin-left: 10px;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
