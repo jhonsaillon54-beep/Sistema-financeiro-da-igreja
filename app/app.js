@@ -2937,9 +2937,24 @@ function ligarEventos() {
         : (statusPagamento === 'pendente'
           ? `Venda de ${moeda.format(dados.venda.total)} registrada como "a receber" para ${formatarData(vencimento)}.`
           : `Venda de ${moeda.format(dados.venda.total)} registrada em "${nomeEvento}".`);
-      toast(msg);
+      const vendaAtualizada = dados.venda;
+      estado.vendas = Array.isArray(estado.vendas) ? estado.vendas.slice() : [];
+      const indiceVenda = estado.vendas.findIndex((item) => String(item.id) === String(vendaAtualizada.id));
+      if (indiceVenda >= 0) estado.vendas[indiceVenda] = vendaAtualizada;
+      else estado.vendas.unshift(vendaAtualizada);
+      if (dados.pedido) {
+        estado.pedidos = Array.isArray(estado.pedidos) ? estado.pedidos.slice() : [];
+        const indicePedido = estado.pedidos.findIndex((item) => String(item.vendaId) === String(vendaAtualizada.id));
+        if (indicePedido >= 0) estado.pedidos[indicePedido] = dados.pedido;
+        else estado.pedidos.unshift(dados.pedido);
+      }
       cancelarEdicaoVenda();
-      await carregarDados();
+      atualizarSeletores();
+      atualizarEventos();
+      renderizarTudo();
+      toast(msg);
+      // Atualiza o dashboard e os totais em segundo plano, sem prender o formulário.
+      carregarDados().catch((erro) => console.warn('Atualização em segundo plano:', erro.message));
       avisarEstoqueBaixo(produtosVendidos);
     } catch (erro) {
       toast(erro.message, 'erro');
