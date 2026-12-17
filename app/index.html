@@ -154,6 +154,7 @@
         <button class="nav-item" data-visao="vendas" type="button" title="Vendas"><svg class="icone"><use href="#i-carrinho"/></svg><span>Vendas</span></button>
         <button class="nav-item" data-visao="clientes" type="button" title="Clientes"><svg class="icone"><use href="#i-pessoas"/></svg><span>Clientes</span></button>
         <button class="nav-item" data-visao="pedidos" type="button" title="Pedidos"><svg class="icone"><use href="#i-dinheiro"/></svg><span>Pedidos</span></button>
+        <button class="nav-item" data-visao="entregas" type="button" title="Entregas"><svg class="icone"><use href="#i-mapa"/></svg><span>Entregas</span></button>
         <button class="nav-item" data-visao="fechamento" type="button" title="Fechamento de eventos"><svg class="icone"><use href="#i-calendario"/></svg><span>Fechamento de eventos</span></button>
         <button class="nav-item" data-visao="planilha" type="button" title="Planilha"><svg class="icone"><use href="#i-planilha"/></svg><span>Planilha</span></button>
         <button class="nav-item" data-visao="usuarios" id="navUsuarios" type="button" title="Usuários" hidden><svg class="icone"><use href="#i-pessoas"/></svg><span>Usuários</span></button>
@@ -643,6 +644,15 @@
                   <option value="pronto">Pronto</option>
                 </select>
               </div>
+              <div class="campo">
+                <label for="pedidoTipoEntrega">Forma de recebimento</label>
+                <select id="pedidoTipoEntrega"><option value="retirada">Venda na porta / retirada na igreja</option><option value="entrega">Entrega ao cliente</option></select>
+              </div>
+              <div class="campo campo-largo" id="campoPedidoLocalizacao">
+                <label for="pedidoLocalizacao">Link da localização enviada pelo WhatsApp</label>
+                <input id="pedidoLocalizacao" type="url" maxlength="500" placeholder="Cole aqui o link do Google Maps enviado pelo cliente" />
+                <span class="dica-campo">Se o cliente enviou a localização pelo WhatsApp, copie o link da mensagem e cole aqui. Se ficar vazio, a aba Entregas usará o endereço cadastrado.</span>
+              </div>
               <div class="campo campo-largo">
                 <label for="pedidoObservacao">Observação (opcional)</label>
                 <input id="pedidoObservacao" type="text" placeholder="Ex.: sem cebola, entregar às 18h" maxlength="180" />
@@ -669,6 +679,20 @@
               <tbody id="tabelaPedidos"></tbody>
             </table>
           </div>
+        </article>
+      </section>
+
+      <!-- Entregas -->
+      <section class="visao" data-visao="entregas" hidden>
+        <article class="cartao">
+          <header class="cartao-topo">
+            <div>
+              <h2>Entregas aos clientes</h2>
+              <p class="texto-suave">Somente pedidos marcados como entrega aparecem aqui. Vendas feitas na porta da igreja ficam fora desta lista.</p>
+            </div>
+            <button class="botao botao-secundario" type="button" onclick="carregarDados()">Atualizar entregas</button>
+          </header>
+          <div id="listaEntregas" class="lista-entregas"></div>
         </article>
       </section>
 
@@ -818,6 +842,6 @@
   <div class="toasts" id="toasts" aria-live="polite"></div>
   <script src="nuvem-config.js?v=2"></script>
   <script src="nuvem.js?v=7"></script>
-  <script src="app.js?v=38"></script>
+  <script src="app.js?v=39"></script>
 </body>
 </html>
