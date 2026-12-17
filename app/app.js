@@ -1735,6 +1735,10 @@ function editarVenda(id) {
   $('#vendaPagamento').value = venda.pagamento || 'Dinheiro';
   $('#vendaStatus').value = venda.statusPagamento === 'pendente' ? 'pendente' : 'pago';
   $('#vendaObservacao').value = venda.observacao || '';
+  if ($('#vendaTipoEntrega')) $('#vendaTipoEntrega').value = venda.tipoEntrega || 'retirada';
+  if ($('#vendaLocalizacao')) $('#vendaLocalizacao').value = venda.localizacaoEntrega || '';
+  const campoLocalizacaoVenda = $('#campoLocalizacaoVenda');
+  if (campoLocalizacaoVenda) campoLocalizacaoVenda.hidden = (venda.tipoEntrega || 'retirada') !== 'entrega';
   estado.itensVenda = (venda.itens || []).map((item) => {
     const sabor = item.sabor || '';
     const comSuco = !!item.comSuco;
@@ -2166,7 +2170,7 @@ async function renderizarEntregas() {
   area.textContent = '';
   const pedidos = (estado.pedidos || []).filter((p) => p.tipoEntrega === 'entrega');
   if (!pedidos.length) {
-    area.append(criar('p', { classe: 'vazio-entregas', texto: 'Nenhum pedido marcado para entrega. Edite um pedido e selecione “Entrega ao cliente”.' }));
+    area.append(criar('p', { classe: 'vazio-entregas', texto: 'Nenhuma venda marcada para entrega. Na aba Vendas, selecione “Entrega ao cliente” ao registrar a venda.' }));
     return;
   }
   for (const pedido of pedidos) {
@@ -2955,6 +2959,13 @@ function ligarEventos() {
     throw new Error('Não foi possível cadastrar o cliente automaticamente.');
   }
 
+  $('#vendaTipoEntrega')?.addEventListener('change', () => {
+    const campo = $('#campoLocalizacaoVenda');
+    const entrega = $('#vendaTipoEntrega').value === 'entrega';
+    if (campo) campo.hidden = !entrega;
+    if (!entrega && $('#vendaLocalizacao')) $('#vendaLocalizacao').value = '';
+  });
+
   $('#formVenda').addEventListener('submit', async (evento) => {
     evento.preventDefault();
     const clienteNomeDigitado = $('#vendaCliente').value.trim();
@@ -3000,6 +3011,8 @@ function ligarEventos() {
         statusPagamento,
         vencimento,
         observacao: $('#vendaObservacao').value.trim(),
+        tipoEntrega: $('#vendaTipoEntrega')?.value === 'entrega' ? 'entrega' : 'retirada',
+        localizacaoEntrega: $('#vendaLocalizacao')?.value.trim() || '',
         itens: estado.itensVenda.map((item) => ({ produtoId: item.produtoId, quantidade: item.quantidade, sabor: item.sabor || '', comSuco: !!item.comSuco, saborSuco: item.saborSuco || '', comRefrigerante: !!item.comRefrigerante, saborRefrigerante: item.saborRefrigerante || '', acompanhamento: item.comRefrigerante ? 'refrigerante' : (item.comSuco ? 'suco' : 'nenhum') })),
       };
       if (editando) payload.id = estado.vendaEditandoId;
