@@ -723,7 +723,6 @@ function renderizarTopProdutos() {
     foto.classList.add('ranking-foto');
     area.append(
       criar('div', { classe: 'ranking-item' },
-        criar('span', { classe: 'ranking-posicao', texto: indice + 1 }),
         foto,
         criar('div', { classe: 'ranking-dados' },
           criar('strong', { texto: item.nome }),
