@@ -408,7 +408,7 @@
       }
     }
 
-    const fotoBruta = texto(corpo.foto, 350000);
+    const fotoBruta = texto(corpo.foto, 700000);
     const foto = /^data:image\/(png|jpeg|jpg|webp);base64,/.test(fotoBruta) ? fotoBruta : '';
 
     const produto = {
