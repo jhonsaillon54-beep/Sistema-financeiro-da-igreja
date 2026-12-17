@@ -2907,3 +2907,26 @@ code {
     max-width: 100%;
   }
 }
+
+/* Garante que a aba Usuários fique visível no menu mobile para administradores */
+#navUsuarios[hidden] { display: none !important; }
+@media (max-width: 640px) {
+  #navUsuarios:not([hidden]) {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    order: -1;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 48px;
+    position: relative;
+    z-index: 2;
+  }
+  .barra-lateral .navegacao {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(100vh - 150px);
+  }
+}
