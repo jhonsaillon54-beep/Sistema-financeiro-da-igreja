@@ -2194,6 +2194,25 @@ async function renderizarEntregas() {
       criar('p', {}, criar('strong', { texto: 'Endereço: ' }), endereco || 'Endereço não cadastrado'),
       criar('p', {}, criar('strong', { texto: 'Observação: ' }), pedido.observacao || '—')
     );
+    const entregador = criar('div', { classe: 'dados-entregador' });
+    const tituloEntregador = criar('label', { texto: 'Entregador responsável' });
+    const campoEntregador = criar('input', { type: 'text', maxlength: '80', placeholder: 'Nome do entregador', value: pedido.entregador || '' });
+    const corEntregador = criar('select', { 'aria-label': 'Cor do entregador' });
+    const coresEntregador = [
+      ['#2563eb', 'Azul'], ['#16a34a', 'Verde'], ['#dc2626', 'Vermelho'],
+      ['#9333ea', 'Roxo'], ['#ea580c', 'Laranja'], ['#0891b2', 'Turquesa'],
+      ['#be185d', 'Rosa'], ['#475569', 'Cinza']
+    ];
+    for (const [valor, rotulo] of coresEntregador) corEntregador.append(criar('option', { value: valor }, rotulo));
+    corEntregador.value = pedido.corEntregador || '#2563eb';
+    const salvarEntregador = criar('button', { classe: 'botao botao-secundario', type: 'button', onclick: () => salvarResponsavelEntrega(pedido.id, campoEntregador, corEntregador) }, 'Salvar entregador');
+    entregador.append(tituloEntregador, campoEntregador, corEntregador, salvarEntregador);
+    if (pedido.entregador) {
+      const etiqueta = criar('span', { classe: 'etiqueta-entregador', texto: pedido.entregador });
+      etiqueta.style.backgroundColor = pedido.corEntregador || '#2563eb';
+      etiqueta.style.color = '#ffffff';
+      topo.append(etiqueta);
+    }
     const acoes = criar('div', { classe: 'acoes-entrega' });
     if (telefone) acoes.append(criar('a', { classe: 'botao botao-secundario', href: 'https://wa.me/55' + String(telefone).replace(/\\D/g, ''), target: '_blank', rel: 'noopener noreferrer' }, 'WhatsApp'));
     if (mapa) acoes.append(criar('a', { classe: 'botao botao-secundario', href: mapa, target: '_blank', rel: 'noopener noreferrer' }, 'Abrir localização'));
@@ -2201,9 +2220,24 @@ async function renderizarEntregas() {
     acoes.append(criar('button', { classe: 'botao botao-secundario', type: 'button', onclick: () => editarPedido(pedido.id) }, 'Editar dados'));
     if (!entregue) acoes.append(criar('button', { classe: 'botao botao-principal', type: 'button', onclick: () => marcarEntregaConcluida(pedido.id) }, 'Marcar como entregue'));
     else acoes.append(criar('button', { classe: 'botao botao-secundario', type: 'button', onclick: () => atualizarStatusEntrega(pedido.id, 'pendente') }, 'Reabrir entrega'));
-    card.append(topo, contato, acoes);
+    card.append(topo, contato, entregador, acoes);
     area.append(card);
   }
+}
+
+async function salvarResponsavelEntrega(id, campo, seletorCor) {
+  const entregador = String(campo.value || '').trim();
+  if (!entregador) return toast('Informe o nome do entregador.', 'aviso');
+  try {
+    const dados = await api('/entregas/status', {
+      method: 'POST',
+      body: JSON.stringify({ id, entregador, corEntregador: seletorCor.value }),
+    });
+    const indice = estado.pedidos.findIndex((p) => String(p.id) === String(id));
+    if (indice >= 0) estado.pedidos[indice] = dados.pedido || { ...estado.pedidos[indice], entregador, corEntregador: seletorCor.value };
+    renderizarEntregas();
+    toast('Entregador salvo com sucesso.');
+  } catch (erro) { toast(erro.message, 'erro'); }
 }
 
 async function atualizarStatusEntrega(id, entregaStatus) {
