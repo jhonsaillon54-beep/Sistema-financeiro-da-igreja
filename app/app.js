@@ -3172,6 +3172,7 @@ async function iniciar() {
       if (dados.usuario?.status !== 'aprovado') {
         const token = estado.token;
         await entrarNoSistema({ token, usuario: dados.usuario });
+        ocultarCarregamento();
         return;
       }
       mostrarSistema();
