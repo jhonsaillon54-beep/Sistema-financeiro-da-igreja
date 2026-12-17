@@ -565,6 +565,8 @@
       statusPagamento,
       vencimento,
       observacao: texto(corpo.observacao, 300),
+      tipoEntrega: corpo.tipoEntrega === 'entrega' ? 'entrega' : 'retirada',
+      localizacaoEntrega: texto(corpo.localizacaoEntrega, 500),
       criadoEm: existente ? String(existente.criadoEm || agora()) : agora(),
       criadoPor: existente ? String(existente.criadoPor || usuarioId) : usuarioId,
     };
@@ -599,6 +601,9 @@
       total: Number(venda.total) || 0,
       status: existente ? String(existente.status || 'pendente') : 'pendente',
       observacao: String(venda.observacao || ''),
+      tipoEntrega: venda.tipoEntrega === 'entrega' ? 'entrega' : 'retirada',
+      localizacaoEntrega: texto(venda.localizacaoEntrega, 500),
+      entregaStatus: venda.tipoEntrega === 'entrega' && existente?.entregaStatus === 'entregue' ? 'entregue' : 'pendente',
       itens: clonar(venda.itens),
       criadoEm: existente ? String(existente.criadoEm || agora()) : agora(),
       criadoPor: existente ? String(existente.criadoPor || usuarioId) : usuarioId,
