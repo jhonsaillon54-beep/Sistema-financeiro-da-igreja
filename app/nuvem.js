@@ -604,6 +604,8 @@
       tipoEntrega: venda.tipoEntrega === 'entrega' ? 'entrega' : 'retirada',
       localizacaoEntrega: texto(venda.localizacaoEntrega, 500),
       entregaStatus: venda.tipoEntrega === 'entrega' && existente?.entregaStatus === 'entregue' ? 'entregue' : 'pendente',
+      entregador: existente ? String(existente.entregador || '') : '',
+      corEntregador: existente ? String(existente.corEntregador || '#2563eb') : '#2563eb',
       itens: clonar(venda.itens),
       criadoEm: existente ? String(existente.criadoEm || agora()) : agora(),
       criadoPor: existente ? String(existente.criadoPor || usuarioId) : usuarioId,
@@ -1569,13 +1571,20 @@
 
   async function atualizarStatusEntrega(api, usuarioId, corpo) {
     const id = textoObrigatorio(corpo && corpo.id, 'o pedido', 2, 80);
-    const entregaStatus = String(corpo.entregaStatus || '').trim().toLowerCase();
-    if (!['pendente', 'entregue'].includes(entregaStatus)) throw new ErroValidacao('Situação de entrega inválida.');
+    const entregaStatus = corpo.entregaStatus === undefined ? '' : String(corpo.entregaStatus || '').trim().toLowerCase();
+    if (entregaStatus && !['pendente', 'entregue'].includes(entregaStatus)) throw new ErroValidacao('Situação de entrega inválida.');
     const pedidos = await api.listar('pedidos', usuarioId);
     const pedido = pedidos.find((registro) => String(registro.id) === id);
     if (!pedido) throw new ErroValidacao('Pedido não encontrado.');
     if (pedido.tipoEntrega !== 'entrega') throw new ErroValidacao('Este pedido não está marcado para entrega.');
-    pedido.entregaStatus = entregaStatus;
+    if (entregaStatus) pedido.entregaStatus = entregaStatus;
+    if (corpo.entregador !== undefined) pedido.entregador = texto(corpo.entregador, 80);
+    if (corpo.corEntregador !== undefined) {
+      const cores = ['#2563eb', '#16a34a', '#dc2626', '#9333ea', '#ea580c', '#0891b2', '#be185d', '#475569'];
+      const cor = String(corpo.corEntregador || '');
+      if (!cores.includes(cor)) throw new ErroValidacao('Selecione uma cor válida para o entregador.');
+      pedido.corEntregador = cor;
+    }
     pedido.atualizadoEm = agora();
     pedido.atualizadoPor = usuarioId;
     await api.salvar('pedidos', pedido, usuarioId);
