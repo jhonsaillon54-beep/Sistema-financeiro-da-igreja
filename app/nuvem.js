@@ -1478,7 +1478,7 @@
     // Recupera/sincroniza o pedido vinculado a cada venda marcada para entrega.
     // Assim, vendas antigas ou gravações incompletas também aparecem na aba Entregas.
     for (const venda of vendas) {
-      if (venda.tipoEntrega !== 'entrega') continue;
+      if (venda.tipoEntrega !== 'entrega' || venda.pedidoExcluido === true) continue;
       const indice = pedidos.findIndex((pedido) => String(pedido.vendaId || '') === String(venda.id));
       const existente = indice >= 0 ? pedidos[indice] : null;
       const sincronizado = pedidoDaVenda(venda, usuarioId, existente);
@@ -1646,6 +1646,20 @@
 
   async function excluirPedido(api, usuarioId, corpo) {
     const id = textoObrigatorio(corpo && corpo.id, 'o pedido', 2, 80);
+    const pedidos = await api.listar('pedidos', usuarioId);
+    const pedido = pedidos.find((item) => String(item.id) === id);
+    if (!pedido) throw new ErroValidacao('Pedido não encontrado ou já excluído.');
+    // Impede que a sincronização automática recrie um pedido que o usuário excluiu.
+    if (pedido.vendaId) {
+      const vendas = await api.listar('vendas', usuarioId);
+      const venda = vendas.find((item) => String(item.id) === String(pedido.vendaId));
+      if (venda) {
+        venda.pedidoExcluido = true;
+        venda.atualizadoEm = agora();
+        venda.atualizadoPor = usuarioId;
+        await api.salvar('vendas', venda, usuarioId);
+      }
+    }
     await api.excluir('pedidos', id, usuarioId);
     return { ok: true };
   }
