@@ -3188,3 +3188,60 @@ code {
   [data-visao="usuarios"] .tabela-rolagem { margin-left: 0; margin-right: 0; padding: 0 0 6px; }
   [data-visao="usuarios"] .tabela { min-width: 720px; }
 }
+
+
+/* Campos de login e cadastro: mantém o tema mesmo com preenchimento salvo no Chrome/Google */
+:root { color-scheme: light; }
+:root[data-tema="escuro"] { color-scheme: dark; }
+.cartao-autenticacao .campo input,
+.cartao-autenticacao .campo select,
+.cartao-autenticacao .campo textarea {
+  background-color: #fbfdfc;
+  color: #122019;
+  border-color: #e1eae5;
+  color-scheme: light;
+}
+.cartao-autenticacao .campo input::placeholder { color: #82948b; opacity: 1; }
+.cartao-autenticacao .campo input:focus,
+.cartao-autenticacao .campo select:focus,
+.cartao-autenticacao .campo textarea:focus {
+  background-color: #ffffff;
+  color: #122019;
+  border-color: #18a878;
+}
+.cartao-autenticacao input:-webkit-autofill,
+.cartao-autenticacao input:-webkit-autofill:hover,
+.cartao-autenticacao input:-webkit-autofill:focus,
+.cartao-autenticacao input:-webkit-autofill:active {
+  -webkit-text-fill-color: #122019 !important;
+  caret-color: #122019;
+  -webkit-box-shadow: 0 0 0 1000px #fbfdfc inset !important;
+  box-shadow: 0 0 0 1000px #fbfdfc inset !important;
+  border: 1px solid #e1eae5;
+}
+:root[data-tema="escuro"] .cartao-autenticacao .campo input,
+:root[data-tema="escuro"] .cartao-autenticacao .campo select,
+:root[data-tema="escuro"] .cartao-autenticacao .campo textarea {
+  background-color: #13201c;
+  color: #e8f3ee;
+  border-color: #294038;
+  color-scheme: dark;
+}
+:root[data-tema="escuro"] .cartao-autenticacao .campo input::placeholder { color: #8ea79a; }
+:root[data-tema="escuro"] .cartao-autenticacao .campo input:focus,
+:root[data-tema="escuro"] .cartao-autenticacao .campo select:focus,
+:root[data-tema="escuro"] .cartao-autenticacao .campo textarea:focus {
+  background-color: #172823;
+  color: #e8f3ee;
+  border-color: #35c98d;
+}
+:root[data-tema="escuro"] .cartao-autenticacao input:-webkit-autofill,
+:root[data-tema="escuro"] .cartao-autenticacao input:-webkit-autofill:hover,
+:root[data-tema="escuro"] .cartao-autenticacao input:-webkit-autofill:focus,
+:root[data-tema="escuro"] .cartao-autenticacao input:-webkit-autofill:active {
+  -webkit-text-fill-color: #e8f3ee !important;
+  caret-color: #e8f3ee;
+  -webkit-box-shadow: 0 0 0 1000px #13201c inset !important;
+  box-shadow: 0 0 0 1000px #13201c inset !important;
+  border: 1px solid #294038;
+}
