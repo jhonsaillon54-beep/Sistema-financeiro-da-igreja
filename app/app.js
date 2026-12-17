@@ -277,33 +277,38 @@ function aplicarPermissoesInterface() {
   const tela = $('#telaSistema');
   if (!tela) return;
   tela.classList.toggle('somente-consulta', somenteConsulta);
-  let estilo = $('#estiloSomenteConsulta');
-  if (!estilo) {
-    estilo = document.createElement('style');
-    estilo.id = 'estiloSomenteConsulta';
-    estilo.textContent = `
-      #telaSistema.somente-consulta .acao,
-      #telaSistema.somente-consulta form button[type="submit"],
-      #telaSistema.somente-consulta [data-acao-escrita] { display:none !important; }
-      #telaSistema.somente-consulta .aviso-consulta { display:block; }
-    `;
-    document.head.appendChild(estilo);
-  }
-  if (!somenteConsulta) return;
+  // Mantém os controles visíveis; a tentativa de alteração é explicada ao usuário.
   tela.querySelectorAll('input, select, textarea').forEach((campo) => {
-    const filtro = campo.matches('#buscaVendas, #buscaProdutos, #buscaClientes, #filtroMesFechamento, [data-filtro-leitura]');
-    if (!filtro) campo.disabled = true;
-  });
-  tela.querySelectorAll('form button[type="submit"], .acao, [data-acao-escrita]').forEach((botao) => {
-    botao.disabled = true;
-    botao.hidden = true;
+    campo.readOnly = false;
+    campo.disabled = false;
+    campo.setAttribute('aria-readonly', somenteConsulta ? 'true' : 'false');
   });
 }
+
+function avisarPermissaoConsulta(evento) {
+  if (estado.usuario?.papel !== 'consulta') return;
+  const alvo = evento.target instanceof Element ? evento.target : null;
+  if (!alvo) return;
+  const botao = alvo.closest('button, input[type="submit"], [role="button"]');
+  if (!botao || !$('#telaSistema')?.contains(botao)) return;
+  if (botao.closest('.navegacao') || botao.id === 'botaoSair' ||
+      botao.id === 'botaoAtualizar' || botao.id === 'botaoTema' ||
+      botao.id === 'botaoMenu' || botao.id === 'botaoSairAguardando') return;
+  const rotulo = (botao.innerText || botao.value || botao.getAttribute('aria-label') || '').trim().toLocaleLowerCase('pt-BR');
+  const permitido = /^(atualizar|atualizar dados|atualizar lista|ver detalhes|imprimir|imprimir dados|fechar|cancelar|voltar|modo escuro|modo claro|abrir menu)$/.test(rotulo);
+  const acaoDeEscrita = botao.matches('.acao, .acao-perigo, [data-acao-escrita], [data-salvar-usuario], [data-excluir-usuario]') ||
+    botao.type === 'submit' || /salvar|editar|excluir|apagar|remover|cadastrar|adicionar|registrar|nova venda|nova compra|receber|confirmar|finalizar|baixar estoque|devolver/.test(rotulo);
+  if (!acaoDeEscrita || permitido) return;
+  evento.preventDefault();
+  evento.stopImmediatePropagation();
+  toast('Você não pode alterar ou excluir dados porque sua conta tem permissão somente para consultar. Solicite a um administrador que altere sua permissão.', 'aviso');
+}
+
 
 function mostrarSistema() {
   $('#telaAguardando').hidden = true;
   $('#telaAutenticacao').hidden = true;
-  $('#navUsuarios').hidden = estado.usuario?.papel !== 'administrador';
+  $('#navUsuarios').hidden = !(estado.usuario?.papel === 'administrador' || estado.usuario?.principal === true);
   $('#telaSistema').classList.toggle('somente-consulta', estado.usuario?.papel === 'consulta');
   aplicarPermissoesInterface();
   $('#telaSistema').hidden = false;
@@ -448,7 +453,7 @@ function alternarMenuMobile() {
 
 function irPara(visao) {
   if (!titulos[visao]) visao = 'dashboard';
-  if (visao === 'usuarios' && estado.usuario?.papel !== 'administrador') visao = 'dashboard';
+  if (visao === 'usuarios' && !(estado.usuario?.papel === 'administrador' || estado.usuario?.principal === true)) visao = 'dashboard';
   estado.visaoAtual = visao;
 
   $$('.nav-item').forEach((botao) => {
@@ -3115,6 +3120,13 @@ function confirmarAcao({ titulo = 'Confirmar', mensagem = '', botao = 'Excluir' 
 /* ----------------------------------------------------------------- início -- */
 
 async function iniciar() {
+  document.addEventListener('click', avisarPermissaoConsulta, true);
+  document.addEventListener('submit', (evento) => {
+    if (estado.usuario?.papel !== 'consulta' || !$('#telaSistema')?.contains(evento.target)) return;
+    evento.preventDefault();
+    evento.stopImmediatePropagation();
+    toast('Você não pode cadastrar ou alterar dados porque sua conta tem permissão somente para consultar. Solicite a um administrador que altere sua permissão.', 'aviso');
+  }, true);
   ligarEventos();
   $('#vendaData').value = hojeIso();
   atualizarVencimentoVenda();
