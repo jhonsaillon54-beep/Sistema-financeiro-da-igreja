@@ -3135,7 +3135,18 @@ function confirmarAcao({ titulo = 'Confirmar', mensagem = '', botao = 'Excluir' 
 
 /* ----------------------------------------------------------------- início -- */
 
+function mostrarCarregamento() {
+  const tela = document.getElementById('telaCarregando');
+  if (tela) tela.hidden = false;
+}
+
+function ocultarCarregamento() {
+  const tela = document.getElementById('telaCarregando');
+  if (tela) tela.hidden = true;
+}
+
 async function iniciar() {
+  mostrarCarregamento();
   document.addEventListener('click', avisarPermissaoConsulta, true);
   document.addEventListener('submit', (evento) => {
     if (estado.usuario?.papel !== 'consulta' || !$('#telaSistema')?.contains(evento.target)) return;
@@ -3150,6 +3161,7 @@ async function iniciar() {
   if (location.protocol === 'file:') {
     mostrarAutenticacao();
     mostrarAvisoServidor();
+    ocultarCarregamento();
     return;
   }
 
@@ -3164,6 +3176,7 @@ async function iniciar() {
       }
       mostrarSistema();
       await carregarDados();
+      ocultarCarregamento();
       return;
     } catch (_) {
       encerrarSessaoLocal();
@@ -3181,6 +3194,8 @@ async function iniciar() {
     }
   } catch (_) {
     mostrarAvisoServidor();
+  } finally {
+    ocultarCarregamento();
   }
 }
 
