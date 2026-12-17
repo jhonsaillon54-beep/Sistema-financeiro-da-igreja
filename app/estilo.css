@@ -3485,8 +3485,8 @@ code {
     border-radius: 12px;
   }
 }
-:root[data-tema="escuro"] @media (max-width: 640px) {
-  .cabecalho-acoes .botao-tema .icone { background: #263d33; color: #f6d477; }
+@media (max-width: 640px) {
+  :root[data-tema="escuro"] .cabecalho-acoes .botao-tema .icone { background: #263d33; color: #f6d477; }
 }
 @media (max-width: 380px) {
   .cabecalho-acoes { grid-template-columns: 1fr 1fr; gap: 7px; }
