@@ -1509,6 +1509,9 @@
       total,
       status,
       observacao: texto(corpo.observacao, 180),
+      tipoEntrega: corpo.tipoEntrega === 'entrega' ? 'entrega' : 'retirada',
+      localizacaoEntrega: texto(corpo.localizacaoEntrega, 500),
+      entregaStatus: 'pendente',
       criadoEm: agora(),
       criadoPor: usuarioId,
     };
@@ -1529,6 +1532,21 @@
     if (!pedido) throw new ErroValidacao('Pedido não encontrado.');
 
     pedido.status = status;
+    pedido.atualizadoEm = agora();
+    pedido.atualizadoPor = usuarioId;
+    await api.salvar('pedidos', pedido, usuarioId);
+    return { ok: true, pedido };
+  }
+
+  async function atualizarStatusEntrega(api, usuarioId, corpo) {
+    const id = textoObrigatorio(corpo && corpo.id, 'o pedido', 2, 80);
+    const entregaStatus = String(corpo.entregaStatus || '').trim().toLowerCase();
+    if (!['pendente', 'entregue'].includes(entregaStatus)) throw new ErroValidacao('Situação de entrega inválida.');
+    const pedidos = await api.listar('pedidos', usuarioId);
+    const pedido = pedidos.find((registro) => String(registro.id) === id);
+    if (!pedido) throw new ErroValidacao('Pedido não encontrado.');
+    if (pedido.tipoEntrega !== 'entrega') throw new ErroValidacao('Este pedido não está marcado para entrega.');
+    pedido.entregaStatus = entregaStatus;
     pedido.atualizadoEm = agora();
     pedido.atualizadoPor = usuarioId;
     await api.salvar('pedidos', pedido, usuarioId);
@@ -1576,6 +1594,8 @@
       total,
       status,
       observacao: texto(corpo.observacao, 180),
+      tipoEntrega: corpo.tipoEntrega === 'entrega' ? 'entrega' : 'retirada',
+      localizacaoEntrega: texto(corpo.localizacaoEntrega, 500),
       atualizadoEm: agora(),
       atualizadoPor: usuarioId,
     });
@@ -1775,6 +1795,9 @@
 
       case 'POST /pedidos/atualizar':
         return await atualizarPedido(banco, usuarioId, corpo);
+
+      case 'POST /entregas/status':
+        return await atualizarStatusEntrega(banco, usuarioId, corpo);
 
       case 'POST /pedidos/excluir':
         return await excluirPedido(banco, usuarioId, corpo);
