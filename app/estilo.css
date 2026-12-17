@@ -3069,7 +3069,39 @@ code {
 
 /* Entregas */
 .lista-entregas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 14px; }
-.cartao-entrega { border: 1px solid var(--borda, #e5e7eb); border-radius: 14px; padding: 16px; background: var(--superficie, #fff); min-width: 0; }
+.cartao-entrega {
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  padding: 16px;
+  background: var(--branco);
+  color: var(--tinta);
+  min-width: 0;
+  box-shadow: var(--sombra);
+}
+.cartao-entrega .dados-entrega,
+.cartao-entrega .dados-entrega p,
+.cartao-entrega .topo-entrega,
+.cartao-entrega .topo-entrega strong { color: var(--tinta); }
+.cartao-entrega .dados-entregador {
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+}
+.cartao-entrega .dados-entregador input,
+.cartao-entrega .dados-entregador select {
+  background: var(--branco);
+  color: var(--tinta);
+  border-color: var(--linha);
+}
+.cartao-entrega .dados-entregador input::placeholder { color: var(--tinta-suave); opacity: 1; }
+:root[data-tema="escuro"] .cartao-entrega {
+  background: #16231f;
+  color: #e8f3ee;
+  border-color: #294038;
+}
+:root[data-tema="escuro"] .cartao-entrega .dados-entrega,
+:root[data-tema="escuro"] .cartao-entrega .dados-entrega p,
+:root[data-tema="escuro"] .cartao-entrega .topo-entrega,
+:root[data-tema="escuro"] .cartao-entrega .topo-entrega strong { color: #e8f3ee; }
 .topo-entrega { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
 .topo-entrega > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .topo-entrega > strong { font-size: 14px; }
