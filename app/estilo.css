@@ -2808,3 +2808,102 @@ code {
   #tabelaContasReceber .celula-principal span { overflow-wrap: anywhere; white-space: normal; }
   .grade-dashboard .tabela-rolagem { overflow-x: visible; }
 }
+
+/* Correção definitiva do Dashboard em celulares: nenhuma tabela força largura fixa */
+@media (max-width: 640px) {
+  .visao[data-visao="dashboard"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .visao[data-visao="dashboard"] > *,
+  .visao[data-visao="dashboard"] .grade-dashboard,
+  .visao[data-visao="dashboard"] .cartao {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .visao[data-visao="dashboard"] .grade-dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 14px;
+  }
+  .visao[data-visao="dashboard"] .cartao-topo {
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 9px;
+  }
+  .visao[data-visao="dashboard"] .cartao-topo > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .visao[data-visao="dashboard"] .cartao-topo h2,
+  .visao[data-visao="dashboard"] .cartao-topo .texto-suave {
+    overflow-wrap: anywhere;
+  }
+  .visao[data-visao="dashboard"] .grafico {
+    width: 100%;
+    min-width: 0;
+    gap: 4px;
+  }
+  .visao[data-visao="dashboard"] .dia-valor {
+    font-size: 9px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .visao[data-visao="dashboard"] .tabela-rolagem {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .visao[data-visao="dashboard"] .tabela {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .visao[data-visao="dashboard"] .tabela th,
+  .visao[data-visao="dashboard"] .tabela td {
+    padding: 9px 6px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .visao[data-visao="dashboard"] #tabelaContasReceber {
+    display: table-row-group;
+  }
+  .visao[data-visao="dashboard"] #tabelaContasReceber tr {
+    display: table-row;
+    padding: 0;
+    border: 0;
+  }
+  .visao[data-visao="dashboard"] #tabelaContasReceber td {
+    display: table-cell;
+    padding: 9px 5px;
+  }
+  .visao[data-visao="dashboard"] #tabelaContasReceber td::before {
+    content: none;
+  }
+  .visao[data-visao="dashboard"] #tabelaEventos td,
+  .visao[data-visao="dashboard"] #tabelaUltimasVendas td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .visao[data-visao="dashboard"] .lista-formas,
+  .visao[data-visao="dashboard"] .lista-ranking {
+    width: 100%;
+    min-width: 0;
+  }
+  .visao[data-visao="dashboard"] .forma-pagamento,
+  .visao[data-visao="dashboard"] .ranking-item {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .visao[data-visao="dashboard"] .barra-forma,
+  .visao[data-visao="dashboard"] .barra-progresso {
+    max-width: 100%;
+  }
+}
