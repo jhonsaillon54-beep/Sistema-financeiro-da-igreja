@@ -2719,3 +2719,92 @@ code {
   .cartao { padding: 14px 11px; }
   .cabecalho-acoes .botao { flex: 1 1 auto; }
 }
+
+/* Tela de carregamento exibida enquanto a sessão é restaurada */
+.tela-carregando {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: var(--fundo, #101b16);
+  color: var(--tinta, #f2f7f4);
+  text-align: center;
+}
+.tela-carregando[hidden] { display: none !important; }
+.carregando-marca {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: var(--verde, #20b887);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+}
+.carregando-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(128,160,145,.28);
+  border-top-color: var(--verde, #20b887);
+  border-radius: 50%;
+  animation: girar-carregamento .8s linear infinite;
+}
+.tela-carregando strong { font-size: 17px; }
+.tela-carregando small { max-width: 290px; color: var(--tinta-suave, #9aaca3); line-height: 1.5; }
+@keyframes girar-carregamento { to { transform: rotate(360deg); } }
+
+/* Dashboard: tabelas viram cartões legíveis em telas pequenas */
+@media (max-width: 640px) {
+  .grade-dashboard { grid-template-columns: minmax(0, 1fr) !important; }
+  .grade-dashboard > .cartao,
+  .grade-dashboard .cartao { min-width: 0; width: 100%; }
+  .grade-dashboard .cartao-topo { min-width: 0; width: 100%; }
+  .grade-dashboard .cartao-topo > div { min-width: 0; width: 100%; }
+  #resumoReceber { overflow-wrap: anywhere; line-height: 1.45; }
+  #tabelaContasReceber { display: block; width: 100%; }
+  #tabelaContasReceber tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--linha);
+  }
+  #tabelaContasReceber td {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 3px 0;
+    border: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  #tabelaContasReceber td:nth-child(1) { grid-column: 1 / -1; }
+  #tabelaContasReceber td:nth-child(2) { grid-column: 1; }
+  #tabelaContasReceber td:nth-child(3) { grid-column: 2; align-items: flex-end; text-align: right; }
+  #tabelaContasReceber td:nth-child(4) { grid-column: 1; }
+  #tabelaContasReceber td:nth-child(5) { grid-column: 2; align-items: flex-end; }
+  #tabelaContasReceber td:nth-child(1)::before { content: "CLIENTE"; }
+  #tabelaContasReceber td:nth-child(2)::before { content: "VENCIMENTO"; }
+  #tabelaContasReceber td:nth-child(3)::before { content: "VALOR"; }
+  #tabelaContasReceber td:nth-child(4)::before { content: "SITUAÇÃO"; }
+  #tabelaContasReceber td:nth-child(5)::before { content: "AÇÃO"; }
+  #tabelaContasReceber td::before {
+    margin-bottom: 5px;
+    color: var(--tinta-suave);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+  }
+  #tabelaContasReceber .celula-principal { min-width: 0; max-width: 100%; }
+  #tabelaContasReceber .celula-principal strong,
+  #tabelaContasReceber .celula-principal span { overflow-wrap: anywhere; white-space: normal; }
+  .grade-dashboard .tabela-rolagem { overflow-x: visible; }
+}
