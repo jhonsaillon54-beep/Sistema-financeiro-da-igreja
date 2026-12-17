@@ -1783,6 +1783,9 @@ function cancelarEdicaoVenda() {
   estado.vendaEditandoId = '';
   estado.itensVenda = [];
   $('#formVenda').reset();
+  if ($('#campoLocalizacaoVenda')) $('#campoLocalizacaoVenda').hidden = true;
+  if ($('#vendaTipoEntrega')) $('#vendaTipoEntrega').value = 'retirada';
+  if ($('#vendaLocalizacao')) $('#vendaLocalizacao').value = '';
   $('#vendaData').value = hojeIso();
   $('#vendaStatus').value = 'pendente';
   $('#vendaDias').value = '10';
