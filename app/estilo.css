@@ -3130,3 +3130,61 @@ code {
 #tabelaPedidos .linha-pedido-item td { border-bottom:1px solid var(--linha); }
 :root[data-tema="escuro"] #tabelaPedidos .linha-grupo-pedidos td { background:#101b17; }
 :root[data-tema="escuro"] #tabelaPedidos .titulo-grupo-pedidos { background:#1a2b24; color:#e8f3ee; border-left-color:#34d399; }
+
+
+/* Aba Usuários: campos alinhados e legíveis nos dois temas */
+[data-visao="usuarios"] .cartao { min-width: 0; }
+[data-visao="usuarios"] .cartao-topo { align-items: center; flex-wrap: wrap; }
+[data-visao="usuarios"] .cartao-topo > div { min-width: 0; flex: 1 1 280px; }
+[data-visao="usuarios"] .tabela-rolagem { width: 100%; margin-top: 8px; }
+[data-visao="usuarios"] .tabela { min-width: 720px; table-layout: fixed; }
+[data-visao="usuarios"] .tabela th:nth-child(1) { width: 18%; }
+[data-visao="usuarios"] .tabela th:nth-child(2) { width: 27%; }
+[data-visao="usuarios"] .tabela th:nth-child(3) { width: 21%; }
+[data-visao="usuarios"] .tabela th:nth-child(4) { width: 17%; }
+[data-visao="usuarios"] .tabela th:nth-child(5) { width: 17%; }
+[data-visao="usuarios"] .tabela td { overflow-wrap: anywhere; }
+[data-visao="usuarios"] #tabelaUsuarios select {
+  display: block;
+  width: 100%;
+  min-width: 145px;
+  min-height: 40px;
+  padding: 8px 30px 8px 10px;
+  border: 1px solid var(--linha);
+  border-radius: 9px;
+  background-color: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  line-height: 1.35;
+}
+[data-visao="usuarios"] #tabelaUsuarios select:disabled { opacity: .8; cursor: not-allowed; }
+[data-visao="usuarios"] #tabelaUsuarios .linha-acoes { align-items: center; gap: 7px; }
+[data-visao="usuarios"] #tabelaUsuarios .acao { white-space: nowrap; }
+:root[data-tema="escuro"] [data-visao="usuarios"] #tabelaUsuarios select {
+  background-color: #172823;
+  color: #f0f7f3;
+  border-color: #456257;
+  color-scheme: dark;
+}
+:root[data-tema="escuro"] [data-visao="usuarios"] #tabelaUsuarios select option {
+  background: #172823;
+  color: #f0f7f3;
+}
+:root[data-tema="escuro"] [data-visao="usuarios"] .tabela td {
+  color: #e8f3ee;
+  border-bottom-color: #294038;
+}
+:root[data-tema="escuro"] [data-visao="usuarios"] .tabela tbody tr:hover td {
+  background: #1a2b24;
+}
+:root[data-tema="escuro"] [data-visao="usuarios"] .nota,
+:root[data-tema="escuro"] [data-visao="usuarios"] .texto-suave {
+  color: #b7c9c0;
+}
+@media (max-width: 640px) {
+  [data-visao="usuarios"] .cartao { padding: 14px 12px; }
+  [data-visao="usuarios"] .cartao-topo { align-items: stretch; }
+  [data-visao="usuarios"] .cartao-topo .botao { width: 100%; justify-content: center; }
+  [data-visao="usuarios"] .tabela-rolagem { margin-left: 0; margin-right: 0; padding: 0 0 6px; }
+  [data-visao="usuarios"] .tabela { min-width: 720px; }
+}
