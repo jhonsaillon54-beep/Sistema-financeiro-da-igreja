@@ -1772,7 +1772,7 @@ function cancelarEdicaoVenda() {
   const s3 = $('#vendaSaborRefrigerante'); if (s3) s3.value = '';
   const cs = $('#vendaComSuco'); if (cs) cs.value = 'nao';
   atualizarOpcoesProdutoVenda();
-  $('#botaoRegistrarVenda').textContent = 'Registrar venda';
+  $('#botaoRegistrarVenda').textContent = 'Salvar venda';
   $('#botaoCancelarVenda').hidden = true;
   renderizarItensVenda();
   sincronizarStatusComPagamento();
