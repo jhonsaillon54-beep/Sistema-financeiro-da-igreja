@@ -84,6 +84,7 @@ async function api(caminho, opcoes = {}) {
   try {
     resposta = await fetch('/api' + caminho, {
       ...opcoes,
+      cache: 'no-store',
       headers: { ...cabecalhos, ...(opcoes.headers || {}) },
       signal: controlador.signal,
     });
@@ -378,24 +379,21 @@ async function entrarNoSistema(dados) {
 /* ------------------------------------------------------------ carregamento -- */
 
 async function carregarDados() {
-  const [produtos, clientes, vendas, painel, pedidos] = await Promise.all([
+  // Busca todas as coleções ao mesmo tempo para reduzir a espera, especialmente no celular.
+  const [produtos, clientes, vendas, painel, pedidos, eventos] = await Promise.all([
     api('/produtos'),
     api('/clientes'),
     api('/vendas'),
     api('/dashboard'),
     api('/pedidos'),
+    api('/eventos').catch(() => ({ itens: lerFinalidadesLocais() })),
   ]);
   estado.produtos = produtos.itens || [];
   estado.clientes = clientes.itens || [];
   estado.vendas = vendas.itens || [];
   estado.painel = painel.dashboard;
   estado.pedidos = pedidos.itens || [];
-  try {
-    const eventos = await api('/eventos');
-    estado.eventosInfo = eventos.itens || [];
-  } catch (_) {
-    estado.eventosInfo = lerFinalidadesLocais();
-  }
+  estado.eventosInfo = eventos.itens || [];
   atualizarSeletores();
   atualizarEventos();
   renderizarTudo();
@@ -2612,6 +2610,7 @@ function ligarEventos() {
   $('#botaoSairAguardando')?.addEventListener('click', async () => {
     try { await api('/logout', { method: 'POST' }); } catch (_) {}
     encerrarSessaoLocal();
+    alternarFormulario('login');
   });
 
   $$('.filtro[data-filtro]').forEach((botao) => {
