@@ -434,6 +434,7 @@ const titulos = {
   vendas: ['Vendas', 'Cada venda vinculada ao evento da igreja.'],
   clientes: ['Clientes', 'Contatos e localizações para atendimento.'],
   pedidos: ['Pedidos', 'Acompanhe o status dos pedidos de preparo.'],
+  entregas: ['Entregas', 'Pedidos que precisam chegar até os clientes.'],
   fechamento: ['Fechamento de eventos', 'Faturamento por evento, mês, dia e semana, quem vendeu e quem ainda deve.'],
   planilha: ['Planilha', 'Excel automático, backups e verificação de integridade.'],
   usuarios: ['Usuários', 'Gerencie as contas e as permissões de acesso à IB Shalom.'],
@@ -481,7 +482,8 @@ function irPara(visao) {
     carregarInfoPlanilha();
     verificarIntegridade();
   }
-  if (visao === 'vendas') atualizarSeletores();
+  if (visao === 'vendas' || visao === 'pedidos') atualizarSeletores();
+  if (visao === 'entregas') renderizarEntregas();
   if (visao === 'usuarios') carregarUsuarios();
 }
 
@@ -498,6 +500,7 @@ function renderizarTudo() {
   renderizarUltimasVendas();
   renderizarFechamento();
   renderizarPedidos();
+  renderizarEntregas();
   renderizarProdutos();
   renderizarEstoque();
   renderizarVendas();
@@ -2157,7 +2160,60 @@ function renderizarPedidos() {
   }
 }
 
-async function atualizarStatusPedido(pedidoId) {
+async function renderizarEntregas() {
+  const area = $('#listaEntregas');
+  if (!area) return;
+  area.textContent = '';
+  const pedidos = (estado.pedidos || []).filter((p) => p.tipoEntrega === 'entrega');
+  if (!pedidos.length) {
+    area.append(criar('p', { classe: 'vazio-entregas', texto: 'Nenhum pedido marcado para entrega. Edite um pedido e selecione “Entrega ao cliente”.' }));
+    return;
+  }
+  for (const pedido of pedidos) {
+    const cliente = estado.clientes.find((c) => String(c.id) === String(pedido.clienteId)) || {};
+    const nome = pedido.clienteNome || cliente.nome || 'Cliente';
+    const telefone = pedido.telefoneEntrega || cliente.telefone || '';
+    const endereco = pedido.enderecoEntrega || [cliente.endereco, cliente.numero, cliente.complemento, cliente.cidade].filter(Boolean).join(', ');
+    const mapa = pedido.localizacaoEntrega || cliente.localizacao || cliente.maps || '';
+    const itens = (pedido.itens || []).map((i) => `${i.quantidade || 1}x ${i.produtoNome || 'Produto'}`).join(', ') || `${pedido.quantidade || 1}x ${pedido.produtoNome || 'Pedido'}`;
+    const entregue = pedido.entregaStatus === 'entregue';
+    const card = criar('article', { classe: 'cartao-entrega' });
+    const topo = criar('div', { classe: 'topo-entrega' },
+      criar('div', {}, criar('strong', { texto: nome }), criar('span', { classe: 'selo-situacao ' + (entregue ? 'recebido' : 'pendente'), texto: entregue ? 'Entregue' : 'Aguardando entrega' })),
+      criar('strong', { texto: itens })
+    );
+    const contato = criar('div', { classe: 'dados-entrega' },
+      criar('p', {}, criar('strong', { texto: 'WhatsApp: ' }), telefone ? formatarTelefone(telefone) : 'Não informado'),
+      criar('p', {}, criar('strong', { texto: 'Endereço: ' }), endereco || 'Endereço não cadastrado'),
+      criar('p', {}, criar('strong', { texto: 'Observação: ' }), pedido.observacao || '—')
+    );
+    const acoes = criar('div', { classe: 'acoes-entrega' });
+    if (telefone) acoes.append(criar('a', { classe: 'botao botao-secundario', href: 'https://wa.me/55' + String(telefone).replace(/\\D/g, ''), target: '_blank', rel: 'noopener noreferrer' }, 'WhatsApp'));
+    if (mapa) acoes.append(criar('a', { classe: 'botao botao-secundario', href: mapa, target: '_blank', rel: 'noopener noreferrer' }, 'Abrir localização'));
+    else if (endereco) acoes.append(criar('a', { classe: 'botao botao-secundario', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(endereco), target: '_blank', rel: 'noopener noreferrer' }, 'Buscar endereço no Maps'));
+    acoes.append(criar('button', { classe: 'botao botao-secundario', type: 'button', onclick: () => editarPedido(pedido.id) }, 'Editar dados'));
+    if (!entregue) acoes.append(criar('button', { classe: 'botao botao-principal', type: 'button', onclick: () => marcarEntregaConcluida(pedido.id) }, 'Marcar como entregue'));
+    else acoes.append(criar('button', { classe: 'botao botao-secundario', type: 'button', onclick: () => atualizarStatusEntrega(pedido.id, 'pendente') }, 'Reabrir entrega'));
+    card.append(topo, contato, acoes);
+    area.append(card);
+  }
+}
+
+async function atualizarStatusEntrega(id, entregaStatus) {
+  try {
+    await api('/entregas/status', { method: 'POST', body: JSON.stringify({ id, entregaStatus }) });
+    const pedido = estado.pedidos.find((p) => String(p.id) === String(id));
+    if (pedido) pedido.entregaStatus = entregaStatus;
+    renderizarEntregas();
+    toast(entregaStatus === 'entregue' ? 'Entrega concluída.' : 'Entrega reaberta.');
+  } catch (erro) { toast(erro.message, 'erro'); }
+}
+
+function marcarEntregaConcluida(id) {
+  atualizarStatusEntrega(id, 'entregue');
+}
+
+function atualizarStatusPedido(pedidoId) {
   const novosStatus = ['pendente', 'em_preparo', 'pronto'];
   const pedido = estado.pedidos.find((p) => p.id === pedidoId);
   if (!pedido) return toast('Pedido nao encontrado.', 'erro');
@@ -2196,6 +2252,8 @@ function editarPedido(id) {
   const qtd = $('#pedidoQuantidade'); if (qtd) qtd.value = pedido.quantidade || 1;
   const st = $('#pedidoStatus'); if (st) st.value = pedido.status || 'pendente';
   const obs = $('#pedidoObservacao'); if (obs) obs.value = pedido.observacao || '';
+  const tipo = $('#pedidoTipoEntrega'); if (tipo) tipo.value = pedido.tipoEntrega || 'retirada';
+  const localizacao = $('#pedidoLocalizacao'); if (localizacao) localizacao.value = pedido.localizacaoEntrega || '';
   const err = $('#erroPedido'); if (err) err.hidden = true;
   if (cartao) cartao.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -3019,6 +3077,8 @@ function ligarEventos() {
       const quantidade = Number($('#pedidoQuantidade').value || 1);
       const status = $('#pedidoStatus').value || 'pendente';
       const observacao = ($('#pedidoObservacao').value || '').trim();
+      const tipoEntrega = $('#pedidoTipoEntrega')?.value || 'retirada';
+      const localizacaoEntrega = ($('#pedidoLocalizacao')?.value || '').trim();
 
       if (!clienteId) return mostrarErro('#erroPedido', 'Selecione o cliente.');
       if (!produtoId) return mostrarErro('#erroPedido', 'Selecione o produto.');
@@ -3030,7 +3090,7 @@ function ligarEventos() {
       try {
         const editando = !!estado.pedidoEditandoId;
         const url = editando ? '/pedidos/salvar' : '/pedidos';
-        const payload = { clienteId, produtoId, quantidade, status, observacao };
+        const payload = { clienteId, produtoId, quantidade, status, observacao, tipoEntrega, localizacaoEntrega };
         if (editando) payload.id = estado.pedidoEditandoId;
         await api(url, { method: 'POST', body: JSON.stringify(payload) });
         formPedido.reset();
