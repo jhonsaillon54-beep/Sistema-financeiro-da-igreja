@@ -2128,42 +2128,48 @@ function renderizarPedidos() {
   const tbody = $('#tabelaPedidos');
   if (!tbody) return;
   tbody.textContent = '';
-
   const pedidos = estado.pedidos || [];
   if (!pedidos.length) {
     tbody.append(criar('tr', {}, criar('td', { classe: 'vazio', colspan: 6 }, 'Nenhum pedido registrado. Use o formulário acima para começar.')));
     return;
   }
-
+  const grupos = new Map();
   for (const pedido of pedidos) {
-    const cliente = estado.clientes.find((c) => c.id === pedido.clienteId) || { nome: pedido.clienteNome || '—' };
-    const situacao = situacaoDoPedido(pedido.status);
-    const totalItens = Number(pedido.quantidade || 0) || (pedido.itens || []).reduce((s, i) => s + Number(i.quantidade || 0), 0);
-    const total = Number(pedido.total || 0) || (pedido.itens || []).reduce((s, i) => s + Number(i.valorUnitario || 0) * Number(i.quantidade || 0), 0);
-    const nomeProduto = pedido.produtoNome || (pedido.itens && pedido.itens[0] && pedido.itens[0].produtoNome) || '—';
-
-    tbody.append(
-      criar('tr', {},
+    const evento = String(pedido.evento || '').trim() || 'Pedidos sem evento';
+    if (!grupos.has(evento)) grupos.set(evento, []);
+    grupos.get(evento).push(pedido);
+  }
+  for (const [evento, itensDoEvento] of grupos) {
+    tbody.append(criar('tr', { classe: 'linha-grupo-pedidos' },
+      criar('td', { colspan: 6 },
+        criar('div', { classe: 'titulo-grupo-pedidos' },
+          criar('strong', { texto: evento }),
+          criar('span', { texto: itensDoEvento.length + (itensDoEvento.length === 1 ? ' pedido' : ' pedidos') })
+        )
+      )
+    ));
+    for (const pedido of itensDoEvento) {
+      const cliente = estado.clientes.find((c) => c.id === pedido.clienteId) || { nome: pedido.clienteNome || '—' };
+      const situacao = situacaoDoPedido(pedido.status);
+      const totalItens = Number(pedido.quantidade || 0) || (pedido.itens || []).reduce((s, i) => s + Number(i.quantidade || 0), 0);
+      const total = Number(pedido.total || 0) || (pedido.itens || []).reduce((s, i) => s + Number(i.valorUnitario || 0) * Number(i.quantidade || 0), 0);
+      const nomeProduto = pedido.produtoNome || (pedido.itens && pedido.itens[0] && pedido.itens[0].produtoNome) || '—';
+      tbody.append(criar('tr', { classe: 'linha-pedido-item' },
         criar('td', {}, criar('strong', { texto: cliente.nome || '—' })),
-        criar('td', {}, 
-          criar('div', { classe: 'celula-principal' },
-            criar('strong', { texto: nomeProduto }),
-            pedido.observacao ? criar('span', { texto: 'Obs.: ' + pedido.observacao }) : null,
-            pedido.evento ? criar('span', { texto: 'Evento: ' + pedido.evento }) : null
-          )
-        ),
+        criar('td', {}, criar('div', { classe: 'celula-principal' },
+          criar('strong', { texto: nomeProduto }),
+          pedido.observacao ? criar('span', { texto: 'Obs.: ' + pedido.observacao }) : null
+        )),
         criar('td', { classe: 'alinhar-direita', texto: numero.format(totalItens) }),
         criar('td', { classe: 'alinhar-direita', texto: moeda.format(total) }),
         criar('td', {}, criar('span', { classe: 'selo-situacao ' + situacao.classe, texto: situacao.texto })),
-        criar('td', { classe: 'acoes-tabela' },
-          criar('div', { classe: 'linha-acoes' },
-            criar('button', { classe: 'acao', type: 'button', 'data-pedido-id': pedido.id, onclick: () => atualizarStatusPedido(pedido.id) }, 'Status'),
-            criar('button', { classe: 'acao', type: 'button', onclick: () => editarPedido(pedido.id) }, 'Editar'),
-            criar('button', { classe: 'acao acao-perigo', type: 'button', onclick: () => excluirPedido(pedido.id) }, 'Excluir')
-          )
-        )
-      )
-    );
+        criar('td', { classe: 'acoes-tabela' }, criar('div', { classe: 'linha-acoes' },
+          criar('button', { classe: 'acao', type: 'button', 'data-pedido-id': pedido.id, onclick: () => atualizarStatusPedido(pedido.id) }, 'Status'),
+          criar('button', { classe: 'acao', type: 'button', onclick: () => editarPedido(pedido.id) }, 'Editar'),
+          criar('button', { classe: 'acao acao-perigo', type: 'button', onclick: () => excluirPedido(pedido.id) }, 'Excluir')
+        ))
+      ));
+    }
   }
 }
 
