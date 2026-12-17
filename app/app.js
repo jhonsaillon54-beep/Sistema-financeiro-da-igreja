@@ -354,15 +354,17 @@ async function entrarNoSistema(dados) {
   estado.token = dados.token;
   estado.usuario = dados.usuario;
   localStorage.setItem(CHAVE_TOKEN, dados.token);
-  if (dados.usuario?.status !== 'aprovado') {
-    $('#telaAutenticacao').hidden = true;
+  const statusAcesso = String(dados.usuario?.status || 'pendente').trim().toLowerCase();
+  if (statusAcesso !== 'aprovado') {
+    // Nunca exibe o painel nem carrega dados enquanto a conta não estiver aprovada.
     $('#telaSistema').hidden = true;
+    $('#telaAutenticacao').hidden = true;
     $('#telaAguardando').hidden = false;
-    const bloqueado = dados.usuario?.status === 'bloqueado';
-    $('#tituloAguardando').textContent = bloqueado ? 'Acesso bloqueado' : 'Acesso aguardando aprovação';
+    const bloqueado = statusAcesso === 'bloqueado';
+    $('#tituloAguardando').textContent = bloqueado ? 'Acesso bloqueado' : 'Aguarde a confirmação do administrador';
     $('#textoAguardando').textContent = bloqueado
       ? 'Seu acesso ao sistema foi bloqueado. Procure um administrador da IB Shalom.'
-      : 'Sua conta foi criada. Um administrador da IB Shalom precisa liberar seu acesso.';
+      : 'Sua conta foi criada e seu login foi realizado. O acesso ao sistema será liberado assim que um administrador da IB Shalom aprovar seu cadastro. Enquanto isso, você não poderá visualizar o dashboard nem consultar ou alterar os dados.';
     return;
   }
   mostrarSistema();
@@ -2665,7 +2667,7 @@ function ligarEventos() {
       const dados = await api('/login', { method: 'POST', body: JSON.stringify({ email, senha }) });
       await entrarNoSistema(dados);
       $('#formLogin').reset();
-      toast('Bem-vindo de volta!');
+      if (String(dados.usuario?.status || '').trim().toLowerCase() === 'aprovado') toast('Bem-vindo de volta!');
     } catch (erro) {
       mostrarErro('#erroLogin', erro.message);
     } finally {
@@ -2693,7 +2695,7 @@ function ligarEventos() {
       const dados = await api('/cadastro', { method: 'POST', body: JSON.stringify({ nome, email, senha }) });
       await entrarNoSistema(dados);
       $('#formCadastro').reset();
-      toast('Conta criada com sucesso!');
+      if (String(dados.usuario?.status || '').trim().toLowerCase() === 'aprovado') toast('Conta criada com sucesso!');
     } catch (erro) {
       const mensagem = String(erro.message || '');
       const contaCriada = /conta criada|confirme o e-mail/i.test(mensagem);
