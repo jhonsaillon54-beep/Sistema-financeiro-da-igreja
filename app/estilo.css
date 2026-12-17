@@ -3065,3 +3065,18 @@ code {
   [data-visao="vendas"] .tabela-rolagem { max-width: 100%; overflow-x: auto; }
   [data-visao="vendas"] .tabela { min-width: 760px; }
 }
+
+
+/* Entregas */
+.lista-entregas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 14px; }
+.cartao-entrega { border: 1px solid var(--borda, #e5e7eb); border-radius: 14px; padding: 16px; background: var(--superficie, #fff); min-width: 0; }
+.topo-entrega { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+.topo-entrega > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.topo-entrega > strong { font-size: 14px; }
+.dados-entrega p { margin: 8px 0; overflow-wrap: anywhere; }
+.acoes-entrega { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.vazio-entregas { padding: 20px; text-align: center; color: var(--texto-suave, #6b7280); }
+@media (max-width: 640px) {
+  .cartao-entrega { padding: 13px; }
+  .acoes-entrega .botao { flex: 1 1 130px; justify-content: center; }
+}
