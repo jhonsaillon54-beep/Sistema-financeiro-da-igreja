@@ -714,7 +714,7 @@
 
         for (const item of venda.itens || []) {
           const produtoId = String(item.produtoId || '');
-          if (!agregados.has(produtoId)) agregados.set(produtoId, { nome: String(item.produtoNome || ''), quantidade: 0, total: 0 });
+          if (!agregados.has(produtoId)) agregados.set(produtoId, { id: produtoId, nome: String(item.produtoNome || ''), quantidade: 0, total: 0 });
           const registro = agregados.get(produtoId);
           registro.quantidade += Number(item.quantidade) || 0;
           registro.total += Number(item.subtotal) || 0;
@@ -790,7 +790,7 @@
     const topProdutos = Array.from(agregados.values())
       .sort((a, b) => b.total - a.total)
       .slice(0, 5)
-      .map((item) => ({ nome: item.nome, quantidade: item.quantidade, total: arredondar(item.total) }));
+      .map((item) => ({ id: item.id, nome: item.nome, quantidade: item.quantidade, total: arredondar(item.total) }));
 
     const porEvento = Array.from(eventos.values())
       .sort((a, b) => b.total - a.total)
