@@ -1157,11 +1157,15 @@ function renderizarUltimasVendas() {
 /* ---------------------------------------------------------------- produtos -- */
 
 function miniaturaProduto(produto) {
+  const inicial = (produto.nome || 'P').slice(0, 1).toUpperCase();
   if (produto.foto) {
-    const img = criar('img', { classe: 'foto-produto', src: produto.foto, alt: produto.nome || 'Produto' });
+    const img = criar('img', { classe: 'foto-produto', src: produto.foto, alt: produto.nome || 'Produto', loading: 'lazy' });
+    img.addEventListener('error', () => {
+      img.replaceWith(criar('span', { classe: 'foto-produto foto-vazia', texto: inicial }));
+    }, { once: true });
     return img;
   }
-  return criar('span', { classe: 'foto-produto foto-vazia', texto: (produto.nome || 'P').slice(0, 1).toUpperCase() });
+  return criar('span', { classe: 'foto-produto foto-vazia', texto: inicial });
 }
 
 function quantidadeVendidaPorProduto(produtoId) {
@@ -1553,7 +1557,8 @@ function definirFotoProduto(src) {
 
 async function lerFotoProduto(arquivo) {
   if (!arquivo) return '';
-  if (!arquivo.type.startsWith('image/')) throw new Error('Escolha um arquivo de imagem.');
+  if (!arquivo.type.startsWith('image/')) throw new Error('Escolha uma foto ou imagem de cartaz.');
+  if (arquivo.size > 8 * 1024 * 1024) throw new Error('A imagem deve ter no máximo 8 MB.');
   const dataUrl = await new Promise((resolve, reject) => {
     const leitor = new FileReader();
     leitor.onerror = () => reject(new Error('Não foi possível ler a imagem.'));
@@ -1562,16 +1567,16 @@ async function lerFotoProduto(arquivo) {
   });
   const img = await new Promise((resolve, reject) => {
     const imagem = new Image();
-    imagem.onerror = () => reject(new Error('Imagem inválida.'));
+    imagem.onerror = () => reject(new Error('Imagem inválida ou formato não suportado.'));
     imagem.onload = () => resolve(imagem);
     imagem.src = dataUrl;
   });
-  const limite = 320;
+  const limite = 640;
   let { width, height } = img;
   if (width > limite || height > limite) {
     const escala = Math.min(limite / width, limite / height);
-    width = Math.round(width * escala);
-    height = Math.round(height * escala);
+    width = Math.max(1, Math.round(width * escala));
+    height = Math.max(1, Math.round(height * escala));
   }
   const canvas = document.createElement('canvas');
   canvas.width = width;
@@ -1580,7 +1585,7 @@ async function lerFotoProduto(arquivo) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, width, height);
   ctx.drawImage(img, 0, 0, width, height);
-  return canvas.toDataURL('image/jpeg', 0.82);
+  return canvas.toDataURL('image/jpeg', 0.76);
 }
 
 function obterSaboresProdutoForm() {
@@ -2377,6 +2382,7 @@ function renderizarItensVenda() {
       const subtotal = item.valorUnitario * item.quantidade;
       area.append(
         criar('div', { classe: 'item-venda' },
+          miniaturaProduto(estado.produtos.find((produto) => String(produto.id) === String(item.produtoId)) || { nome: item.nome }),
           criar('div', { classe: 'item-venda-dados' },
             criar('strong', { texto: item.nome }),
             criar('span', { texto: `${item.quantidade} x ${moeda.format(item.valorUnitario)}` })
@@ -2748,6 +2754,7 @@ function ligarEventos() {
     try {
       const foto = await lerFotoProduto(arquivo);
       definirFotoProduto(foto);
+      toast('Imagem carregada. Salve o produto para guardar a foto.');
     } catch (erro) {
       toast(erro.message, 'erro');
       $('#produtoFoto').value = '';
