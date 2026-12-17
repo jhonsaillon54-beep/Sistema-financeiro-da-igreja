@@ -272,10 +272,40 @@ function mostrarAutenticacao() {
   });
 }
 
+function aplicarPermissoesInterface() {
+  const somenteConsulta = estado.usuario?.papel === 'consulta';
+  const tela = $('#telaSistema');
+  if (!tela) return;
+  tela.classList.toggle('somente-consulta', somenteConsulta);
+  let estilo = $('#estiloSomenteConsulta');
+  if (!estilo) {
+    estilo = document.createElement('style');
+    estilo.id = 'estiloSomenteConsulta';
+    estilo.textContent = `
+      #telaSistema.somente-consulta .acao,
+      #telaSistema.somente-consulta form button[type="submit"],
+      #telaSistema.somente-consulta [data-acao-escrita] { display:none !important; }
+      #telaSistema.somente-consulta .aviso-consulta { display:block; }
+    `;
+    document.head.appendChild(estilo);
+  }
+  if (!somenteConsulta) return;
+  tela.querySelectorAll('input, select, textarea').forEach((campo) => {
+    const filtro = campo.matches('#buscaVendas, #buscaProdutos, #buscaClientes, #filtroMesFechamento, [data-filtro-leitura]');
+    if (!filtro) campo.disabled = true;
+  });
+  tela.querySelectorAll('form button[type="submit"], .acao, [data-acao-escrita]').forEach((botao) => {
+    botao.disabled = true;
+    botao.hidden = true;
+  });
+}
+
 function mostrarSistema() {
   $('#telaAguardando').hidden = true;
   $('#telaAutenticacao').hidden = true;
   $('#navUsuarios').hidden = estado.usuario?.papel !== 'administrador';
+  $('#telaSistema').classList.toggle('somente-consulta', estado.usuario?.papel === 'consulta');
+  aplicarPermissoesInterface();
   $('#telaSistema').hidden = false;
   const nome = estado.usuario?.nome || 'Usuário';
   $('#usuarioNome').textContent = nome;
@@ -459,6 +489,7 @@ function renderizarTudo() {
   renderizarVendas();
   renderizarClientes();
   renderizarItensVenda();
+  aplicarPermissoesInterface();
 }
 
 function renderizarPeriodos() {
@@ -2659,7 +2690,11 @@ function ligarEventos() {
       $('#formCadastro').reset();
       toast('Conta criada com sucesso!');
     } catch (erro) {
-      mostrarErro('#erroCadastro', erro.message);
+      const mensagem = String(erro.message || '');
+      const contaCriada = /conta criada|confirme o e-mail/i.test(mensagem);
+      mostrarErro('#erroCadastro', contaCriada
+        ? 'Sua conta foi criada e está aguardando aprovação de um administrador. Se o Supabase solicitar, confirme primeiro o e-mail enviado e depois entre novamente para acompanhar a aprovação.'
+        : mensagem);
     } finally {
       liberar(botao);
     }
