@@ -509,9 +509,23 @@
               </div>
             </div>
 
+            <div class="grade-formulario">
+              <div class="campo">
+                <label for="vendaTipoEntrega">Como o cliente receberá?</label>
+                <select id="vendaTipoEntrega">
+                  <option value="retirada">Venda na porta / retirada na igreja</option>
+                  <option value="entrega">Entrega ao cliente</option>
+                </select>
+                <span class="dica-campo">Somente vendas marcadas como entrega aparecerão na aba Entregas.</span>
+              </div>
+              <div class="campo" id="campoLocalizacaoVenda" hidden>
+                <label for="vendaLocalizacao">Link da localização (Google Maps)</label>
+                <input id="vendaLocalizacao" type="url" maxlength="500" placeholder="Cole aqui o link enviado pelo cliente no WhatsApp">
+              </div>
+            </div>
             <div class="campo">
               <label for="vendaObservacao">Observação (opcional)</label>
-              <input id="vendaObservacao" type="text" maxlength="300" placeholder="Ex.: entrega agendada para sexta">
+              <input id="vendaObservacao" type="text" maxlength="300" placeholder="Ex.: entregar após as 18h">
             </div>
 
             <div class="acoes-formulario">
