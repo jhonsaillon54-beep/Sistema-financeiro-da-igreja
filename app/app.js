@@ -716,9 +716,15 @@ function renderizarTopProdutos() {
     return;
   }
   itens.forEach((item, indice) => {
+    const produto = estado.produtos.find((p) =>
+      String(p.nome || '').trim().toLocaleLowerCase('pt-BR') === String(item.nome || '').trim().toLocaleLowerCase('pt-BR')
+    );
+    const foto = miniaturaProduto(produto || { nome: item.nome });
+    foto.classList.add('ranking-foto');
     area.append(
       criar('div', { classe: 'ranking-item' },
         criar('span', { classe: 'ranking-posicao', texto: indice + 1 }),
+        foto,
         criar('div', { classe: 'ranking-dados' },
           criar('strong', { texto: item.nome }),
           criar('span', { texto: `${numero.format(item.quantidade)} unidade(s) vendida(s)` })
