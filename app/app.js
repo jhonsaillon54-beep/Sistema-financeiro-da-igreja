@@ -2213,7 +2213,7 @@ function marcarEntregaConcluida(id) {
   atualizarStatusEntrega(id, 'entregue');
 }
 
-function atualizarStatusPedido(pedidoId) {
+async function atualizarStatusPedido(pedidoId) {
   const novosStatus = ['pendente', 'em_preparo', 'pronto'];
   const pedido = estado.pedidos.find((p) => p.id === pedidoId);
   if (!pedido) return toast('Pedido nao encontrado.', 'erro');
