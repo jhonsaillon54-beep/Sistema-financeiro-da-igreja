@@ -9,7 +9,7 @@ const CHAVE_EVENTO = 'vendapro.ultimoEvento';
 const CHAVE_TEMA = 'vendapro.tema';
 
 const estado = {
-  token: localStorage.getItem(CHAVE_TOKEN) || '',
+  token: sessionStorage.getItem(CHAVE_TOKEN) || '',
   usuario: null,
   usuarios: [],
   produtos: [],
@@ -250,6 +250,7 @@ function encerrarSessaoLocal() {
   estado.token = '';
   estado.usuario = null;
   estado.itensVenda = [];
+  sessionStorage.removeItem(CHAVE_TOKEN);
   localStorage.removeItem(CHAVE_TOKEN);
   mostrarAutenticacao();
 }
@@ -361,7 +362,8 @@ function liberar(botao) {
 async function entrarNoSistema(dados) {
   estado.token = dados.token;
   estado.usuario = dados.usuario;
-  localStorage.setItem(CHAVE_TOKEN, dados.token);
+  sessionStorage.setItem(CHAVE_TOKEN, dados.token);
+  localStorage.removeItem(CHAVE_TOKEN);
   const statusAcesso = String(dados.usuario?.status || 'pendente').trim().toLowerCase();
   if (statusAcesso !== 'aprovado') {
     // Nunca exibe o painel nem carrega dados enquanto a conta não estiver aprovada.
