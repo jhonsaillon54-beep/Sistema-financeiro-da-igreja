@@ -3550,3 +3550,43 @@ code {
 :root[data-tema="escuro"] .metrica-azul{background:linear-gradient(145deg,#1c3047,#1b293b);border-color:#365a7e;color:#d7eaff}:root[data-tema="escuro"] .metrica-azul .metrica-rotulo,:root[data-tema="escuro"] .metrica-azul .metrica-dica{color:#a9c9eb}
 :root[data-tema="escuro"] .metrica-roxo{background:linear-gradient(145deg,#332544,#292039);border-color:#594174;color:#eadcff}:root[data-tema="escuro"] .metrica-roxo .metrica-rotulo,:root[data-tema="escuro"] .metrica-roxo .metrica-dica{color:#c9afe8}
 :root[data-tema="escuro"] .metrica-verde{background:linear-gradient(145deg,#1c3b2c,#193326);border-color:#35694b;color:#d6f5e1}:root[data-tema="escuro"] .metrica-verde .metrica-rotulo,:root[data-tema="escuro"] .metrica-verde .metrica-dica{color:#a9d8b9}
+
+
+/* Consulta do histórico mensal do gráfico */
+.seletor-grafico-mes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--tinta-suave);
+  font-size: 12px;
+  font-weight: 600;
+}
+.seletor-grafico-mes input {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+  background: var(--cartao);
+  color: var(--tinta);
+  font: inherit;
+}
+.grafico {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: 8px;
+}
+.grafico .coluna-dia {
+  flex: 0 0 54px;
+}
+@media (max-width: 600px) {
+  .cartao-topo {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seletor-grafico-mes {
+    width: 100%;
+  }
+  .seletor-grafico-mes input {
+    width: 100%;
+  }
+}
