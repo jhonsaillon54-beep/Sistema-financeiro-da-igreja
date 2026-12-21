@@ -991,6 +991,10 @@ function baixarRelatorioEventoPDF() {
   const titulo = $('#tituloDetalheEvento')?.textContent || 'Detalhes do evento';
   const resumo = $('#resumoDetalheEvento')?.textContent || '';
   const finalidade = $('#finalidadeEvento')?.value || '';
+  const grupoRelatorio = agruparFechamento(estado.vendas || []).find((g) => g.nome === estado.eventoFechamento);
+  const faturamentoRelatorio = Number(grupoRelatorio?.faturamento || 0);
+  const aReceberRelatorio = Number(grupoRelatorio?.aReceber || 0);
+  const recebidoRelatorio = Math.max(0, faturamentoRelatorio - aReceberRelatorio);
   const conteudo = $('#conteudoDetalheEvento')?.innerHTML || '';
   const janela = window.open('', '_blank');
   if (!janela) {
@@ -1007,6 +1011,7 @@ function baixarRelatorioEventoPDF() {
 h1{font-size:22px;margin:0 0 8px}h2{font-size:16px;margin:24px 0 10px}
 p{line-height:1.5;color:#53615a}.cabecalho{border-bottom:2px solid #1b8d68;padding-bottom:14px;margin-bottom:18px}
 .finalidade{padding:10px;background:#f2f6f3;border-radius:6px;margin:14px 0}
+.financeiro{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.financeiro div{border:1px solid #dce3df;border-radius:6px;padding:12px}.financeiro span{display:block;font-size:10px;margin-bottom:6px}.financeiro strong{font-size:15px}.assinaturas{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:42px;text-align:center;page-break-inside:avoid}.assinaturas div{line-height:1.8}
 table{width:100%;border-collapse:collapse;margin:8px 0 18px;page-break-inside:auto}
 thead{display:table-header-group}tr{page-break-inside:avoid;page-break-after:auto}
 th,td{border:1px solid #dce3df;padding:8px;text-align:left;vertical-align:top}
@@ -1017,7 +1022,9 @@ span{color:#53615a}.selo-situacao{border:1px solid #ddd;padding:3px 6px;border-r
 </style></head><body>
 <div class="cabecalho"><h1>IB Shalom — Relatório de evento</h1><strong>${titulo}</strong><p>${resumo}</p></div>
 <div class="finalidade"><strong>Finalidade:</strong> ${finalidade || 'Não informada'}</div>
+<div class="financeiro"><div><span>Faturamento total</span><strong>${moeda.format(faturamentoRelatorio)}</strong></div><div><span>Já recebido</span><strong>${moeda.format(recebidoRelatorio)}</strong></div><div><span>A receber</span><strong>${moeda.format(aReceberRelatorio)}</strong></div></div>
 ${conteudo}
+<div class="assinaturas"><div>____________________________________<br>Responsável pelo evento</div><div>____________________________________<br>Administração da igreja</div></div>
 <script>window.onload=()=>{window.focus();window.print();};<\/script>
 </body></html>`);
   janela.document.close();
