@@ -969,8 +969,14 @@ code {
 
 .grade-dashboard {
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+.grade-dashboard > .cartao {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .grafico {
@@ -3575,10 +3581,12 @@ code {
 .grafico {
   display: flex;
   width: 100%;
+  max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
   overflow-x: auto;
   overflow-y: hidden;
+  contain: inline-size;
   overscroll-behavior-x: contain;
   padding-bottom: 8px;
   gap: 6px;
