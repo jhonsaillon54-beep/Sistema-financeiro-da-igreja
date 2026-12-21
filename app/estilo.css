@@ -3586,3 +3586,13 @@ code {
 .ponto-faturamento-grafico .ponto-com-venda { fill:var(--verde); }
 .ponto-faturamento-grafico .ponto-sem-venda { fill:var(--tinta-suave); opacity:.55; }
 @media (max-width:600px) { .visao[data-visao="dashboard"] .grafico { padding-top:10px; } .grafico .texto-eixo-grafico { font-size:13px; } }
+
+
+/* Interação por toque e mouse no gráfico de faturamento */
+.grafico { position: relative; }
+.grafico svg { touch-action: pan-y; cursor: crosshair; }
+.guia-interacao-grafico { stroke: var(--verde); stroke-width: 1.5; stroke-dasharray: 5 4; pointer-events: none; vector-effect: non-scaling-stroke; }
+.destaque-interacao-grafico { fill: var(--verde); stroke: var(--branco); stroke-width: 3; pointer-events: none; vector-effect: non-scaling-stroke; }
+.dica-interativa-grafico { position: absolute; z-index: 3; min-width: 150px; max-width: 190px; padding: 9px 11px; border: 1px solid var(--linha); border-radius: 10px; background: var(--cartao, var(--branco)); color: var(--tinta); box-shadow: 0 5px 18px rgba(0,0,0,.18); font-size: 13px; font-weight: 700; line-height: 1.35; text-align: center; pointer-events: none; white-space: nowrap; }
+.dica-interativa-grafico[hidden] { display: none; }
+@media (max-width: 600px) { .dica-interativa-grafico { font-size: 12px; padding: 8px 9px; } }
