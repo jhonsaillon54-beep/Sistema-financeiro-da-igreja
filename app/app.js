@@ -683,12 +683,32 @@ function renderizarMetricas() {
 
 function renderizarGrafico() {
   const area = $('#grafico');
+  if (!area) return;
   area.textContent = '';
-  const porDia = estado.painel?.porDia || [];
-  if (!porDia.length) return;
 
-  const maior = Math.max(...porDia.map((dia) => dia.total), 1);
+  const seletorMes = $('#graficoMes');
   const hoje = hojeIso();
+  if (seletorMes && !seletorMes.value) seletorMes.value = hoje.slice(0, 7);
+  const mesSelecionado = seletorMes?.value || hoje.slice(0, 7);
+  const [ano, mes] = mesSelecionado.split('-').map(Number);
+  if (!ano || !mes) return;
+
+  // Usa o histórico completo de vendas já carregado no sistema, não apenas os últimos 7 dias.
+  const totaisPorDia = new Map();
+  for (const venda of (estado.vendas || [])) {
+    if (!(venda.situacao === 'pago' || venda.situacao === 'recebido')) continue;
+    const data = String(venda.data || '').slice(0, 10);
+    if (!data || data.slice(0, 7) !== mesSelecionado) continue;
+    totaisPorDia.set(data, (totaisPorDia.get(data) || 0) + Number(venda.total || 0));
+  }
+
+  const quantidadeDias = new Date(ano, mes, 0).getDate();
+  const porDia = Array.from({ length: quantidadeDias }, (_, indice) => {
+    const dia = String(indice + 1).padStart(2, '0');
+    const data = mesSelecionado + '-' + dia;
+    return { data, total: totaisPorDia.get(data) || 0 };
+  });
+  const maior = Math.max(...porDia.map((dia) => dia.total), 1);
 
   for (const dia of porDia) {
     const percentual = Math.max(dia.total > 0 ? 6 : 0, Math.round((dia.total / maior) * 100));
@@ -702,13 +722,13 @@ function renderizarGrafico() {
       criar('div', { classe: 'coluna-dia' },
         criar('span', { classe: 'dia-valor', texto: dia.total > 0 ? moedaCurta.format(dia.total) : 'R$ 0' }),
         criar('div', { classe: 'barra-area' }, barra),
-        criar('span', { classe: 'dia-rotulo' + (dia.data === hoje ? ' hoje' : ''), texto: nomeDia(dia.data) })
+        criar('span', { classe: 'dia-rotulo' + (dia.data === hoje ? ' hoje' : ''), texto: String(indiceDia(dia.data)) })
       )
     );
   }
 
-  const totalSemana = porDia.reduce((soma, dia) => soma + dia.total, 0);
-  $('#resumoPeriodo').textContent = `${moeda.format(totalSemana)} no período`;
+  const totalMes = porDia.reduce((soma, dia) => soma + dia.total, 0);
+  $('#resumoPeriodo').textContent = `${moeda.format(totalMes)} em ${String(mes).padStart(2, '0')}/${ano}`;
 }
 
 function renderizarTopProdutos() {
