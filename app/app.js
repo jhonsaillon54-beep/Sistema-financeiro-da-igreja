@@ -524,7 +524,8 @@ function renderizarPeriodos() {
   };
 
   const cartoes = [
-    { chave: 'total', rotulo: 'Faturamento total', icone: 'carrinho', destaque: true },
+    { chave: 'total', rotulo: 'Faturamento total', icone: 'carrinho',
+      cor: 'azul', destaque: true },
     { chave: 'semana', rotulo: 'Esta semana', icone: 'calendario' },
     { chave: 'mes', rotulo: 'Este mês', icone: 'calendario' },
     { chave: 'ano', rotulo: 'Este ano', icone: 'calendario' },
@@ -645,6 +646,7 @@ function renderizarMetricas() {
         ? `${numero.format(painel.aReceber.quantidade)} conta(s) • ${numero.format(painel.aReceber.vencidas || 0)} vencida(s)`
         : 'nenhum pagamento pendente',
       icone: 'relogio',
+      cor: 'laranja',
     },
     {
       rotulo: 'Vendas realizadas',
@@ -657,18 +659,20 @@ function renderizarMetricas() {
       valor: moeda.format(painel.ticketMedio || 0),
       dica: 'valor médio por venda paga',
       icone: 'grade',
+      cor: 'roxo',
     },
     {
       rotulo: 'Clientes',
       valor: numero.format(painel.clientes || 0),
       dica: `${numero.format(painel.produtos || 0)} produtos cadastrados`,
       icone: 'pessoas',
+      cor: 'verde',
     },
   ];
 
   for (const cartao of cartoes) {
     area.append(
-      criar('article', { classe: 'metrica' + (cartao.destaque ? ' destaque' : '') },
+      criar('article', { classe: 'metrica metrica-' + cartao.cor + (cartao.destaque ? ' destaque' : '') },
         criar('p', { classe: 'metrica-rotulo' }, icone(cartao.icone), cartao.rotulo),
         criar('p', { classe: 'metrica-valor', texto: cartao.valor }),
         criar('p', { classe: 'metrica-dica', texto: cartao.dica })
