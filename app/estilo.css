@@ -3576,52 +3576,13 @@ code {
   color: var(--tinta);
   font: inherit;
 }
-/* O gráfico mantém colunas legíveis em meses de 28, 30 ou 31 dias.
-   Quando não couber na tela, rola horizontalmente sem comprimir as barras. */
-.grafico {
-  display: flex;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  overflow-x: auto;
-  overflow-y: hidden;
-  contain: inline-size;
-  overscroll-behavior-x: contain;
-  padding-bottom: 8px;
-  gap: 6px;
-}
-.grafico .coluna-dia {
-  flex: 0 0 38px;
-  min-width: 38px;
-}
-.grafico .barra {
-  width: 72%;
-  max-width: 30px;
-}
-@media (max-width: 600px) {
-  .visao[data-visao="dashboard"] .cartao-topo:has(.seletor-grafico-mes) {
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .seletor-grafico-mes {
-    width: 100%;
-  }
-  .seletor-grafico-mes input {
-    width: 100%;
-  }
-  .visao[data-visao="dashboard"] .grafico {
-    gap: 4px;
-    height: 180px;
-  }
-  .visao[data-visao="dashboard"] .grafico .coluna-dia {
-    flex-basis: 30px;
-    min-width: 30px;
-  }
-  .visao[data-visao="dashboard"] .dia-rotulo {
-    font-size: 9px;
-    letter-spacing: 0;
-  }
-}
+/* Gráfico de linhas responsivo do faturamento mensal */
+.grafico { display:block; width:100%; max-width:100%; min-width:0; height:auto; box-sizing:border-box; overflow:hidden; padding:8px 0 4px; contain:inline-size; }
+.grafico svg { display:block; width:100%; max-width:100%; height:auto; aspect-ratio:900 / 270; overflow:visible; }
+.linha-grade-grafico { stroke:var(--linha); stroke-width:1.5; stroke-dasharray:4 5; }
+.texto-eixo-grafico { fill:var(--tinta-suave); font-size:12px; font-family:var(--fonte); }
+.linha-faturamento-grafico { fill:none; stroke:var(--verde); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.ponto-faturamento-grafico circle { stroke:var(--branco); stroke-width:2; vector-effect:non-scaling-stroke; }
+.ponto-faturamento-grafico .ponto-com-venda { fill:var(--verde); }
+.ponto-faturamento-grafico .ponto-sem-venda { fill:var(--tinta-suave); opacity:.55; }
+@media (max-width:600px) { .visao[data-visao="dashboard"] .grafico { padding-top:10px; } .grafico .texto-eixo-grafico { font-size:13px; } }
