@@ -3571,15 +3571,24 @@ code {
   font: inherit;
 }
 .grafico {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
   padding-bottom: 8px;
 }
 .grafico .coluna-dia {
-  flex: 0 0 54px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.grafico .barra {
+  width: 72%;
+  max-width: 46px;
 }
 @media (max-width: 600px) {
-  .cartao-topo {
+  .visao[data-visao="dashboard"] .cartao-topo:has(.seletor-grafico-mes) {
+    flex-direction: row;
+    align-items: center;
     flex-wrap: wrap;
     gap: 10px;
   }
@@ -3588,5 +3597,13 @@ code {
   }
   .seletor-grafico-mes input {
     width: 100%;
+  }
+  .visao[data-visao="dashboard"] .grafico {
+    gap: 3px;
+    height: 180px;
+  }
+  .visao[data-visao="dashboard"] .dia-rotulo {
+    font-size: 9px;
+    letter-spacing: 0;
   }
 }
