@@ -1001,7 +1001,7 @@ function baixarRelatorioEventoPDF() {
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9-]+/g, '-').replace(/^-|-$/g, '');
   janela.document.open();
   janela.document.write(`<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><title>${titulo.replace(/[<>&"]/g, '')}</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>${nomeArquivo}</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#18231e;margin:32px;font-size:12px}
 h1{font-size:22px;margin:0 0 8px}h2{font-size:16px;margin:24px 0 10px}
