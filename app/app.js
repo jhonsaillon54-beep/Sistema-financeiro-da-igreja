@@ -722,7 +722,7 @@ function renderizarGrafico() {
       criar('div', { classe: 'coluna-dia' },
         criar('span', { classe: 'dia-valor', texto: dia.total > 0 ? moedaCurta.format(dia.total) : 'R$ 0' }),
         criar('div', { classe: 'barra-area' }, barra),
-        criar('span', { classe: 'dia-rotulo' + (dia.data === hoje ? ' hoje' : ''), texto: String(indiceDia(dia.data)) })
+        criar('span', { classe: 'dia-rotulo' + (dia.data === hoje ? ' hoje' : ''), texto: String(Number(dia.data.slice(8, 10))) })
       )
     );
   }
