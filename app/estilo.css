@@ -3539,3 +3539,14 @@ code {
     height: 46px;
   }
 }
+
+
+/* Cores individuais dos cartões do dashboard */
+.metrica-laranja{background:linear-gradient(145deg,#fff4e8,#ffead5);border-color:#f5c99f;color:#7c3f0b}.metrica-laranja::before{background:#e58a32}.metrica-laranja .metrica-rotulo,.metrica-laranja .metrica-dica{color:#a45a1d}
+.metrica-azul{background:linear-gradient(145deg,#edf6ff,#dcecff);border-color:#b7d5f5;color:#174779}.metrica-azul::before{background:#3988d8}.metrica-azul .metrica-rotulo,.metrica-azul .metrica-dica{color:#386b9f}
+.metrica-roxo{background:linear-gradient(145deg,#f5efff,#e9ddff);border-color:#d2bdf5;color:#512c83}.metrica-roxo::before{background:#9161d6}.metrica-roxo .metrica-rotulo,.metrica-roxo .metrica-dica{color:#7651a5}
+.metrica-verde{background:linear-gradient(145deg,#eaf8f0,#d8f0e2);border-color:#b5dfc5;color:#155b39}.metrica-verde::before{background:#27965c}.metrica-verde .metrica-rotulo,.metrica-verde .metrica-dica{color:#347b54}
+:root[data-tema="escuro"] .metrica-laranja{background:linear-gradient(145deg,#422b1c,#362318);border-color:#79502f;color:#ffe0bd}:root[data-tema="escuro"] .metrica-laranja .metrica-rotulo,:root[data-tema="escuro"] .metrica-laranja .metrica-dica{color:#e7b98e}
+:root[data-tema="escuro"] .metrica-azul{background:linear-gradient(145deg,#1c3047,#1b293b);border-color:#365a7e;color:#d7eaff}:root[data-tema="escuro"] .metrica-azul .metrica-rotulo,:root[data-tema="escuro"] .metrica-azul .metrica-dica{color:#a9c9eb}
+:root[data-tema="escuro"] .metrica-roxo{background:linear-gradient(145deg,#332544,#292039);border-color:#594174;color:#eadcff}:root[data-tema="escuro"] .metrica-roxo .metrica-rotulo,:root[data-tema="escuro"] .metrica-roxo .metrica-dica{color:#c9afe8}
+:root[data-tema="escuro"] .metrica-verde{background:linear-gradient(145deg,#1c3b2c,#193326);border-color:#35694b;color:#d6f5e1}:root[data-tema="escuro"] .metrica-verde .metrica-rotulo,:root[data-tema="escuro"] .metrica-verde .metrica-dica{color:#a9d8b9}
