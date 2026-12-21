@@ -982,10 +982,10 @@ async function excluirEventoCompleto(nome) {
   }
 }
 
-function imprimirDetalhesEvento() {
+function baixarRelatorioEventoPDF() {
   const cartao = $('#cartaoDetalheEvento');
   if (!cartao || cartao.hidden || !estado.eventoFechamento) {
-    toast('Abra os detalhes de um evento antes de imprimir.', 'aviso');
+    toast('Abra os detalhes de um evento antes de gerar o PDF.', 'aviso');
     return;
   }
   const titulo = $('#tituloDetalheEvento')?.textContent || 'Detalhes do evento';
@@ -994,9 +994,11 @@ function imprimirDetalhesEvento() {
   const conteudo = $('#conteudoDetalheEvento')?.innerHTML || '';
   const janela = window.open('', '_blank');
   if (!janela) {
-    toast('Permita pop-ups para imprimir os dados do evento.', 'aviso');
+    toast('Permita pop-ups para gerar o relatório em PDF.', 'aviso');
     return;
   }
+  const nomeArquivo = 'Relatorio-IB-Shalom-' + estado.eventoFechamento
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9-]+/g, '-').replace(/^-|-$/g, '');
   janela.document.open();
   janela.document.write(`<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>${titulo.replace(/[<>&"]/g, '')}</title>
@@ -1010,7 +1012,7 @@ thead{display:table-header-group}tr{page-break-inside:avoid;page-break-after:aut
 th,td{border:1px solid #dce3df;padding:8px;text-align:left;vertical-align:top}
 th{background:#eef3f0;font-weight:700}td.alinhar-direita{text-align:right}
 span{color:#53615a}.selo-situacao{border:1px solid #ddd;padding:3px 6px;border-radius:4px}
-@page{size:auto;margin:14mm}
+@page{size:A4 portrait;margin:14mm}
 @media print{body{margin:0}}
 </style></head><body>
 <div class="cabecalho"><h1>IB Shalom — Relatório de evento</h1><strong>${titulo}</strong><p>${resumo}</p></div>
@@ -1019,6 +1021,7 @@ ${conteudo}
 <script>window.onload=()=>{window.focus();window.print();};<\/script>
 </body></html>`);
   janela.document.close();
+  toast('Relatório pronto. Na janela de impressão, selecione “Salvar como PDF” em Destino e clique em Salvar.');
 }
 
 function selecionarEvento(nome) {
