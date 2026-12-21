@@ -685,15 +685,12 @@ function renderizarGrafico() {
   const area = $('#grafico');
   if (!area) return;
   area.textContent = '';
-
   const seletorMes = $('#graficoMes');
   const hoje = hojeIso();
   if (seletorMes && !seletorMes.value) seletorMes.value = hoje.slice(0, 7);
   const mesSelecionado = seletorMes?.value || hoje.slice(0, 7);
   const [ano, mes] = mesSelecionado.split('-').map(Number);
   if (!ano || !mes) return;
-
-  // Usa o histórico completo de vendas já carregado no sistema, não apenas os últimos 7 dias.
   const totaisPorDia = new Map();
   for (const venda of (estado.vendas || [])) {
     if (!(venda.situacao === 'pago' || venda.situacao === 'recebido')) continue;
@@ -701,36 +698,57 @@ function renderizarGrafico() {
     if (!data || data.slice(0, 7) !== mesSelecionado) continue;
     totaisPorDia.set(data, (totaisPorDia.get(data) || 0) + Number(venda.total || 0));
   }
-
   const quantidadeDias = new Date(ano, mes, 0).getDate();
   const porDia = Array.from({ length: quantidadeDias }, (_, indice) => {
     const dia = String(indice + 1).padStart(2, '0');
     const data = mesSelecionado + '-' + dia;
     return { data, total: totaisPorDia.get(data) || 0 };
   });
-  const maior = Math.max(...porDia.map((dia) => dia.total), 1);
-
-  for (const dia of porDia) {
-    const percentual = Math.max(dia.total > 0 ? 6 : 0, Math.round((dia.total / maior) * 100));
-    const barra = criar('div', {
-      classe: 'barra' + (dia.total > 0 ? '' : ' valor-zero'),
-      title: `${formatarData(dia.data)} — ${moeda.format(dia.total)}`,
-    });
-    barra.style.height = percentual + '%';
-
-    area.append(
-      criar('div', { classe: 'coluna-dia' },
-        criar('span', { classe: 'dia-valor', texto: dia.total > 0 ? moedaCurta.format(dia.total) : 'R$ 0' }),
-        criar('div', { classe: 'barra-area' }, barra),
-        criar('span', { classe: 'dia-rotulo' + (dia.data === hoje ? ' hoje' : ''), texto: String(Number(dia.data.slice(8, 10))) })
-      )
-    );
-  }
-
   const totalMes = porDia.reduce((soma, dia) => soma + dia.total, 0);
-  $('#resumoPeriodo').textContent = `${moeda.format(totalMes)} em ${String(mes).padStart(2, '0')}/${ano}`;
+  const maior = Math.max(...porDia.map((dia) => dia.total), 1);
+  const ns = 'http://www.w3.org/2000/svg';
+  const largura = 900, altura = 270;
+  const margem = { topo: 24, direita: 22, baixo: 42, esquerda: 76 };
+  const larguraUtil = largura - margem.esquerda - margem.direita;
+  const alturaUtil = altura - margem.topo - margem.baixo;
+  const x = (indice) => margem.esquerda + (quantidadeDias === 1 ? larguraUtil / 2 : indice * larguraUtil / (quantidadeDias - 1));
+  const y = (valor) => margem.topo + alturaUtil - (valor / maior) * alturaUtil;
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + largura + ' ' + altura);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Faturamento diário de ' + String(mes).padStart(2, '0') + '/' + ano);
+  svg.setAttribute('preserveAspectRatio', 'none');
+  const criarSvg = (tag, atributos = {}) => {
+    const el = document.createElementNS(ns, tag);
+    for (const [chave, valor] of Object.entries(atributos)) el.setAttribute(chave, String(valor));
+    return el;
+  };
+  for (let i = 0; i <= 4; i++) {
+    const valor = maior * (4 - i) / 4;
+    const yy = margem.topo + alturaUtil * i / 4;
+    svg.append(criarSvg('line', { x1: margem.esquerda, y1: yy, x2: largura - margem.direita, y2: yy, class: 'linha-grade-grafico' }));
+    const texto = criarSvg('text', { x: margem.esquerda - 10, y: yy + 4, 'text-anchor': 'end', class: 'texto-eixo-grafico' });
+    texto.textContent = moedaCurta.format(valor);
+    svg.append(texto);
+  }
+  const pontos = porDia.map((dia, indice) => x(indice) + ',' + y(dia.total)).join(' ');
+  svg.append(criarSvg('polyline', { points: pontos, class: 'linha-faturamento-grafico' }));
+  porDia.forEach((dia, indice) => {
+    const cx = x(indice), cy = y(dia.total);
+    const grupo = criarSvg('g', { class: 'ponto-faturamento-grafico' });
+    const circulo = criarSvg('circle', { cx, cy, r: dia.total > 0 ? 5 : 3, class: dia.total > 0 ? 'ponto-com-venda' : 'ponto-sem-venda' });
+    const dica = criarSvg('title');
+    dica.textContent = formatarData(dia.data) + ' — ' + moeda.format(dia.total);
+    circulo.append(dica); grupo.append(circulo); svg.append(grupo);
+    const diaNumero = indice + 1;
+    if (diaNumero === 1 || diaNumero % 5 === 0 || diaNumero === quantidadeDias || dia.data === hoje) {
+      const rotulo = criarSvg('text', { x: cx, y: altura - 14, 'text-anchor': 'middle', class: 'texto-eixo-grafico' });
+      rotulo.textContent = String(diaNumero); svg.append(rotulo);
+    }
+  });
+  area.append(svg);
+  $('#resumoPeriodo').textContent = moeda.format(totalMes) + ' em ' + String(mes).padStart(2, '0') + '/' + ano;
 }
-
 function renderizarTopProdutos() {
   const area = $('#topProdutos');
   area.textContent = '';
