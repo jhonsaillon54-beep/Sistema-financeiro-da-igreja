@@ -3570,20 +3570,26 @@ code {
   color: var(--tinta);
   font: inherit;
 }
+/* O gráfico mantém colunas legíveis em meses de 28, 30 ou 31 dias.
+   Quando não couber na tela, rola horizontalmente sem comprimir as barras. */
 .grafico {
+  display: flex;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
   padding-bottom: 8px;
+  gap: 6px;
 }
 .grafico .coluna-dia {
-  flex: 1 1 0;
-  min-width: 0;
+  flex: 0 0 38px;
+  min-width: 38px;
 }
 .grafico .barra {
   width: 72%;
-  max-width: 46px;
+  max-width: 30px;
 }
 @media (max-width: 600px) {
   .visao[data-visao="dashboard"] .cartao-topo:has(.seletor-grafico-mes) {
@@ -3599,8 +3605,12 @@ code {
     width: 100%;
   }
   .visao[data-visao="dashboard"] .grafico {
-    gap: 3px;
+    gap: 4px;
     height: 180px;
+  }
+  .visao[data-visao="dashboard"] .grafico .coluna-dia {
+    flex-basis: 30px;
+    min-width: 30px;
   }
   .visao[data-visao="dashboard"] .dia-rotulo {
     font-size: 9px;
