@@ -746,7 +746,38 @@ function renderizarGrafico() {
       rotulo.textContent = String(diaNumero); svg.append(rotulo);
     }
   });
-  area.append(svg);
+  const guia = criarSvg('line', { x1: margem.esquerda, y1: margem.topo, x2: margem.esquerda, y2: altura - margem.baixo, class: 'guia-interacao-grafico', opacity: 0 });
+  const destaque = criarSvg('circle', { cx: margem.esquerda, cy: margem.topo, r: 8, class: 'destaque-interacao-grafico', opacity: 0 });
+  svg.append(guia, destaque);
+  const dicaInterativa = criar('div', { classe: 'dica-interativa-grafico', role: 'status', 'aria-live': 'polite', hidden: true });
+  area.append(svg, dicaInterativa);
+  const mostrarDia = (evento) => {
+    const retangulo = svg.getBoundingClientRect();
+    if (!retangulo.width || !retangulo.height) return;
+    const posicaoX = (evento.clientX - retangulo.left) / retangulo.width * largura;
+    const indice = Math.max(0, Math.min(quantidadeDias - 1, Math.round((posicaoX - margem.esquerda) / larguraUtil * (quantidadeDias - 1))));
+    const dia = porDia[indice];
+    const cx = x(indice), cy = y(dia.total);
+    guia.setAttribute('x1', cx); guia.setAttribute('x2', cx);
+    guia.setAttribute('opacity', '1');
+    destaque.setAttribute('cx', cx); destaque.setAttribute('cy', cy);
+    destaque.setAttribute('opacity', '1');
+    dicaInterativa.textContent = formatarData(dia.data) + ' · ' + moeda.format(dia.total);
+    dicaInterativa.hidden = false;
+    const esquerda = Math.max(8, Math.min(retangulo.width - 170, (cx / largura) * retangulo.width - 85));
+    const topo = Math.max(4, Math.min(retangulo.height - 48, (cy / altura) * retangulo.height - 54));
+    dicaInterativa.style.left = esquerda + 'px';
+    dicaInterativa.style.top = topo + 'px';
+  };
+  const ocultarDia = () => {
+    dicaInterativa.hidden = true;
+    guia.setAttribute('opacity', '0');
+    destaque.setAttribute('opacity', '0');
+  };
+  svg.addEventListener('pointermove', mostrarDia);
+  svg.addEventListener('pointerdown', mostrarDia);
+  svg.addEventListener('pointerleave', ocultarDia);
+  svg.addEventListener('pointercancel', ocultarDia);
   $('#resumoPeriodo').textContent = moeda.format(totalMes) + ' em ' + String(mes).padStart(2, '0') + '/' + ano;
 }
 function renderizarTopProdutos() {
